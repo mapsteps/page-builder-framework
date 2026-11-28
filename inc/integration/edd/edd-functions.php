@@ -39,13 +39,18 @@ function wpbf_is_edd_archive() {
 }
 
 /**
- * Determin if we're on an EDD page.
+ * Determine if we're on an EDD page.
+ *
+ * EDD 3 has a Confirmation page and a Receipt page: edd_is_success_page() only knows the Confirmation page when there
+ * is one, so the Receipt page (EDD's "success_page" option) is checked on its own.
  *
  * @return boolean.
  */
 function wpbf_is_edd_page() {
 
-	if ( is_singular( 'download' ) || is_post_type_archive( 'download' ) || is_tax( 'download_category' ) || is_tax( 'download_tag' ) || edd_is_checkout() || edd_is_success_page() || edd_is_failed_transaction_page() || edd_is_purchase_history_page() ) {
+	$receipt_page = edd_get_option( 'success_page', false );
+
+	if ( is_singular( 'download' ) || is_post_type_archive( 'download' ) || is_tax( 'download_category' ) || is_tax( 'download_tag' ) || edd_is_checkout() || edd_is_success_page() || ( $receipt_page && is_page( $receipt_page ) ) || edd_is_failed_transaction_page() || edd_is_purchase_history_page() ) {
 		return true;
 	} else {
 		return false;
