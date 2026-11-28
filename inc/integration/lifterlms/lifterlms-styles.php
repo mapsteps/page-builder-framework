@@ -68,7 +68,7 @@ function wpbf_do_lifterlms_customizer_css() {
 		/* Notices */
 		.llms-notice {
 			border-color: <?php echo $primary; ?>;
-			background: <?php echo wpbf_lifterlms_hex_to_rgb( $primary, 0.3 ); ?>;
+			background: color-mix(in srgb, <?php echo $primary; ?> 30%, transparent);
 		}
 
 		/* Notifications */
