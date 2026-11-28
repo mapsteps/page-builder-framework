@@ -56,5 +56,7 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
   Customizer.
 - Not tested yet (needs real shop data): WooCommerce products per row, cart count, AJAX add to cart, block cart/checkout
   colors; EDD cart menu item, "Count" preview.
+- Theme Buttons: setting only the regular color leaves hover at the theme's default color (looks off). Idea: an empty
+  Hover keeps the button's own color. User noticed it November 28, 2026; older than 2.13.
 - Customizer leftovers: the font list is sent 13 times (Customizer page could be half the size); typography select after
   a reset; color fields showing `#000000` for transparent; a few preview-only glitches; small code cleanups.
