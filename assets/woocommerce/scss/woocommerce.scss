@@ -1,0 +1,127 @@
+/**
+ * WooCommerce: the theme's look on top of WooCommerce's own stylesheets.
+ *
+ * WooCommerce's styles load as they are. This file only adds what the theme brings:
+ * its own shop extras (quantity buttons, loop labels) and its look (colors, buttons, fields).
+ * See docs/WOOCOMMERCE-PLAN.md.
+ */
+
+@import "../../scss/config/config";
+
+/**
+ * Theme extras
+ */
+
+// Quantity: - [ 1 ] +
+.woocommerce .wpbf-quantity {
+	display: inline-flex;
+	align-items: stretch;
+	vertical-align: middle;
+
+	.qty {
+		margin: 0;
+		border-radius: 0;
+		-moz-appearance: textfield;
+		appearance: textfield;
+
+		&::-webkit-inner-spin-button,
+		&::-webkit-outer-spin-button {
+			-webkit-appearance: none;
+			margin: 0;
+		}
+	}
+
+	.wpbf-qty-control {
+		position: relative;
+		flex: 0 0 44px;
+		width: 44px;
+		min-height: 44px;
+		padding: 0;
+		margin: 0;
+		background: transparent;
+		border: 1px solid $base-color;
+		border-radius: 0;
+		cursor: pointer;
+
+		&:hover {
+			background-color: $base-color-alt;
+		}
+
+		&::before,
+		&::after {
+			position: absolute;
+			left: 50%;
+			top: 50%;
+			transform: translate(-50%, -50%);
+			content: "";
+			background-color: $brand-color;
+		}
+
+		&::before {
+			width: 10px;
+			height: 2px;
+		}
+	}
+
+	.wpbf-qty-decrease {
+		border-right-width: 0;
+	}
+
+	.wpbf-qty-increase {
+		border-left-width: 0;
+
+		&::after {
+			width: 2px;
+			height: 10px;
+		}
+	}
+}
+
+// Product loop: picture, "Out of stock" label, category line.
+.woocommerce ul.products li.product {
+	.wpbf-woo-loop-thumbnail-wrapper {
+		position: relative;
+		margin-bottom: $margin;
+
+		img {
+			margin-bottom: 0;
+		}
+	}
+
+	.wpbf-woo-loop-out-of-stock {
+		position: absolute;
+		top: 10px;
+		left: 10px;
+		z-index: 9;
+		padding: $padding-small;
+		font-size: $small-fontsize;
+		line-height: 1;
+		text-align: center;
+		background: rgba(#000, 0.7);
+		color: #fff;
+	}
+
+	.wpbf-woo-product-category {
+		display: block;
+		margin-bottom: $margin-small - 5;
+		font-size: $small-fontsize;
+		color: $brand-color;
+		opacity: 0.5;
+	}
+}
+
+// Premium mini cart table.
+.wpbf-woo-sub-menu-table-wrap .wpbf-table {
+	th {
+		background: transparent;
+	}
+
+	td,
+	th {
+		border: none;
+	}
+
+	tr {
+		border-bottom: 1px solid $base-color-alt;
+	}
+}

@@ -22,8 +22,7 @@ function wpbf_woo_change_inline_style_location( $location ) {
 		return $location;
 	}
 
-	// The theme no longer ships its own WooCommerce stylesheet, so only Premium's Woo stylesheet is a place to move to.
-	return wpbf_is_premium() ? 'wpbf-premium-woocommerce' : $location;
+	return wpbf_is_premium() ? 'wpbf-premium-woocommerce' : 'wpbf-woocommerce';
 
 }
 add_filter( 'wpbf_add_inline_style', 'wpbf_woo_change_inline_style_location' );
@@ -56,6 +55,10 @@ function wpbf_woo_scripts() {
 		return;
 	}
 
+	// The theme's look, after WooCommerce's own stylesheets (they're registered by now, at priority 20).
+	$woo_styles = array_values( array_filter( array( 'woocommerce-layout', 'woocommerce-smallscreen', 'woocommerce-general' ), 'wp_style_is' ) );
+	wp_enqueue_style( 'wpbf-woocommerce', get_template_directory_uri() . '/css/min/woocommerce-min.css', $woo_styles, WPBF_VERSION );
+
 	// WooCommerce.
 	wp_enqueue_script( 'wpbf-woocommerce', get_template_directory_uri() . '/assets/woocommerce/js/woocommerce.js', array( 'jquery' ), WPBF_VERSION, true );
 
@@ -65,7 +68,7 @@ function wpbf_woo_scripts() {
 	}
 
 }
-add_action( 'wp_enqueue_scripts', 'wpbf_woo_scripts', 10 );
+add_action( 'wp_enqueue_scripts', 'wpbf_woo_scripts', 20 );
 
 /**
  * Render WooCommerce customizer settings.
