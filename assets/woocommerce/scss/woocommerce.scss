@@ -21,6 +21,11 @@
 	--wc-highlight: #{$accent-color};
 	--wc-highligh-text: #fff; // Woo's own spelling.
 	--wc-subtext: #{$brand-color-alt};
+
+	// Form fields like the theme's: thin light border, square corners.
+	--wc-form-border-color: #{$base-color};
+	--wc-form-border-radius: 0;
+	--wc-form-border-width: 1px;
 }
 
 // Store notice ("Coming soon", demo store).
@@ -162,6 +167,182 @@ p.demo_store {
 		margin-left: 10px;
 		padding-top: 0;
 		vertical-align: middle;
+	}
+}
+
+/**
+ * Form fields: the theme's size and spacing (colors come from the variables above).
+ */
+.woocommerce form .form-row {
+	.input-text,
+	select {
+		padding: 13px 15px;
+		line-height: 1;
+
+		&:focus {
+			border-color: $accent-color;
+			outline: none;
+		}
+	}
+
+	textarea.input-text {
+		line-height: $base-lineheight;
+	}
+
+	select {
+		padding-right: 3em;
+	}
+}
+
+// Country and state dropdowns (select2).
+// Country and state dropdowns (select2): same height as the other fields.
+.woocommerce .select2-container--default .select2-selection--single {
+	height: auto;
+	padding: 0;
+	border: 1px solid $base-color;
+	border-radius: 0;
+
+	.select2-selection__rendered {
+		padding: 8px 40px 8px 15px;
+		line-height: 28px;
+	}
+
+	.select2-selection__arrow {
+		top: 50%;
+		right: 10px;
+		transform: translateY(-50%);
+	}
+}
+
+/**
+ * My Account menu: a bordered list, the current page and hover in light grey.
+ */
+.woocommerce-MyAccount-navigation ul {
+	margin-left: 0;
+	padding: 0;
+	list-style: none;
+	border: 1px solid $base-color;
+
+	li {
+		border-bottom: 1px solid $base-color;
+
+		&:last-child {
+			border-bottom: none;
+		}
+
+		a {
+			display: block;
+			padding: $padding-small $padding;
+			transition: all 0.2s;
+
+			&:hover {
+				background-color: $base-color-alt;
+			}
+		}
+
+		&.is-active a {
+			background-color: $base-color-alt;
+		}
+	}
+}
+
+/**
+ * Notices: light background, a colored line on top (as the Customizer's defaults:
+ * info = accent color, success = green, error = red; the Customizer changes them from there).
+ */
+.woocommerce-message,
+.woocommerce-info,
+.woocommerce-error {
+	background-color: $base-color-alt;
+	color: $brand-color;
+	border-top-color: $accent-color;
+
+	&::before {
+		color: $accent-color;
+	}
+}
+
+.woocommerce-message {
+	border-top-color: $green;
+
+	&::before {
+		color: $green;
+	}
+}
+
+.woocommerce-error {
+	border-top-color: $red;
+
+	&::before {
+		color: $red;
+	}
+}
+
+/**
+ * Star ratings: empty stars in the theme's light grey, filled stars in the text color.
+ */
+.woocommerce .star-rating::before {
+	color: $base-color;
+}
+
+/**
+ * Product tabs: square tabs (as the Customizer's defaults: grey, lighter on hover, white when active)
+ * and a bordered panel. The Customizer's tab settings change them from there.
+ */
+.woocommerce div.product .woocommerce-tabs {
+	ul.tabs {
+		margin: 0 0 -1px;
+		padding: 0;
+
+		&::before {
+			display: none;
+		}
+
+		li {
+			margin: 0;
+			padding: 0;
+			background-color: $base-color;
+			border: 1px solid $base-color;
+			border-right-width: 0;
+			border-radius: 0;
+			transition: all 0.2s;
+
+			&::before,
+			&::after {
+				display: none;
+			}
+
+			&:last-child {
+				border-right-width: 1px;
+			}
+
+			&:hover {
+				background-color: $base-color-alt;
+			}
+
+			a {
+				display: block;
+				padding: $padding-small $padding;
+				font-weight: 700;
+				color: $brand-color;
+			}
+
+			&.active,
+			&.active:hover {
+				background-color: #fff;
+				border-bottom-color: #fff;
+			}
+		}
+	}
+
+	.panel {
+		margin: 0 0 $margin-medium;
+		padding: $padding;
+		border: 1px solid $base-color;
+
+		> :last-child {
+			margin-bottom: 0;
+		}
 	}
 }
 
