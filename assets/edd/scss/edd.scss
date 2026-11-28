@@ -670,19 +670,26 @@ table#edd_purchase_receipt_products .edd_bundled_product_name {
 }
 
 .edd_download_purchase_form .edd_single_mode {
+	// The real radio stays (invisible) on top of the drawn circle, so the keyboard and screen readers can use it.
 	input[type=radio] {
-		display:				none;
+		position: absolute;
+		top: 2px;
+		inset-inline-start: 0;
+		width: 20px;
+		height: 20px;
+		margin: 0;
+		opacity: 0;
 	}
 
 	li {
 		position: relative;
-		padding-left: 30px;
+		padding-inline-start: 30px;
 	}
 
 	.edd_price_option_name:before {
 		position: absolute;
 		margin-top: 2px;
-		left: 0;
+		inset-inline-start: 0;
 		height: 20px;
 		width: 20px;
 		border-radius: 20px;
@@ -698,7 +705,7 @@ table#edd_purchase_receipt_products .edd_bundled_product_name {
 		height: 10px;
 		width: 10px;
 		position: absolute;
-		left: 5px;
+		inset-inline-start: 5px;
 		top: 5px;
 		background: $base-color-alt;
 		content: "";
@@ -716,6 +723,10 @@ table#edd_purchase_receipt_products .edd_bundled_product_name {
 		.edd_price_option_name:after {
 			background: $base-color;
 		}
+	}
+	input[type=radio]:focus-visible + .edd_price_option_name:before {
+		outline: 1px dotted rgba(#000, 0.6);
+		outline-offset: 2px;
 	}
 }
 
@@ -745,7 +756,6 @@ table#edd_purchase_receipt_products .edd_bundled_product_name {
 	-webkit-appearance:		none;
 	text-align:				center;
 	padding:				14px 16px;
-	outline:				0;
 	border:					none;
 	display:				inline-block;
 	cursor:					pointer;
@@ -1052,6 +1062,32 @@ edd-hide-on-empty.cart-not.empty {
 }
 
 /* Page Builder Framework */
+
+// WordPress' "Caps lock is on" warning on password fields (EDD's register and reset password forms). Its styles only
+// load in the admin: without them the warning showed all the time, with a huge arrow.
+.wp-pwd .caps-warning {
+	display: none;
+	margin-top: $margin-small;
+	padding: 6px 10px;
+	background-color: rgba($yellow, .1);
+	border: 1px solid $yellow;
+	color: $brand-color;
+	line-height: 1;
+}
+.wp-pwd .caps-icon {
+	display: inline-flex;
+	width: 20px;
+	height: 20px;
+	margin-inline-end: 5px;
+	vertical-align: middle;
+	svg {
+		width: 100%;
+		height: 100%;
+	}
+}
+.wp-pwd .caps-warning-text {
+	vertical-align: middle;
+}
 
 .widget .edd_download_purchase_form {
 	margin-bottom: 0;
