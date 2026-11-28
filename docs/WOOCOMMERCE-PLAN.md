@@ -28,6 +28,18 @@ Woo updates then stop breaking layouts, and the block pages pick up the same loo
 Done November 28, 2026: Woo's own styles load again; the old copies (`assets/woocommerce/scss`,
 `css/min/woocommerce*-min.css`) are deleted.
 
+## What the theme supports (November 28, 2026)
+
+- **Styled:** the classic shop pages (shop, categories, product, classic cart and checkout, my account) in
+  `assets/woocommerce/scss/woocommerce.scss`, and the **Cart and Checkout blocks** in `woocommerce-blocks.scss` (its
+  rules only apply inside those two blocks; the file prints after Woo's block styles, at the end of the page).
+- **Not supported:** every other Woo block (Product Collection and the older product grid blocks, Mini Cart, featured
+  product/category, ...). They keep Woo's own look; they only pick up the theme's colors through Woo's color variables
+  (`--wc-primary` etc. in `woocommerce.scss`). Matching them to the shop page was tried and dropped: Woo's scripts
+  (add to cart loader, "View cart" pop-up, the mini cart drawer) can't be matched without chasing every Woo release.
+  The theme's shop pages and Premium's menu cart are what PBF offers instead.
+- Test pages on pbfredo: "Classic Cart", "Classic Checkout" and "Woo Blocks" (under Shop in the menu).
+
 ## Keep working
 
 - Premium's custom breakpoints: Premium removes the theme's old `wpbf-woocommerce-smallscreen` stylesheet when custom

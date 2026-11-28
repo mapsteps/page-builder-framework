@@ -1,5 +1,8 @@
 /**
- * WooCommerce blocks (cart, checkout, mini cart): the theme's look on top of Woo's block styles.
+ * WooCommerce blocks: the theme's look on top of Woo's block styles, for the cart and checkout blocks only.
+ *
+ * Other Woo blocks (product grids, mini cart, ...) aren't styled by the theme: they keep Woo's own look.
+ * The shop pages and Premium's menu cart are what the theme supports. Decided November 28, 2026.
  *
  * Woo prints its block styles at the end of the page, so this file loads after them (only on pages with Woo blocks,
  * see wpbf_woo_block_styles()). Selectors match Woo's own where needed, so they win by coming later.
@@ -18,269 +21,144 @@
 	margin-right: 0;
 }
 
-// Buttons: the theme's primary button.
-.wc-block-components-button:not(.is-link) {
-	font-weight: 700;
-	background-color: $accent-color;
-	color: #fff;
-	border: none;
-	border-radius: 0;
-	transition: background-color 0.2s, color 0.2s; // Colors only: Woo's styles load late, and "all" would animate the shape too.
-
-	&:hover,
-	&:focus {
-		background-color: $accent-color-alt;
-		color: #fff;
-	}
-
-	&:focus:not(:focus-visible) {
-		outline: none;
-		box-shadow: none;
-	}
-
-	&:disabled,
-	&:disabled:hover {
+// Everything below only inside the cart and checkout blocks.
+.wp-block-woocommerce-cart,
+.wp-block-woocommerce-checkout {
+	// Buttons: the theme's primary button.
+	.wc-block-components-button:not(.is-link) {
+		font-weight: 700;
 		background-color: $accent-color;
-		opacity: 0.5;
-	}
+		color: #fff;
+		border: none;
+		border-radius: 0;
+		transition: background-color 0.2s, color 0.2s; // Colors only: Woo's styles load late, and "all" would animate the shape too.
 
-	// Woo's outlined buttons (e.g. "View cart" next to "Checkout" in the mini cart): the theme's regular button.
-	&.is-style-outline,
-	&.outlined {
-		&,
 		&:hover,
-		&:focus,
-		&:not(:focus) {
-			background-color: $base-color;
-			color: $brand-color-alt;
-			border: none;
+		&:focus {
+			background-color: $accent-color-alt;
+			color: #fff;
+		}
+
+		&:focus:not(:focus-visible) {
+			outline: none;
 			box-shadow: none;
 		}
+
+		&:disabled,
+		&:disabled:hover {
+			background-color: $accent-color;
+			opacity: 0.5;
+		}
 	}
-}
 
-// Fields: thin light border, square corners, accent color on focus.
-.wc-block-components-text-input input:is([type]),
-.wc-block-components-form .wc-block-components-text-input input:is([type]),
-.wc-block-components-textarea,
-.wc-block-components-form .wc-block-components-textarea,
-.wc-blocks-components-select .wc-blocks-components-select__select,
-.wc-block-components-combobox .wc-block-components-combobox-control input.components-combobox-control__input,
-.wc-block-components-form .wc-block-components-combobox .wc-block-components-combobox-control input.components-combobox-control__input {
-	border-color: $base-color;
-	border-radius: 0;
+	// Fields: thin light border, square corners, accent color on focus.
+	.wc-block-components-text-input input:is([type]),
+	.wc-block-components-form .wc-block-components-text-input input:is([type]),
+	.wc-block-components-textarea,
+	.wc-block-components-form .wc-block-components-textarea,
+	.wc-blocks-components-select .wc-blocks-components-select__select,
+	.wc-block-components-combobox .wc-block-components-combobox-control input.components-combobox-control__input,
+	.wc-block-components-form .wc-block-components-combobox .wc-block-components-combobox-control input.components-combobox-control__input {
+		border-color: $base-color;
+		border-radius: 0;
 
-	&:focus {
+		&:focus {
+			border-color: $accent-color;
+			box-shadow: inset 0 0 0 1px $accent-color;
+			outline: none;
+		}
+	}
+
+	.wc-blocks-components-select .wc-blocks-components-select__container {
+		border-radius: 0;
+	}
+
+	// Checkboxes and radio buttons.
+	.wc-block-components-checkbox .wc-block-components-checkbox__input[type="checkbox"],
+	.wc-block-components-radio-control .wc-block-components-radio-control__input {
+		border-color: $brand-color-alt;
+	}
+
+	.wc-block-components-checkbox .wc-block-components-checkbox__input[type="checkbox"] {
+		border-radius: 0;
+	}
+
+	.wc-block-components-checkbox .wc-block-components-checkbox__input[type="checkbox"]:checked {
+		background-color: $accent-color;
 		border-color: $accent-color;
-		box-shadow: inset 0 0 0 1px $accent-color;
-		outline: none;
 	}
-}
 
-.wc-blocks-components-select .wc-blocks-components-select__container {
-	border-radius: 0;
-}
+	.wc-block-components-checkbox .wc-block-components-checkbox__mark {
+		fill: #fff;
+	}
 
-// Checkboxes and radio buttons.
-.wc-block-components-checkbox .wc-block-components-checkbox__input[type="checkbox"],
-.wc-block-components-radio-control .wc-block-components-radio-control__input {
-	border-color: $brand-color-alt;
-}
+	.wc-block-components-radio-control .wc-block-components-radio-control__input:checked {
+		border-color: $accent-color;
 
-.wc-block-components-checkbox .wc-block-components-checkbox__input[type="checkbox"] {
-	border-radius: 0;
-}
+		&::before {
+			background-color: $accent-color;
+		}
+	}
 
-.wc-block-components-checkbox .wc-block-components-checkbox__input[type="checkbox"]:checked {
-	background-color: $accent-color;
-	border-color: $accent-color;
-}
+	// Boxes: order summary, payment and shipping options, quantity.
+	.wp-block-woocommerce-checkout-order-summary-block,
+	.wc-block-components-radio-control--highlight-checked,
+	.wc-block-components-radio-control-accordion-option,
+	.wc-block-components-quantity-selector,
+	.wc-block-components-quantity-selector::after {
+		border-color: $base-color;
+		border-radius: 0;
+	}
 
-.wc-block-components-checkbox .wc-block-components-checkbox__mark {
-	fill: #fff;
-}
-
-.wc-block-components-radio-control .wc-block-components-radio-control__input:checked {
-	border-color: $accent-color;
-
-	&::before {
+	// Sale badge in the cart.
+	.wc-block-components-sale-badge {
 		background-color: $accent-color;
-	}
-}
-
-// Boxes: order summary, payment and shipping options, quantity.
-.wp-block-woocommerce-checkout-order-summary-block,
-.wc-block-components-radio-control--highlight-checked,
-.wc-block-components-radio-control-accordion-option,
-.wc-block-components-quantity-selector,
-.wc-block-components-quantity-selector::after {
-	border-color: $base-color;
-	border-radius: 0;
-}
-
-/**
- * Product grids (Product Collection and the older grid blocks like On Sale Products).
- */
-
-// Buttons: the theme's square primary button instead of a pill.
-.wc-block-components-product-button .wp-block-button__link,
-.wc-block-grid__product-add-to-cart.wp-block-button .wp-block-button__link {
-	padding: 14px 16px;
-	font-weight: 700;
-	line-height: 1;
-	background-color: $accent-color;
-	color: #fff;
-	border: none;
-	border-radius: 0;
-	transition: background-color 0.2s, color 0.2s; // Colors only: Woo's styles load late, and "all" would animate the shape too.
-
-	&:hover,
-	&:focus {
-		background-color: $accent-color-alt;
+		border-color: $accent-color;
 		color: #fff;
-	}
-}
-
-// Sale badge: the theme's round badge (as the shop's default).
-.wc-block-components-product-sale-badge,
-.wc-block-grid .wc-block-grid__product-onsale {
-	width: 50px;
-	height: 50px;
-	padding: 0;
-	font-size: $small-fontsize;
-	font-weight: 700;
-	line-height: 50px;
-	text-transform: none;
-	background-color: $accent-color;
-	color: #fff;
-	border: none;
-	border-radius: 100%;
-}
-
-// The badge's wrapper is "aligned right": without this, the theme's spacing for aligned items pushes the picture down.
-.wc-block-components-product-image .wp-block-woocommerce-product-sale-badge {
-	margin: 0;
-}
-
-// Product titles in the text color, as in the shop.
-.wp-block-woocommerce-product-collection .wp-block-post-title a,
-.wc-block-grid__product-title {
-	color: $brand-color;
-
-	&:hover {
-		color: $accent-color;
-	}
-}
-
-/*
- * The same sizes and spacing as the shop page: picture, 16px bold title, small price, button below.
- * A font size picked in the editor (a "...-font-size" class) still wins; so do the alignments set on the block.
- */
-.wp-block-woocommerce-product-collection,
-.wc-block-grid {
-	.wc-block-components-product-image,
-	.wc-block-grid__product-image {
-		margin-bottom: $margin;
+		border-radius: 0;
 	}
 
-	.wp-block-post-title:not([class*="-font-size"]),
-	.wc-block-grid__product-title {
-		margin: 0;
-		padding: 8px 0;
-		font-size: $base-fontsize;
-		font-weight: 700;
-		line-height: 1.2;
-	}
-
-	.wc-block-components-product-price:not([class*="-font-size"]),
-	.wc-block-grid__product-price {
-		margin: 0 0 0.5em;
-		font-size: 0.857 * $base-fontsize;
+	// Notices: as the classic ones (light background, colored line), the block's own icon stays.
+	.wc-block-components-notice-banner {
+		background-color: $base-color-alt;
+		border: none;
+		border-top: 3px solid $accent-color;
+		border-radius: 0;
 		color: $brand-color;
-	}
 
-	.wc-block-components-product-button,
-	.wc-block-grid__product-add-to-cart.wp-block-button {
-		margin: $base-fontsize 0 $margin;
-
-		.wp-block-button__link {
-			font-size: $base-fontsize;
+		&.is-info {
+			background-color: $base-color-alt;
 		}
-	}
-}
-
-// The older grid blocks have no alignment setting: left, as the shop page.
-.wc-block-grid .wc-block-grid__product {
-	text-align: left;
-}
-
-// Sale badge slightly outside the picture's corner, as the shop page (on the side the block puts it).
-.wc-block-components-product-image .wc-block-components-product-sale-badge {
-	top: -10px;
-
-	&.alignright {
-		right: -10px;
-	}
-
-	&.alignleft {
-		left: -10px;
-	}
-}
-
-.wc-block-grid .wc-block-grid__product-onsale {
-	top: -10px;
-	right: auto;
-	left: -10px;
-}
-
-// Sale badge in the cart.
-.wc-block-components-sale-badge {
-	background-color: $accent-color;
-	border-color: $accent-color;
-	color: #fff;
-	border-radius: 0;
-}
-
-// Notices: as the classic ones (light background, colored line), the block's own icon stays.
-.wc-block-components-notice-banner {
-	background-color: $base-color-alt;
-	border: none;
-	border-top: 3px solid $accent-color;
-	border-radius: 0;
-	color: $brand-color;
-
-	&.is-info {
-		background-color: $base-color-alt;
-	}
-
-	> svg {
-		background-color: $accent-color;
-	}
-
-	&.is-success {
-		background-color: $base-color-alt;
-		border-top-color: $green;
 
 		> svg {
-			background-color: $green;
+			background-color: $accent-color;
 		}
-	}
 
-	&.is-error {
-		background-color: $base-color-alt;
-		border-top-color: $red;
+		&.is-success {
+			background-color: $base-color-alt;
+			border-top-color: $green;
 
-		> svg {
-			background-color: $red;
+			> svg {
+				background-color: $green;
+			}
 		}
-	}
 
-	&.is-warning {
-		background-color: $base-color-alt;
-		border-top-color: $yellow;
+		&.is-error {
+			background-color: $base-color-alt;
+			border-top-color: $red;
 
-		> svg {
-			background-color: $yellow;
+			> svg {
+				background-color: $red;
+			}
+		}
+
+		&.is-warning {
+			background-color: $base-color-alt;
+			border-top-color: $yellow;
+
+			> svg {
+				background-color: $yellow;
+			}
 		}
 	}
 }
