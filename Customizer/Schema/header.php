@@ -152,7 +152,7 @@ return array(
 	),
 	'menu_bg_color' => array(
 		'type'    => 'color',
-		'default' => '#f5f5f7',
+		'default' => '#f1f5f9',
 	),
 	'menu_font_color' => array(
 		'type'    => 'color',
@@ -214,7 +214,7 @@ return array(
 	),
 	'sub_menu_separator_color' => array(
 		'type'    => 'color',
-		'default' => '#f5f5f7',
+		'default' => '#f1f5f9',
 	),
 	'mobile_menu_options' => array(
 		'type'    => 'select',
@@ -276,7 +276,7 @@ return array(
 	),
 	'mobile_menu_border_color' => array(
 		'type'    => 'color',
-		'default' => '#dedee5', // As the stylesheet (var(--base-color)).
+		'default' => '#e2e8f0', // As the stylesheet (var(--base-color)).
 	),
 	'mobile_menu_submenu_arrow_color' => array(
 		'type'    => 'color',

@@ -97,7 +97,7 @@ return array(
 	),
 	'sidebar_bg_color' => array(
 		'type'    => 'color',
-		'default' => '#f5f5f7',
+		'default' => '#f1f5f9',
 	),
 	'404_headline' => array(
 		'type'    => 'text',
@@ -137,7 +137,7 @@ return array(
 	),
 	'breadcrumbs_background_color' => array(
 		'type'    => 'color',
-		'default' => '#dedee5',
+		'default' => '#e2e8f0',
 	),
 	'breadcrumbs_font_color' => array(
 		'type'    => 'color',

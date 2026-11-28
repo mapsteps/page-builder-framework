@@ -85,11 +85,11 @@ return array(
 	),
 	'woocommerce_single_tabs_background_color' => array(
 		'type'    => 'color',
-		'default' => '#dedee5', // As the stylesheet (var(--base-color)).
+		'default' => '#e2e8f0', // As the stylesheet (var(--base-color)).
 	),
 	'woocommerce_single_tabs_background_color_alt' => array(
 		'type'    => 'color',
-		'default' => '#f5f5f7',
+		'default' => '#f1f5f9',
 	),
 	'woocommerce_single_tabs_background_color_active' => array(
 		'type'    => 'color',

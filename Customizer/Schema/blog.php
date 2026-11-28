@@ -126,7 +126,7 @@ return array(
 	),
 	'{archive}_post_background_color' => array(
 		'type'    => 'color',
-		'default' => '#f5f5f7',
+		'default' => '#f1f5f9',
 	),
 	'{archive}_post_accent_color' => array(
 		'type'    => 'color',
@@ -191,7 +191,7 @@ return array(
 	),
 	'{single}_post_background_color' => array(
 		'type'    => 'color',
-		'default' => '#f5f5f7',
+		'default' => '#f1f5f9',
 	),
 	'{single}_post_title_size' => array(
 		'type'    => 'input-slider',

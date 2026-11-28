@@ -41,7 +41,7 @@ return array(
 	),
 	'footer_bg_color' => array(
 		'type'    => 'color',
-		'default' => '#f5f5f7',
+		'default' => '#f1f5f9',
 	),
 	'footer_font_color' => array(
 		'type'    => 'color',
