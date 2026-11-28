@@ -28,11 +28,11 @@ return array(
 	),
 	'page_accent_color' => array(
 		'type'    => 'color',
-		'default' => '#3ba9d2',
+		'default' => '#1a73a8',
 	),
 	'page_accent_color_alt' => array(
 		'type'    => 'color',
-		'default' => '#79c4e0',
+		'default' => '#3ba9d2',
 	),
 	'menu_logo_font_toggle' => array(
 		'type'    => 'toggle',
