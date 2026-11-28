@@ -48,7 +48,7 @@ prepares a list to decide from; nothing changes without your yes. Open decisions
 Area by area, like the Customizer rebuild: what's there, what's wrong, fix in small steps.
 
 - Templates: header, footer, blog, posts, pages, archives, search, 404 (and the hooks child themes rely on).
-- Integrations: WooCommerce (styling session running), EDD (review session running), then LifterLMS (its Customizer
+- Integrations: WooCommerce (styling session running), EDD (done, `EDD-REVIEW.md`), then LifterLMS (its Customizer
   settings file never loads, an unused style backup), Elementor / Elementor Pro, Beaver Builder / Beaver Themer, Divi,
   Header Footer Elementor, Premium's GenerateBlocks and Customizer import/export.
 - Block editor: its own construction zone, to be tackled too (user, November 28, 2026); not touched while fixing other
@@ -57,7 +57,7 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
 - Settings page code (e.g. the compatibility notice), the build scripts (`wpbf.mjs`), lint errors outside the
   Customizer.
 - Not tested yet (needs real shop data): WooCommerce products per row, cart count, AJAX add to cart, block cart/checkout
-  colors; EDD cart menu item, "Count" preview.
+  colors. (EDD's cart menu item and "Count" preview: tested and fixed, `EDD-REVIEW.md`.)
 - Theme Buttons: setting only the regular color leaves hover at the theme's default color (looks off). Idea: an empty
   Hover keeps the button's own color. User noticed it November 28, 2026; older than 2.13.
 - Customizer leftovers: the font list is sent 13 times (Customizer page could be half the size); typography select after
