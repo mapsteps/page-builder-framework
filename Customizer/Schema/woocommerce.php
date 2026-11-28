@@ -222,7 +222,7 @@ return array(
 	),
 	'woocommerce_loop_sale_background_color' => array(
 		'type'    => 'color',
-		'default' => '#4fe190',
+		'default' => '#1a73a8',
 	),
 	'woocommerce_loop_sale_font_color' => array(
 		'type'    => 'color',

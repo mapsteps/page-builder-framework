@@ -166,7 +166,7 @@ p.demo_store {
 }
 
 /**
- * Sale badge: as the Customizer's defaults (round, outside the picture, top left, green).
+ * Sale badge: as the Customizer's defaults (round, outside the picture, top left, accent color).
  * The Customizer's sale badge settings change it from there.
  */
 .woocommerce span.onsale,
@@ -185,7 +185,7 @@ p.demo_store {
 	line-height: 50px;
 	text-align: center;
 	border-radius: 100%;
-	background-color: #4fe190;
+	background-color: $accent-color;
 	color: #fff;
 	overflow: hidden;
 	z-index: 9;
