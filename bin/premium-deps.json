@@ -239,8 +239,7 @@
 		"wpbf-admin-page",
 		"wpbf-responsive",
 		"wpbf-site",
-		"wpbf-theme-settings",
-		"wpbf-woocommerce-smallscreen"
+		"wpbf-theme-settings"
 	],
 	"paths": [
 		"/img/page-builder-framework-logo.png"

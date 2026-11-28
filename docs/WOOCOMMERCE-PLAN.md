@@ -25,7 +25,15 @@ Keep WooCommerce's own styles switched on and add a thin layer on top that only 
 
 Woo updates then stop breaking layouts, and the block pages pick up the same look.
 
+Done November 28, 2026: Woo's own styles load again; the old copies (`assets/woocommerce/scss`,
+`css/min/woocommerce*-min.css`) are deleted.
+
 ## Keep working
+
+- Premium's custom breakpoints: Premium removes the theme's old `wpbf-woocommerce-smallscreen` stylesheet when custom
+  breakpoints are set (`inc/settings/functions.php`); that handle is gone now, so the line does nothing. Woo's own
+  small-screen styles switch at 768px; Premium should pass its breakpoint to Woo (`woocommerce_style_smallscreen_breakpoint`)
+  and drop the dead lines.
 
 - Every WooCommerce setting in the Customizer (`inc/customizer/styles/woocommerce.php` and the settings in
   `woocommerce-customizer-settings.php`): check each selector still wins over Woo's own styles.
