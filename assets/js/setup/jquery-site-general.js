@@ -86,7 +86,10 @@ export default function setupjQuerySite($) {
 		document.body.classList.remove("wpbf-is-tablet");
 		document.body.classList.remove("wpbf-is-mobile");
 
-		document.body.classList.add(bodyClass);
+		// No width yet (e.g. a hidden frame): no class, instead of an error that stops the rest of the script.
+		if (bodyClass) {
+			document.body.classList.add(bodyClass);
+		}
 	}
 
 	/**
