@@ -57,6 +57,8 @@ Still open:
 - The instant Customizer preview, a site without Premium, and the Customizer CSS as a file: covered by the code, not
   seen in the browser.
 - Existing shops will look a little different after the switch: say so in the release notes.
+- For the design pass (phone): product tabs wrap onto separate lines, each a box; the header with both cart items
+  (EDD and Woo, "Cart $199.00 -" plus count) wraps onto several lines next to the menu icon.
 
 ## Steps
 

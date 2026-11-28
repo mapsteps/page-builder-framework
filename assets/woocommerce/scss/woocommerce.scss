@@ -282,6 +282,31 @@ p.demo_store {
 	}
 }
 
+// Phones: a notice's button (e.g. "View cart") goes under the text instead of squeezing it into a narrow column.
+// Woo's layout file floats it through .woocommerce / .woocommerce-page, so this does too.
+@media (max-width: $mobile-breakpoint) {
+	.woocommerce-message,
+	.woocommerce-info,
+	.woocommerce-error,
+	.woocommerce .woocommerce-message,
+	.woocommerce .woocommerce-info,
+	.woocommerce .woocommerce-error,
+	.woocommerce-page .woocommerce-message,
+	.woocommerce-page .woocommerce-info,
+	.woocommerce-page .woocommerce-error {
+		// The button comes first in Woo's markup: stack the notice so it can move below the text.
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+
+		.button {
+			order: 1;
+			float: none;
+			margin-top: $margin-small;
+		}
+	}
+}
+
 /**
  * Star ratings: empty stars in the theme's light grey, filled stars in the text color.
  */
