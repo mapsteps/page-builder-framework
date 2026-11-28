@@ -26,16 +26,16 @@ defined( 'ABSPATH' ) || die( "Can't access directly" );
 
 			<?php if ( wpbf_svg_enabled() ) { ?>
 
-				<button id="wpbf-mobile-menu-toggle" class="wpbf-mobile-nav-item wpbf-mobile-menu-toggle" aria-label="<?php _e( 'Mobile Site Navigation', 'page-builder-framework' ); ?>" aria-controls="navigation" aria-expanded="false" aria-haspopup="true">
-					<span class="screen-reader-text"><?php _e( 'Menu Toggle', 'page-builder-framework' ); ?></span>
-					<?php echo wpbf_svg( 'hamburger' ); ?>
-					<?php echo wpbf_svg( 'times' ); ?>
+				<button id="wpbf-mobile-menu-toggle" class="wpbf-mobile-nav-item wpbf-mobile-menu-toggle" aria-label="<?php esc_attr_e( 'Mobile Site Navigation', 'page-builder-framework' ); ?>" aria-controls="navigation" aria-expanded="false" aria-haspopup="true">
+					<span class="screen-reader-text"><?php esc_html_e( 'Menu Toggle', 'page-builder-framework' ); ?></span>
+					<?php echo wpbf_svg( 'hamburger' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG markup from the theme. ?>
+					<?php echo wpbf_svg( 'times' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG markup from the theme. ?>
 				</button>
 
 			<?php } else { ?>
 
-				<button id="wpbf-mobile-menu-toggle" class="wpbf-mobile-nav-item wpbf-mobile-menu-toggle wpbff wpbff-hamburger" aria-label="<?php _e( 'Mobile Site Navigation', 'page-builder-framework' ); ?>" aria-controls="navigation" aria-expanded="false" aria-haspopup="true">
-					<span class="screen-reader-text"><?php _e( 'Menu Toggle', 'page-builder-framework' ); ?></span>
+				<button id="wpbf-mobile-menu-toggle" class="wpbf-mobile-nav-item wpbf-mobile-menu-toggle wpbff wpbff-hamburger" aria-label="<?php esc_attr_e( 'Mobile Site Navigation', 'page-builder-framework' ); ?>" aria-controls="navigation" aria-expanded="false" aria-haspopup="true">
+					<span class="screen-reader-text"><?php esc_html_e( 'Menu Toggle', 'page-builder-framework' ); ?></span>
 				</button>
 
 			<?php } ?>

@@ -183,7 +183,7 @@ function wpbf_run_settings_migrations() {
 			'mobile'  => false,
 		);
 
-		$theme_mod_array = json_encode( $theme_mod_array, true );
+		$theme_mod_array = wp_json_encode( $theme_mod_array, true );
 
 		set_theme_mod( 'menu_logo_size', $theme_mod_array );
 
@@ -202,7 +202,7 @@ function wpbf_run_settings_migrations() {
 			'mobile'  => $menu_logo_size_mobile,
 		);
 
-		$theme_mod_array = json_encode( $theme_mod_array, true );
+		$theme_mod_array = wp_json_encode( $theme_mod_array, true );
 
 		set_theme_mod( 'menu_logo_size', $theme_mod_array );
 
@@ -225,7 +225,7 @@ function wpbf_run_settings_migrations() {
 			'mobile'  => $menu_logo_font_size_mobile,
 		);
 
-		$theme_mod_array = json_encode( $theme_mod_array, true );
+		$theme_mod_array = wp_json_encode( $theme_mod_array, true );
 
 		set_theme_mod( 'menu_logo_font_size', $theme_mod_array );
 
@@ -248,7 +248,7 @@ function wpbf_run_settings_migrations() {
 			'mobile'  => $menu_logo_description_font_size_mobile,
 		);
 
-		$theme_mod_array = json_encode( $theme_mod_array, true );
+		$theme_mod_array = wp_json_encode( $theme_mod_array, true );
 
 		set_theme_mod( 'menu_logo_description_font_size', $theme_mod_array );
 
@@ -273,7 +273,7 @@ function wpbf_run_settings_migrations() {
 			'left'   => $sub_menu_padding_left,
 		);
 
-		$theme_mod_array = json_encode( $theme_mod_array, true );
+		$theme_mod_array = wp_json_encode( $theme_mod_array, true );
 
 		set_theme_mod( 'sub_menu_padding', $theme_mod_array );
 
@@ -299,7 +299,7 @@ function wpbf_run_settings_migrations() {
 			'left'   => $mobile_menu_padding_left,
 		);
 
-		$theme_mod_array = json_encode( $theme_mod_array, true );
+		$theme_mod_array = wp_json_encode( $theme_mod_array, true );
 
 		set_theme_mod( 'mobile_menu_padding', $theme_mod_array );
 
@@ -323,7 +323,7 @@ function wpbf_run_settings_migrations() {
 			'mobile'  => $woocommerce_loop_products_per_row_mobile ? $woocommerce_loop_products_per_row_mobile : '1',
 		);
 
-		$theme_mod_array = json_encode( $theme_mod_array, true );
+		$theme_mod_array = wp_json_encode( $theme_mod_array, true );
 
 		set_theme_mod( 'woocommerce_loop_products_per_row', $theme_mod_array );
 
@@ -370,7 +370,7 @@ function wpbf_run_settings_migrations() {
 				'mobile_left'    => $boxed_padding_left_mobile,
 			);
 
-			$theme_mod_array = json_encode( $theme_mod_array, true );
+			$theme_mod_array = wp_json_encode( $theme_mod_array, true );
 
 			set_theme_mod( $archive . '_boxed_padding', $theme_mod_array );
 
@@ -426,7 +426,7 @@ function wpbf_run_settings_migrations() {
 			'mobile_left'    => $boxed_padding_left_mobile,
 		);
 
-		$theme_mod_array = json_encode( $theme_mod_array, true );
+		$theme_mod_array = wp_json_encode( $theme_mod_array, true );
 
 		set_theme_mod( 'single_boxed_padding', $theme_mod_array );
 
@@ -480,7 +480,7 @@ function wpbf_run_settings_migrations() {
 			'mobile_left'    => $page_padding_left_mobile,
 		);
 
-		$theme_mod_array = json_encode( $theme_mod_array, true );
+		$theme_mod_array = wp_json_encode( $theme_mod_array, true );
 
 		set_theme_mod( 'page_padding', $theme_mod_array );
 
@@ -534,7 +534,7 @@ function wpbf_run_settings_migrations() {
 			'mobile_left'    => $sidebar_widget_padding_left_mobile,
 		);
 
-		$theme_mod_array = json_encode( $theme_mod_array, true );
+		$theme_mod_array = wp_json_encode( $theme_mod_array, true );
 
 		set_theme_mod( 'sidebar_widget_padding', $theme_mod_array );
 
@@ -555,6 +555,7 @@ function wpbf_run_settings_migrations() {
 
 	}
 
+	// phpcs:disable Squiz.PHP.CommentedOutCode.Found, Squiz.Commenting.InlineComment.InvalidEndChar -- Kept on purpose for a future conversion.
 	// Page boxed padding.
 	// This conversion is wrong as we need only one field per breakpoint (we are only working with left & right padding, not all around).
 	// It remains here for the future.
@@ -583,6 +584,7 @@ function wpbf_run_settings_migrations() {
 	// set_theme_mod( 'page_boxed_padding', $theme_mod_array );
 
 	// }
+	// phpcs:enable Squiz.PHP.CommentedOutCode.Found, Squiz.Commenting.InlineComment.InvalidEndChar
 
 	// Clean up previous BFCM admin notice dismissals.
 	$bfcm2021 = get_option( 'wpbf_bfcm_notice_dismissed' );

@@ -2,7 +2,7 @@
 /**
  * Header Footer Elementor integration.
  *
- * https://wordpress.org/plugins/header-footer-elementor/
+ * See https://wordpress.org/plugins/header-footer-elementor/
  *
  * @package Page Builder Framework
  * @subpackage Integration

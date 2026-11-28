@@ -24,7 +24,7 @@ function wpbf_main_menu_fallback() {
 
 		<ul class="wpbf-menu">
 			<li class="menu-item">
-				<a href="javascript:void(0)" onclick="parent.wp.customize.panel( 'nav_menus' ).focus()"><?php _e( 'Add Menu', 'page-builder-framework' ); ?></a>
+				<a href="javascript:void(0)" onclick="parent.wp.customize.panel( 'nav_menus' ).focus()"><?php esc_html_e( 'Add Menu', 'page-builder-framework' ); ?></a>
 			</li>
 		</ul>
 
@@ -36,7 +36,7 @@ function wpbf_main_menu_fallback() {
 
 		<ul class="wpbf-menu">
 			<li class="menu-item">
-				<a href="<?php echo esc_url( admin_url( '/nav-menus.php' ) ); ?>"><?php _e( 'Add Menu', 'page-builder-framework' ); ?></a>
+				<a href="<?php echo esc_url( admin_url( '/nav-menus.php' ) ); ?>"><?php esc_html_e( 'Add Menu', 'page-builder-framework' ); ?></a>
 			</li>
 		</ul>
 
@@ -63,7 +63,7 @@ function wpbf_mobile_menu_fallback() {
 
 		<ul class="wpbf-mobile-menu">
 			<li class="menu-item">
-				<a href="javascript:void(0)" onclick="parent.wp.customize.panel( 'nav_menus' ).focus()"><?php _e( 'Add Menu', 'page-builder-framework' ); ?></a>
+				<a href="javascript:void(0)" onclick="parent.wp.customize.panel( 'nav_menus' ).focus()"><?php esc_html_e( 'Add Menu', 'page-builder-framework' ); ?></a>
 			</li>
 		</ul>
 
@@ -75,7 +75,7 @@ function wpbf_mobile_menu_fallback() {
 
 		<ul class="wpbf-mobile-menu">
 			<li class="menu-item">
-				<a href="<?php echo esc_url( admin_url( '/nav-menus.php' ) ); ?>"><?php _e( 'Add Menu', 'page-builder-framework' ); ?></a>
+				<a href="<?php echo esc_url( admin_url( '/nav-menus.php' ) ); ?>"><?php esc_html_e( 'Add Menu', 'page-builder-framework' ); ?></a>
 			</li>
 		</ul>
 
@@ -100,13 +100,13 @@ function wpbf_menu_fallback() {
 
 		?>
 
-		<a href="javascript:void(0)" onclick="parent.wp.customize.panel( 'nav_menus' ).focus()"><?php _e( 'Add Menu', 'page-builder-framework' ); ?></a>
+		<a href="javascript:void(0)" onclick="parent.wp.customize.panel( 'nav_menus' ).focus()"><?php esc_html_e( 'Add Menu', 'page-builder-framework' ); ?></a>
 
 		<?php
 
 	} elseif ( current_user_can( 'edit_theme_options' ) ) {
 
-		echo '<a href="' . esc_url( admin_url( '/nav-menus.php' ) ) . '">' . __( 'Add Menu', 'page-builder-framework' ) . '</a>';
+		echo '<a href="' . esc_url( admin_url( '/nav-menus.php' ) ) . '">' . esc_html__( 'Add Menu', 'page-builder-framework' ) . '</a>';
 
 	}
 
@@ -175,8 +175,3 @@ function wpbf_remove_background_link() {
 
 }
 add_action( 'admin_menu', 'wpbf_remove_background_link', 999 );
-
-/**
- * Allow for shortcodes in nav menu items.
- */
-// add_filter( 'wp_nav_menu_items', 'do_shortcode' );

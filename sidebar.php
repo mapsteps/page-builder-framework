@@ -24,8 +24,8 @@ $sidebar = apply_filters( 'wpbf_do_sidebar', 'sidebar-1' );
 		<?php if ( current_user_can( 'edit_theme_options' ) ) { ?>
 
 			<div class="widget no-widgets">
-				<?php _e( 'Your Sidebar Widgets will appear here.', 'page-builder-framework' ); ?><br>
-				<a href='<?php echo esc_url( admin_url( 'widgets.php' ) ); ?>'><?php _e( 'Add Widgets', 'page-builder-framework' ); ?></a>
+				<?php esc_html_e( 'Your Sidebar Widgets will appear here.', 'page-builder-framework' ); ?><br>
+				<a href='<?php echo esc_url( admin_url( 'widgets.php' ) ); ?>'><?php esc_html_e( 'Add Widgets', 'page-builder-framework' ); ?></a>
 			</div>
 
 		<?php } ?>

@@ -154,6 +154,10 @@ add_filter( 'wpbf_sidebar_layout', 'wpbf_edd_sidebar_layout' );
 
 /**
  * Construct cart menu item.
+ *
+ * @param string $markup The wrapper element, li by default.
+ *
+ * @return string The cart menu item markup.
  */
 function wpbf_edd_menu_item( $markup = 'li' ) {
 
@@ -252,7 +256,7 @@ function wpbf_edd_menu_icon_mobile() {
 	$menu_item .= wpbf_edd_menu_item();
 	$menu_item .= '</ul>';
 
-	echo $menu_item;
+	echo $menu_item; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Cart menu item markup, escaped where it is built.
 
 }
 add_action( 'wpbf_before_mobile_toggle', 'wpbf_edd_menu_icon_mobile' );
@@ -283,7 +287,7 @@ function wpbf_edd_fragments() {
 
 	check_ajax_referer( 'edd_ajax_nonce', 'security' );
 
-	echo wpbf_edd_menu_item();
+	echo wpbf_edd_menu_item(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Cart menu item markup, escaped where it is built.
 	die();
 
 }

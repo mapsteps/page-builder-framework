@@ -21,9 +21,9 @@ add_action( 'wp', 'wpbf_lifterlms_remove_archive_sidebar' );
 /**
  * Display LifterLMS course and lesson sidebars.
  *
- * @param string $id The default sidebar id
+ * @param string $sidebar_id The default sidebar ID.
  *
- * @return string $id The updated sidebar id
+ * @return string The updated sidebar ID.
  */
 function wpbf_lifterlms_sidebar_function( $sidebar_id ) {
 
@@ -39,7 +39,7 @@ add_filter( 'llms_get_theme_default_sidebar', 'wpbf_lifterlms_sidebar_function' 
  *
  * This is the preferred/opinionated default state.
  *
- * @param string $layout The sidebar layout
+ * @param string $layout The sidebar layout.
  *
  * @return string $layout The updated sidebar layout
  */
@@ -60,7 +60,7 @@ add_filter( 'wpbf_sidebar_layout', 'wpbf_lifterlms_default_archive_sidebars' );
  *
  * This is the preferred/opinionated default state.
  *
- * @param string $layout The sidebar layout
+ * @param string $layout The sidebar layout.
  *
  * @return string $layout The updated sidebar layout
  */
@@ -81,7 +81,7 @@ add_filter( 'wpbf_sidebar_layout', 'wpbf_lifterlms_remove_course_sidebar_if_not_
  * We must do this as they don't provide a more convenient way to manipulate sidebars on quizzes.
  * Simply replacing the sidebar won't work so we follow their process of replacing the widgets.
  *
- * @param array $widgets The widgets array
+ * @param array $widgets The widgets array.
  *
  * @return array $widgets The updated widgets array
  */
@@ -130,7 +130,7 @@ add_action( 'wp', 'wpbf_lifterlms_remove_header_footer' );
 /**
  * Add an arbitrary plugin directory to the list.
  *
- * @param array $dirs Array of paths to directories to load LifterLMS templates from
+ * @param array $dirs Array of paths to directories to load LifterLMS templates from.
  *
  * @return array $dirs Updated array of paths
  */
@@ -143,6 +143,13 @@ function wpbf_lifterlms_theme_override_dirs( $dirs ) {
 }
 add_filter( 'lifterlms_theme_override_directories', 'wpbf_lifterlms_theme_override_dirs', 10, 1 );
 
+/**
+ * Remove the page title from the LifterLMS account dashboard.
+ *
+ * @param string|false $title The title markup.
+ *
+ * @return string|false The title markup, or false on the account page.
+ */
 function wpbf_lifterlms_remove_title_from_dashboard( $title ) {
 
 	if ( is_llms_account_page() ) {

@@ -38,9 +38,9 @@ $post_classes[]         = 'wpbf-post-style-' . $style;
 
 			<?php
 			if ( ! empty( $template_parts_content ) && is_array( $template_parts_content ) ) {
-				if ( in_array( 'post', $template_parts_content ) ) {
+				if ( in_array( 'post', $template_parts_content, true ) ) {
 						the_content();
-				} elseif ( in_array( 'excerpt', $template_parts_content ) ) {
+				} elseif ( in_array( 'excerpt', $template_parts_content, true ) ) {
 						the_excerpt();
 				}
 			}
@@ -55,7 +55,7 @@ $post_classes[]         = 'wpbf-post-style-' . $style;
 
 		</section>
 
-		<?php if ( $template_parts_footer != false ) { ?>
+		<?php if ( $template_parts_footer ) { ?>
 
 			<footer class="article-footer">
 

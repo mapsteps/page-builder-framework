@@ -24,4 +24,4 @@ $grid_gap = wpbf_mod( 'sidebar_gap' );
 
 <?php do_action( 'wpbf_sidebar_left' ); ?>
 
-<main id="main" class="wpbf-main wpbf-medium-2-3<?php echo wpbf_archive_class(); ?>">
+<main id="main" class="wpbf-main wpbf-medium-2-3<?php echo esc_attr( wpbf_archive_class() ); ?>">

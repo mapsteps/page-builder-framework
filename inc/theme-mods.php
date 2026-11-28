@@ -116,11 +116,11 @@ function wpbf_search_menu_item( $is_inside_main_menu = true, $is_mobile = false 
 
 	$class = $is_mobile ? 'wpbf-mobile-nav-item' : 'wpbf-nav-item';
 
-	// If we have a shop, let's call the product search form
+	// If we have a shop, let's call the product search form.
 	if ( class_exists( 'WooCommerce' ) && get_theme_mod( 'woocommerce_search_menu_item' ) ) {
-		$search_form = get_product_search_form( $echo = false );
+		$search_form = get_product_search_form( false );
 	} else {
-		$search_form = get_search_form( $echo = false );
+		$search_form = get_search_form( false );
 	}
 
 	// Allow the search form to be filtered for more flexibility.
@@ -180,7 +180,7 @@ function wpbf_search_menu_icon_mobile() {
 		return;
 	}
 
-	echo wpbf_search_menu_item( $is_navigation = false, $is_mobile = true );
+	echo wpbf_search_menu_item( false, true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Menu item markup with the search form, built by the theme.
 
 }
 add_action( 'wpbf_before_mobile_toggle', 'wpbf_search_menu_icon_mobile', 20 );
@@ -248,7 +248,7 @@ add_filter( 'wpbf_next_post_link', 'wpbf_next_post_link' );
 /**
  * Previous post link.
  *
- * @param string $next The previous post link.
+ * @param string $prev The previous post link.
  *
  * @return string The updated post link.
  */
@@ -386,6 +386,10 @@ add_filter( 'wpbf_logo_mobile', 'wpbf_mobile_logo' );
  * Auto collapse mobile sub-menu navigation class.
  *
  * Add class to .wpbf-navigation if auto collapse sub-menu enabled.
+ *
+ * @param string $classes The navigation classes.
+ *
+ * @return string The updated navigation classes.
  */
 function wpbf_mobile_sub_menu_auto_collapse_class( $classes ) {
 
@@ -423,7 +427,7 @@ function wpbf_theme_color_meta() {
 	}
 
 	// Output.
-	echo '<meta name="theme-color" content="' . $theme_color . '">';
+	echo '<meta name="theme-color" content="' . esc_attr( $theme_color ) . '">';
 
 }
 add_action( 'wp_head', 'wpbf_theme_color_meta' );

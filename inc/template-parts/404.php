@@ -20,15 +20,15 @@ defined( 'ABSPATH' ) || die( "Can't access directly" );
 
 		<?php do_action( 'wpbf_inner_content_open' ); ?>
 
-		<main id="main" class="wpbf-main<?php echo wpbf_singular_class(); ?>">
+		<main id="main" class="wpbf-main<?php echo esc_attr( wpbf_singular_class() ); ?>">
 
 			<div class="wpbf-text-center">
 
-				<?php echo '<h1 class="entry-title" itemprop="headline">' . apply_filters( 'wpbf_404_headline', __( "404 - This page couldn't be found.", 'page-builder-framework' ) ) . '</h1>'; ?>
+				<?php echo '<h1 class="entry-title" itemprop="headline">' . wp_kses_post( apply_filters( 'wpbf_404_headline', __( "404 - This page couldn't be found.", 'page-builder-framework' ) ) ) . '</h1>'; ?>
 
 				<div class="wpbf-container-center wpbf-medium-1-2" itemprop="text">
 
-					<?php echo '<p>' . apply_filters( 'wpbf_404_text', __( "Oops! We're sorry, this page couldn't be found!", 'page-builder-framework' ) ) . '</p>'; ?>
+					<?php echo '<p>' . wp_kses_post( apply_filters( 'wpbf_404_text', __( "Oops! We're sorry, this page couldn't be found!", 'page-builder-framework' ) ) ) . '</p>'; ?>
 
 					<?php get_search_form(); ?>
 

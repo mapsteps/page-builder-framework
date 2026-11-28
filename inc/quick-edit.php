@@ -29,7 +29,7 @@ function wpbf_quick_edit_layout( $column_name, $post_type, $taxonomy ) {
 
 			<div class="wpbf-quick-edit-col">
 				<h4>
-					<?php _e( 'Layout', 'page-builder-framework' ); ?>
+					<?php esc_html_e( 'Layout', 'page-builder-framework' ); ?>
 				</h4>
 
 				<div class="wpbf-quick-edit-fields-area" data-wpbf-fields-group-name="layout" data-wpbf-fields-group-type="radio">
@@ -39,7 +39,7 @@ function wpbf_quick_edit_layout( $column_name, $post_type, $taxonomy ) {
 							<input type="radio" name="wpbf_options[]" value="layout-global" class="wpbf-quick-edit-use-preset" data-wpbf-preset-name="layout" />
 						</div>
 						<label for="" class="wpbf-quick-edit-label">
-							<?php _e( 'Inherit Global Settings', 'page-builder-framework' ); ?>
+							<?php esc_html_e( 'Inherit Global Settings', 'page-builder-framework' ); ?>
 						</label>
 					</div>
 
@@ -48,7 +48,7 @@ function wpbf_quick_edit_layout( $column_name, $post_type, $taxonomy ) {
 							<input type="radio" name="wpbf_options[]" value="full-width" class="wpbf-quick-edit-use-preset" data-wpbf-preset-name="layout" />
 						</div>
 						<label for="" class="wpbf-quick-edit-label">
-							<?php _e( 'Full Width', 'page-builder-framework' ); ?>
+							<?php esc_html_e( 'Full Width', 'page-builder-framework' ); ?>
 						</label>
 					</div>
 
@@ -57,7 +57,7 @@ function wpbf_quick_edit_layout( $column_name, $post_type, $taxonomy ) {
 							<input type="radio" name="wpbf_options[]" value="contained" class="wpbf-quick-edit-use-preset" data-wpbf-preset-name="layout" />
 						</div>
 						<label for="" class="wpbf-quick-edit-label">
-							<?php _e( 'Contained', 'page-builder-framework' ); ?>
+							<?php esc_html_e( 'Contained', 'page-builder-framework' ); ?>
 						</label>
 					</div>
 
@@ -69,7 +69,7 @@ function wpbf_quick_edit_layout( $column_name, $post_type, $taxonomy ) {
 
 			<div class="wpbf-quick-edit-col">
 				<h4>
-					<?php _e( 'Disable Elements', 'page-builder-framework' ); ?>
+					<?php esc_html_e( 'Disable Elements', 'page-builder-framework' ); ?>
 				</h4>
 
 				<div class="wpbf-quick-edit-fields-area" data-wpbf-fields-group-name="checked-removals" data-wpbf-fields-group-type="checkbox">
@@ -79,7 +79,7 @@ function wpbf_quick_edit_layout( $column_name, $post_type, $taxonomy ) {
 							<input type="checkbox" name="wpbf_options[]" value="remove-title" class="wpbf-quick-edit-use-preset" data-wpbf-preset-name="checked-removals" />
 						</div>
 						<label for="" class="wpbf-quick-edit-label">
-							<?php _e( 'Page Title', 'page-builder-framework' ); ?>
+							<?php esc_html_e( 'Page Title', 'page-builder-framework' ); ?>
 						</label>
 					</div>
 
@@ -88,7 +88,7 @@ function wpbf_quick_edit_layout( $column_name, $post_type, $taxonomy ) {
 							<input type="checkbox" name="wpbf_options[]" value="remove-featured" class="wpbf-quick-edit-use-preset" data-wpbf-preset-name="checked-removals" />
 						</div>
 						<label for="" class="wpbf-quick-edit-label">
-							<?php _e( 'Featured Image', 'page-builder-framework' ); ?>
+							<?php esc_html_e( 'Featured Image', 'page-builder-framework' ); ?>
 						</label>
 					</div>
 
@@ -97,7 +97,7 @@ function wpbf_quick_edit_layout( $column_name, $post_type, $taxonomy ) {
 							<input type="checkbox" name="wpbf_options[]" value="remove-header" class="wpbf-quick-edit-use-preset" data-wpbf-preset-name="checked-removals" />
 						</div>
 						<label for="" class="wpbf-quick-edit-label">
-							<?php _e( 'Header', 'page-builder-framework' ); ?>
+							<?php esc_html_e( 'Header', 'page-builder-framework' ); ?>
 						</label>
 					</div>
 
@@ -106,7 +106,7 @@ function wpbf_quick_edit_layout( $column_name, $post_type, $taxonomy ) {
 							<input type="checkbox" name="wpbf_options[]" value="remove-footer" class="wpbf-quick-edit-use-preset" data-wpbf-preset-name="checked-removals" />
 						</div>
 						<label for="" class="wpbf-quick-edit-label">
-							<?php _e( 'Footer', 'page-builder-framework' ); ?>
+							<?php esc_html_e( 'Footer', 'page-builder-framework' ); ?>
 						</label>
 					</div>
 
@@ -118,7 +118,7 @@ function wpbf_quick_edit_layout( $column_name, $post_type, $taxonomy ) {
 
 			<div class="wpbf-quick-edit-col">
 				<h4>
-					<?php _e( 'Sidebar', 'page-builder-framework' ); ?>
+					<?php esc_html_e( 'Sidebar', 'page-builder-framework' ); ?>
 				</h4>
 
 				<div class="wpbf-quick-edit-fields-area" data-wpbf-fields-group-name="sidebar-position" data-wpbf-fields-group-type="radio">
@@ -128,7 +128,7 @@ function wpbf_quick_edit_layout( $column_name, $post_type, $taxonomy ) {
 							<input type="radio" name="wpbf_sidebar_position" value="global" class="wpbf-quick-edit-use-preset" data-wpbf-preset-name="sidebar-position" />
 						</div>
 						<label for="" class="wpbf-quick-edit-label">
-							<?php _e( 'Inherit Global Settings', 'page-builder-framework' ); ?>
+							<?php esc_html_e( 'Inherit Global Settings', 'page-builder-framework' ); ?>
 						</label>
 					</div>
 
@@ -137,7 +137,7 @@ function wpbf_quick_edit_layout( $column_name, $post_type, $taxonomy ) {
 							<input type="radio" name="wpbf_sidebar_position" value="right" class="wpbf-quick-edit-use-preset" data-wpbf-preset-name="sidebar-position" />
 						</div>
 						<label for="" class="wpbf-quick-edit-label">
-							<?php _e( 'Right Sidebar', 'page-builder-framework' ); ?>
+							<?php esc_html_e( 'Right Sidebar', 'page-builder-framework' ); ?>
 						</label>
 					</div>
 
@@ -146,7 +146,7 @@ function wpbf_quick_edit_layout( $column_name, $post_type, $taxonomy ) {
 							<input type="radio" name="wpbf_sidebar_position" value="left" class="wpbf-quick-edit-use-preset" data-wpbf-preset-name="sidebar-position" />
 						</div>
 						<label for="" class="wpbf-quick-edit-label">
-							<?php _e( 'Left Sidebar', 'page-builder-framework' ); ?>
+							<?php esc_html_e( 'Left Sidebar', 'page-builder-framework' ); ?>
 						</label>
 					</div>
 
@@ -155,7 +155,7 @@ function wpbf_quick_edit_layout( $column_name, $post_type, $taxonomy ) {
 							<input type="radio" name="wpbf_sidebar_position" value="none" class="wpbf-quick-edit-use-preset" data-wpbf-preset-name="sidebar-position" />
 						</div>
 						<label for="" class="wpbf-quick-edit-label">
-							<?php _e( 'No Sidebar', 'page-builder-framework' ); ?>
+							<?php esc_html_e( 'No Sidebar', 'page-builder-framework' ); ?>
 						</label>
 					</div>
 

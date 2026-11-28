@@ -35,7 +35,7 @@ function wpbf_body_classes( $classes ) {
 	$classes[] = 'none' === $sidebar_layout ? 'wpbf-no-sidebar' : 'wpbf-sidebar-' . $sidebar_layout;
 
 	// Full width body class.
-	$inner_content = wpbf_inner_content( $echo = false );
+	$inner_content = wpbf_inner_content( false );
 
 	if ( ! $inner_content ) {
 		$classes[] = 'wpbf-full-width';

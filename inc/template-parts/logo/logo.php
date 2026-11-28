@@ -34,12 +34,12 @@ if ( has_custom_logo() ) {
 
 	$custom_logo_width  = $custom_logo_data[1];
 	$custom_logo_height = $custom_logo_data[2];
-	$dimensions         = $custom_logo_type['ext'] === 'svg' ? '' : ' width="' . esc_attr( $custom_logo_width ) . '" height="' . esc_attr( $custom_logo_height ) . '"';
+	$dimensions         = 'svg' === $custom_logo_type['ext'] ? '' : ' width="' . esc_attr( $custom_logo_width ) . '" height="' . esc_attr( $custom_logo_height ) . '"';
 
-	echo '<div class="wpbf-logo"' . wpbf_logo_attributes() . ' itemscope="itemscope" itemtype="https://schema.org/Organization">';
+	echo '<div class="wpbf-logo"' . wpbf_logo_attributes() . ' itemscope="itemscope" itemtype="https://schema.org/Organization">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attribute string from the wpbf_logo_attributes filter, printed as is.
 	do_action( 'wpbf_before_logo' );
 	echo '<a href="' . esc_url( $menu_logo_url ) . '" itemprop="url">';
-	echo '<img src="' . esc_url( $custom_logo_url ) . '" alt="' . esc_attr( $menu_alt_tag ) . '" title="' . esc_attr( $menu_title_tag ) . '"' . $dimensions . ' itemprop="logo" />';
+	echo '<img src="' . esc_url( $custom_logo_url ) . '" alt="' . esc_attr( $menu_alt_tag ) . '" title="' . esc_attr( $menu_title_tag ) . '"' . $dimensions . ' itemprop="logo" />'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $dimensions is built from escaped values above.
 	echo '</a>';
 	do_action( 'wpbf_after_logo' );
 	echo '</div>';

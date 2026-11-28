@@ -38,7 +38,7 @@ if ( is_page() ) {
 
 ?>
 
-<div class="wpbf-<?php echo $class; ?>-image-wrapper">
+<div class="wpbf-<?php echo esc_attr( $class ); ?>-image-wrapper">
 	<?php
 	the_post_thumbnail( apply_filters( 'wpbf_single_post_thumbnail_size', 'full' ), array(
 		'class'    => 'wpbf-' . $class . '-image',

@@ -24,7 +24,7 @@ defined( 'ABSPATH' ) || die( "Can't access directly" );
 
 			<?php do_action( 'wpbf_before_main_menu' ); ?>
 
-			<nav id="navigation" class="wpbf-clearfix" itemscope="itemscope" itemtype="https://schema.org/SiteNavigationElement" aria-label="<?php _e( 'Site Navigation', 'page-builder-framework' ); ?>">
+			<nav id="navigation" class="wpbf-clearfix" itemscope="itemscope" itemtype="https://schema.org/SiteNavigationElement" aria-label="<?php esc_attr_e( 'Site Navigation', 'page-builder-framework' ); ?>">
 
 				<?php do_action( 'wpbf_main_menu_open' ); ?>
 

@@ -22,7 +22,7 @@ defined( 'ABSPATH' ) || die( "Can't access directly" );
 
 <body <?php body_class(); ?> <?php wpbf_body_schema_markup(); ?>>
 
-	<a class="screen-reader-text skip-link" href="#content" title="<?php echo esc_attr__( 'Skip to content', 'page-builder-framework' ); ?>"><?php _e( 'Skip to content', 'page-builder-framework' ); ?></a>
+	<a class="screen-reader-text skip-link" href="#content" title="<?php echo esc_attr__( 'Skip to content', 'page-builder-framework' ); ?>"><?php esc_html_e( 'Skip to content', 'page-builder-framework' ); ?></a>
 
 	<?php do_action( 'wp_body_open' ); ?>
 

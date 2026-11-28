@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || die( "Can't access directly" );
  */
 function wpbf_elementor_locations( $elementor_theme_manager ) {
 
-	// Replace
+	// Replace.
 	$elementor_theme_manager->register_location(
 		'pre-header',
 		[
@@ -61,7 +61,7 @@ function wpbf_elementor_locations( $elementor_theme_manager ) {
 		]
 	);
 
-	// Hooks
+	// Hooks.
 	$elementor_theme_manager->register_location(
 		'before-content',
 		[

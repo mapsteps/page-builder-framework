@@ -133,7 +133,7 @@ function wpbf_woo_output_content_wrapper() {
 
 	do_action( 'wpbf_sidebar_left' );
 
-	echo '<main id="main" class="wpbf-main wpbf-medium-2-3' . wpbf_archive_class() . '">';
+	echo '<main id="main" class="wpbf-main wpbf-medium-2-3' . esc_attr( wpbf_archive_class() ) . '">';
 
 	do_action( 'wpbf_main_content_open' );
 
@@ -410,7 +410,7 @@ function wpbf_woo_loop_category() {
 		global $product;
 		$categories = function_exists( 'wc_get_product_category_list' ) ? wc_get_product_category_list( get_the_ID(), ',', '', '' ) : $product->get_categories( ',', '', '' );
 
-		$categories = strip_tags( $categories );
+		$categories = wp_strip_all_tags( $categories );
 		if ( $categories ) {
 			list( $parent_category ) = explode( ',', $categories );
 			echo esc_html( $parent_category );
@@ -427,7 +427,7 @@ function wpbf_woo_loop_category() {
 function wpbf_woo_loop_title() {
 
 	echo '<a href="' . esc_url( get_the_permalink() ) . '" class="woocommerce-LoopProduct-link woocommerce-loop-product__link">';
-	echo '<h3 class="woocommerce-loop-product__title">' . get_the_title() . '</h3>';
+	echo '<h3 class="woocommerce-loop-product__title">' . wp_kses_post( get_the_title() ) . '</h3>';
 	echo '</a>';
 
 }
@@ -511,7 +511,6 @@ function wpbf_woo_loop_content() {
  */
 function wpbf_loop_columns() {
 
-	// $products_per_row = json_decode( get_theme_mod( 'woocommerce_loop_products_per_row' ), true );
 	$products_per_row = get_theme_mod( 'woocommerce_loop_products_per_row' );
 	$columns          = wpbf_get_theme_mod_value( $products_per_row, 'desktop', 4, true );
 
@@ -645,7 +644,7 @@ function wpbf_woo_menu_icon_mobile() {
 	$menu_item .= wpbf_woo_menu_item();
 	$menu_item .= '</ul>';
 
-	echo $menu_item;
+	echo $menu_item; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Cart menu item markup, escaped where it is built.
 
 }
 add_action( 'wpbf_before_mobile_toggle', 'wpbf_woo_menu_icon_mobile' );
@@ -661,11 +660,11 @@ function wpbf_woo_fragments( $fragments ) {
 	global $woocommerce;
 
 	ob_start();
-	echo wpbf_woo_menu_item();
+	echo wpbf_woo_menu_item(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Cart menu item markup, escaped where it is built.
 	$fragments['li.wpbf-woo-menu-item'] = ob_get_clean();
 
 	ob_start();
-	echo wpbf_woo_menu_item( $markup = 'div' );
+	echo wpbf_woo_menu_item( 'div' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Cart menu item markup, escaped where it is built.
 	$fragments['div.wpbf-woo-menu-item'] = ob_get_clean();
 
 	return $fragments;
@@ -681,9 +680,9 @@ add_filter( 'woocommerce_add_to_cart_fragments', 'wpbf_woo_fragments' );
  *
  * @return string The modified redirection url.
  */
-function wpbf_woo_single_add_to_cart_prevent_redirect( $location, $status ) {
+function wpbf_woo_single_add_to_cart_prevent_redirect( $location, $status ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Matches the wp_redirect filter signature.
 
-	if ( ! wp_doing_ajax() || ! isset( $_POST['action'] ) || 'wpbf_woo_single_add_to_cart' !== $_POST['action'] ) {
+	if ( ! wp_doing_ajax() || ! isset( $_POST['action'] ) || 'wpbf_woo_single_add_to_cart' !== $_POST['action'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only reads which Ajax action is running; nothing is saved here.
 		return $location;
 	}
 
@@ -708,7 +707,7 @@ function wpbf_woo_single_add_to_cart() {
 	} else {
 		$notice_notices = wc_get_notices( 'notice' );
 		$error_notices  = wc_get_notices( 'error' );
-		$notices        = array_merge( $error_notices, $error_notices );
+		$notices        = array_merge( $error_notices, $notice_notices );
 
 		wc_clear_notices();
 		wp_send_json_error( $notices, 401 );
@@ -725,7 +724,7 @@ function wpbf_woo_before_quantity_input_field() {
 	?>
 
 	<button type="button" class="wpbf-qty-control wpbf-qty-decrease">
-		<span class="screen-reader-text"><?php _e( 'Decrease quantity', 'page-builder-framework' ); ?></span>
+		<span class="screen-reader-text"><?php esc_html_e( 'Decrease quantity', 'page-builder-framework' ); ?></span>
 	</button>
 
 	<?php
@@ -738,7 +737,7 @@ function wpbf_woo_after_quantity_input_field() {
 	?>
 
 	<button type="button" class="wpbf-qty-control wpbf-qty-increase">
-		<span class="screen-reader-text"><?php _e( 'Increase quantity', 'page-builder-framework' ); ?></span>
+		<span class="screen-reader-text"><?php esc_html_e( 'Increase quantity', 'page-builder-framework' ); ?></span>
 	</button>
 
 	<?php
@@ -760,7 +759,7 @@ add_action( 'wp', 'wpbf_woo_qty_increase_decrease_button' );
 /**
  * Filter Nested Category Layout for WooCommerce product wrapper classes.
  *
- * @param array $classes The product wrapper classes
+ * @param array $classes The product wrapper classes.
  *
  * @return array $classes The updated product wrapper classes
  */

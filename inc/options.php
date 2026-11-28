@@ -87,11 +87,11 @@ function wpbf_options_metabox_callback( $post ) {
 
 	?>
 
-	<h4><?php _e( 'Layout', 'page-builder-framework' ); ?></h4>
+	<h4><?php esc_html_e( 'Layout', 'page-builder-framework' ); ?></h4>
 
 	<div>
 		<input id="layout-global" type="radio" name="wpbf_options[]" value="layout-global" class="wpbf-layout-option" <?php checked( $width_type, 'layout-global' ); ?> />
-		<label for="layout-global"><?php _e( 'Inherit Global Settings', 'page-builder-framework' ); ?></label>
+		<label for="layout-global"><?php esc_html_e( 'Inherit Global Settings', 'page-builder-framework' ); ?></label>
 		<?php
 		if ( ! wpbf_is_premium() ) {
 			echo '<a style="text-decoration: none; box-shadow: none;" href="https://wp-pagebuilderframework.com/docs/global-template-settings/" target="_blank"><i style="font-size: 18px; margin-top: -3px; width: 15px; height: 15px;" class="dashicons dashicons-editor-help"></i></a>';
@@ -101,43 +101,43 @@ function wpbf_options_metabox_callback( $post ) {
 
 	<div>
 		<input id="layout-full-width" type="radio" name="wpbf_options[]" value="full-width" class="wpbf-layout-option" <?php checked( $width_type, 'full-width' ); ?> />
-		<label for="layout-full-width"><?php _e( 'Full Width', 'page-builder-framework' ); ?></label>
+		<label for="layout-full-width"><?php esc_html_e( 'Full Width', 'page-builder-framework' ); ?></label>
 	</div>
 
 	<div>
 		<input id="layout-contained" type="radio" name="wpbf_options[]" value="contained" class="wpbf-layout-option" <?php checked( $width_type, 'contained' ); ?> />
-		<label for="layout-contained"><?php _e( 'Contained', 'page-builder-framework' ); ?></label>
+		<label for="layout-contained"><?php esc_html_e( 'Contained', 'page-builder-framework' ); ?></label>
 	</div>
 
 	<div>
 		<input id="layout-custom-width" type="radio" name="wpbf_options[]" value="custom-width" class="wpbf-layout-option" <?php checked( $width_type, 'custom-width' ); ?> />
-		<label for="layout-custom-width"><?php _e( 'Custom Width', 'page-builder-framework' ); ?></label>
+		<label for="layout-custom-width"><?php esc_html_e( 'Custom Width', 'page-builder-framework' ); ?></label>
 	</div>
 
 	<div class="wpbf-layout-custom-width-field-wrapper<?php echo esc_attr( 'custom-width' === $width_type ? '' : ' wpbf-is-hidden' ); ?>">
 		<input id="layout-custom-width-value" name="wpbf_options[custom_width_value]" value="<?php echo esc_attr( $custom_width_value ); ?>" />
 	</div>
 
-	<h4><?php _e( 'Disable Elements', 'page-builder-framework' ); ?></h4>
+	<h4><?php esc_html_e( 'Disable Elements', 'page-builder-framework' ); ?></h4>
 
 	<div>
 		<input id="remove-title" type="checkbox" name="wpbf_options[]" value="remove-title" <?php checked( $remove_title, 'remove-title' ); ?> />
-		<label for="remove-title"><?php _e( 'Page Title', 'page-builder-framework' ); ?></label>
+		<label for="remove-title"><?php esc_html_e( 'Page Title', 'page-builder-framework' ); ?></label>
 	</div>
 
 	<div>
 		<input id="remove-featured" type="checkbox" name="wpbf_options[]" value="remove-featured" <?php checked( $remove_featured, 'remove-featured' ); ?> />
-		<label for="remove-featured"><?php _e( 'Featured Image', 'page-builder-framework' ); ?></label>
+		<label for="remove-featured"><?php esc_html_e( 'Featured Image', 'page-builder-framework' ); ?></label>
 	</div>
 
 	<div>
 		<input id="remove-header" type="checkbox" name="wpbf_options[]" value="remove-header" <?php checked( $remove_header, 'remove-header' ); ?> />
-		<label for="remove-header"><?php _e( 'Header', 'page-builder-framework' ); ?></label>
+		<label for="remove-header"><?php esc_html_e( 'Header', 'page-builder-framework' ); ?></label>
 	</div>
 
 	<div>
 		<input id="remove-footer" type="checkbox" name="wpbf_options[]" value="remove-footer" <?php checked( $remove_footer, 'remove-footer' ); ?> />
-		<label for="remove-footer"><?php _e( 'Footer', 'page-builder-framework' ); ?></label>
+		<label for="remove-footer"><?php esc_html_e( 'Footer', 'page-builder-framework' ); ?></label>
 	</div>
 
 	<?php
@@ -160,22 +160,22 @@ function wpbf_sidebar_metabox_callback( $post ) {
 
 	<div>
 		<input id="sidebar-global" type="radio" name="wpbf_sidebar_position" value="global" <?php checked( $wpbf_sidebar_position, 'global' ); ?> />
-		<label for="sidebar-global"><?php _e( 'Inherit Global Settings', 'page-builder-framework' ); ?></label>
+		<label for="sidebar-global"><?php esc_html_e( 'Inherit Global Settings', 'page-builder-framework' ); ?></label>
 	</div>
 
 	<div>
 		<input id="sidebar-right" type="radio" name="wpbf_sidebar_position" value="right" <?php checked( $wpbf_sidebar_position, 'right' ); ?> />
-		<label for="sidebar-right"><?php _e( 'Right Sidebar', 'page-builder-framework' ); ?></label>
+		<label for="sidebar-right"><?php esc_html_e( 'Right Sidebar', 'page-builder-framework' ); ?></label>
 	</div>
 
 	<div>
 		<input id="sidebar-left" type="radio" name="wpbf_sidebar_position" value="left" <?php checked( $wpbf_sidebar_position, 'left' ); ?> />
-		<label for="sidebar-left"><?php _e( 'Left Sidebar', 'page-builder-framework' ); ?></label>
+		<label for="sidebar-left"><?php esc_html_e( 'Left Sidebar', 'page-builder-framework' ); ?></label>
 	</div>
 
 	<div>
 		<input id="no-sidebar" type="radio" name="wpbf_sidebar_position" value="none" <?php checked( $wpbf_sidebar_position, 'none' ); ?> />
-		<label for="no-sidebar"><?php _e( 'No Sidebar', 'page-builder-framework' ); ?></label>
+		<label for="no-sidebar"><?php esc_html_e( 'No Sidebar', 'page-builder-framework' ); ?></label>
 	</div>
 
 	<?php
@@ -189,12 +189,12 @@ function wpbf_sidebar_metabox_callback( $post ) {
  * @param WP_Post $post The Instance of WP_Post object.
  * @param bool    $update Whether this is an existing post being updated.
  */
-function wpbf_save_metadata( $post_id, $post, $update ) {
+function wpbf_save_metadata( $post_id, $post, $update ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Matches the save_post hook signature.
 
 	$is_autosave            = wp_is_post_autosave( $post_id );
 	$is_revision            = wp_is_post_revision( $post_id );
-	$is_valid_nonce         = ( isset( $_POST['wpbf_options_nonce'] ) && wp_verify_nonce( $_POST['wpbf_options_nonce'], "wpbf_post_{$post_id}_options_nonce" ) ) ? true : false;
-	$is_valid_sidebar_nonce = ( isset( $_POST['wpbf_sidebar_nonce'] ) && wp_verify_nonce( $_POST['wpbf_sidebar_nonce'], "wpbf_post_{$post_id}_sidebar_nonce" ) ) ? true : false;
+	$is_valid_nonce         = ( isset( $_POST['wpbf_options_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['wpbf_options_nonce'] ) ), "wpbf_post_{$post_id}_options_nonce" ) ) ? true : false;
+	$is_valid_sidebar_nonce = ( isset( $_POST['wpbf_sidebar_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['wpbf_sidebar_nonce'] ) ), "wpbf_post_{$post_id}_sidebar_nonce" ) ) ? true : false;
 
 	// Stop here if autosave, revision or nonce is invalid.
 	if ( $is_autosave || $is_revision || ! $is_valid_nonce || ! $is_valid_sidebar_nonce ) {
@@ -228,7 +228,7 @@ function wpbf_save_metadata( $post_id, $post, $update ) {
 		}
 
 		if ( isset( $_POST['wpbf_options']['custom_width_value'] ) ) {
-			$checked['custom_width_value'] = sanitize_text_field( $_POST['wpbf_options']['custom_width_value'] );
+			$checked['custom_width_value'] = sanitize_text_field( $_POST['wpbf_options']['custom_width_value'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- update_post_meta() unslashes the value itself.
 		}
 
 		if ( in_array( 'layout-global', $_POST['wpbf_options'], true ) ) {
@@ -251,7 +251,7 @@ function wpbf_save_metadata( $post_id, $post, $update ) {
 	update_post_meta( $post_id, 'wpbf_options', $checked );
 
 	// Save sidebar metadata.
-	$wpbf_sidebar_position = isset( $_POST['wpbf_sidebar_position'] ) ? $_POST['wpbf_sidebar_position'] : '';
+	$wpbf_sidebar_position = isset( $_POST['wpbf_sidebar_position'] ) ? sanitize_text_field( $_POST['wpbf_sidebar_position'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- update_post_meta() unslashes the value itself.
 
 	update_post_meta( $post_id, 'wpbf_sidebar_position', $wpbf_sidebar_position );
 
@@ -356,12 +356,12 @@ function wpbf_post_list_custom_column( $column_name, $post_id ) {
 	<input
 		type="hidden"
 		class="wpbf-quick-edit-preset-values"
-		data-wpbf-layout="<?php echo $layout; ?>"
+		data-wpbf-layout="<?php echo esc_attr( $layout ); ?>"
 		data-wpbf-checked-removals="<?php echo esc_attr( $removals ); ?>"
 		data-wpbf-sidebar-position="<?php echo esc_attr( $sidebar_position ); ?>"
 		data-wpbf-options-nonce="<?php echo esc_attr( $options_nonce ); ?>"
 		data-wpbf-sidebar-nonce="<?php echo esc_attr( $sidebar_nonce ); ?>"
-		<?php echo $custom_data_attr; ?>
+		<?php echo $custom_data_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attribute markup from the wpbf_post_list_quick_edit_preset_data_attr filter, printed as is. ?>
 	>
 
 	<?php

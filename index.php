@@ -25,7 +25,7 @@ get_header();
 
 			<?php do_action( 'wpbf_sidebar_left' ); ?>
 
-			<main id="main" class="wpbf-main wpbf-medium-2-3<?php echo wpbf_archive_class(); ?>">
+			<main id="main" class="wpbf-main wpbf-medium-2-3<?php echo esc_attr( wpbf_archive_class() ); ?>">
 
 				<?php do_action( 'wpbf_main_content_open' ); ?>
 

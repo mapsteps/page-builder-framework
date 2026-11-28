@@ -22,6 +22,8 @@
  * @license   http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
  */
 
+// phpcs:disable Universal.Files.SeparateFunctionsFromOO.Mixed -- The breadcrumb class and its helper functions are kept in one file.
+
 /**
  * Shows a breadcrumb for all types of pages.  This is a wrapper function for the WPBF_Breadcrumbs class,
  * which should be used in theme templates.
@@ -102,7 +104,7 @@ function wpbf_do_breadcrumbs( $args = array() ) {
 
 		$yoast_titles = get_option( 'wpseo_titles', array() );
 
-		if ( isset( $yoast_titles['breadcrumbs-enable'] ) && $yoast_titles['breadcrumbs-enable'] == 1 ) {
+		if ( isset( $yoast_titles['breadcrumbs-enable'] ) && 1 == $yoast_titles['breadcrumbs-enable'] ) { // phpcs:ignore Universal.Operators.StrictComparisons.LooseEqual -- Yoast may store this as true or 1.
 			return wpbf_seo_breadcrumbs(
 				function () {
 					yoast_breadcrumb( '<p id="breadcrumbs">', '</p>' );
@@ -265,7 +267,9 @@ class WPBF_Breadcrumbs {
 	 * @since  0.6.0
 	 * @access public
 	 * @param  array $args  {
-	 *     @type string    $container      Container HTML element. nav|div
+	 *     Optional. Breadcrumb arguments.
+	 *
+	 *     @type string    $container      Container HTML element. nav or div.
 	 *     @type string    $before         String to output before breadcrumb menu.
 	 *     @type string    $after          String to output after breadcrumb menu.
 	 *     @type string    $list_tag       The HTML tag to use for the list wrapper.
@@ -273,8 +277,8 @@ class WPBF_Breadcrumbs {
 	 *     @type bool      $show_on_front  Whether to show when `is_front_page()`.
 	 *     @type bool      $network        Whether to link to the network main site (multisite only).
 	 *     @type bool      $show_title     Whether to show the title (last item) in the trail.
-	 *     @type array     $labels         Text labels. @see WPBF_Breadcrumbs::set_labels()
-	 *     @type array     $post_taxonomy  Taxonomies to use for post types. @see WPBF_Breadcrumbs::set_post_taxonomy()
+	 *     @type array     $labels         Text labels. @see WPBF_Breadcrumbs::set_labels().
+	 *     @type array     $post_taxonomy  Taxonomies to use for post types. @see WPBF_Breadcrumbs::set_post_taxonomy().
 	 *     @type bool      $echo           Whether to print or return the breadcrumbs.
 	 * }
 	 * @return void
@@ -404,11 +408,11 @@ class WPBF_Breadcrumbs {
 			$output .= '</div>';
 			$output .= '</div>';
 
-			echo $output;
+			echo $output; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Breadcrumb markup, built from escaped items.
 
 		} else {
 
-			echo $breadcrumb;
+			echo $breadcrumb; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Breadcrumb markup, built from escaped items.
 
 		}
 
@@ -485,10 +489,8 @@ class WPBF_Breadcrumbs {
 		// If viewing the front page.
 		if ( is_front_page() ) {
 			$this->add_front_page_items();
-		}
-
-		// If not viewing the front page.
-		else {
+		} else {
+			// If not viewing the front page.
 
 			// Add the network and site home links.
 			$this->add_network_home_link();
@@ -497,15 +499,11 @@ class WPBF_Breadcrumbs {
 			// If viewing the home/blog page.
 			if ( is_home() ) {
 				$this->add_blog_items();
-			}
-
-			// If viewing a single post.
-			elseif ( is_singular() ) {
+			} elseif ( is_singular() ) {
+				// If viewing a single post.
 				$this->add_singular_items();
-			}
-
-			// If viewing an archive page.
-			elseif ( is_archive() ) {
+			} elseif ( is_archive() ) {
+				// If viewing an archive page.
 
 				if ( is_post_type_archive() ) {
 					$this->add_post_type_archive_items();
@@ -540,15 +538,11 @@ class WPBF_Breadcrumbs {
 				} else {
 					$this->add_default_archive_items();
 				}
-			}
-
-			// If viewing a search results page.
-			elseif ( is_search() ) {
+			} elseif ( is_search() ) {
+				// If viewing a search results page.
 				$this->add_search_items();
-			}
-
-			// If viewing the 404 page.
-			elseif ( is_404() ) {
+			} elseif ( is_404() ) {
+				// If viewing the 404 page.
 				$this->add_404_items();
 			}
 		}
@@ -587,15 +581,11 @@ class WPBF_Breadcrumbs {
 		// If viewing a paged singular post.
 		if ( is_singular() && 1 < get_query_var( 'page' ) && true === $this->args['show_title'] ) {
 			$this->items[] = sprintf( $this->labels['paged'], number_format_i18n( absint( get_query_var( 'page' ) ) ) );
-		}
-
-		// If viewing a singular post with paged comments.
-		elseif ( is_singular() && get_option( 'page_comments' ) && 1 < get_query_var( 'cpage' ) ) {
+		} elseif ( is_singular() && get_option( 'page_comments' ) && 1 < get_query_var( 'cpage' ) ) {
+			// If viewing a singular post with paged comments.
 			$this->items[] = sprintf( $this->labels['paged_comments'], number_format_i18n( absint( get_query_var( 'cpage' ) ) ) );
-		}
-
-		// If viewing a paged archive-type page.
-		elseif ( is_paged() && true === $this->args['show_title'] ) {
+		} elseif ( is_paged() && true === $this->args['show_title'] ) {
+			// If viewing a paged archive-type page.
 			$this->items[] = sprintf( $this->labels['paged'], number_format_i18n( absint( get_query_var( 'paged' ) ) ) );
 		}
 	}
@@ -648,10 +638,8 @@ class WPBF_Breadcrumbs {
 			// If on a paged view, add the site home link.
 			if ( is_paged() ) {
 				$this->add_site_home_link();
-			}
-
-			// If on the main front page, add the network home title.
-			elseif ( true === $this->args['show_title'] ) {
+			} elseif ( true === $this->args['show_title'] ) {
+				// If on the main front page, add the network home title.
 				$this->items[] = is_multisite() && true === $this->args['network'] ? get_bloginfo( 'name' ) : $this->labels['home'];
 			}
 		}
@@ -703,10 +691,8 @@ class WPBF_Breadcrumbs {
 		// If the post has a parent, follow the parent trail.
 		if ( 0 < $post->post_parent ) {
 			$this->add_post_parents( $post->post_parent );
-		}
-
-		// If the post doesn't have a parent, get its hierarchy based off the post type.
-		else {
+		} else {
+			// If the post doesn't have a parent, get its hierarchy based off the post type.
 			$this->add_post_hierarchy( $post_id );
 		}
 
@@ -716,7 +702,8 @@ class WPBF_Breadcrumbs {
 		}
 
 		// End with the post title.
-		if ( $post_title = single_post_title( '', false ) ) {
+		$post_title = single_post_title( '', false );
+		if ( $post_title ) {
 
 			if ( ( 1 < get_query_var( 'page' ) || is_paged() ) || ( get_option( 'page_comments' ) && 1 < absint( get_query_var( 'cpage' ) ) ) ) {
 				$this->items[] = sprintf( '<a href="%s">%s</a>', esc_url( get_permalink( $post_id ) ), $post_title );
@@ -1133,7 +1120,7 @@ class WPBF_Breadcrumbs {
 	 *
 	 * @since  1.0.0
 	 * @access protected
-	 * @param  int $post_id
+	 * @param  int $post_id The post ID.
 	 * @return void
 	 */
 	protected function add_post_parents( $post_id ) {
@@ -1145,7 +1132,7 @@ class WPBF_Breadcrumbs {
 			$post = get_post( $post_id );
 
 			// If we hit a page that's set as the front page, bail.
-			if ( 'page' == $post->post_type && 'page' == get_option( 'show_on_front' ) && $post_id == get_option( 'page_on_front' ) ) {
+			if ( 'page' === $post->post_type && 'page' === get_option( 'show_on_front' ) && (int) get_option( 'page_on_front' ) === (int) $post_id ) {
 				break;
 			}
 
@@ -1179,7 +1166,7 @@ class WPBF_Breadcrumbs {
 	 *
 	 * @since  1.0.0
 	 * @access protected
-	 * @param  int $post_id
+	 * @param  int $post_id The post ID.
 	 * @return void
 	 */
 	protected function add_post_hierarchy( $post_id ) {
@@ -1196,10 +1183,8 @@ class WPBF_Breadcrumbs {
 
 			// Map the rewrite tags.
 			$this->map_rewrite_tags( $post_id, get_option( 'permalink_structure' ) );
-		}
-
-		// If the post type has rewrite rules.
-		elseif ( false !== $post_type_object->rewrite ) {
+		} elseif ( false !== $post_type_object->rewrite ) {
+			// If the post type has rewrite rules.
 
 			// If 'with_front' is true, add $wp_rewrite->front to the trail.
 			if ( $post_type_object->rewrite['with_front'] ) {
@@ -1237,7 +1222,7 @@ class WPBF_Breadcrumbs {
 	 * @since  0.6.0
 	 * @access protected
 	 * @param  int $slug  The post type archive slug to search for.
-	 * @return void
+	 * @return array
 	 */
 	protected function get_post_types_by_slug( $slug ) {
 
@@ -1305,7 +1290,7 @@ class WPBF_Breadcrumbs {
 	 * @param  string $path The path (slug) to search for posts by.
 	 * @return void
 	 */
-	function add_path_parents( $path ) {
+	public function add_path_parents( $path ) {
 
 		// Trim '/' off $path in case we just got a simple '/' instead of a real path.
 		$path = trim( $path, '/' );
@@ -1362,7 +1347,7 @@ class WPBF_Breadcrumbs {
 	 * @param  string $taxonomy Name of the taxonomy for the given term.
 	 * @return void
 	 */
-	function add_term_parents( $term_id, $taxonomy ) {
+	public function add_term_parents( $term_id, $taxonomy ) {
 
 		// Set up some default arrays.
 		$parents = array();
@@ -1396,8 +1381,7 @@ class WPBF_Breadcrumbs {
 	 * @access protected
 	 * @param  int    $post_id ID of the post whose parents we want.
 	 * @param  string $path    Path of a potential parent page.
-	 * @param  array  $args    Mixed arguments for the menu.
-	 * @return array
+	 * @return void
 	 */
 	protected function map_rewrite_tags( $post_id, $path ) {
 
@@ -1419,27 +1403,19 @@ class WPBF_Breadcrumbs {
 				$tag = trim( $match, '/' );
 
 				// If using the %year% tag, add a link to the yearly archive.
-				if ( '%year%' == $tag ) {
+				if ( '%year%' === $tag ) {
 					$this->items[] = sprintf( '<a href="%s">%s</a>', esc_url( get_year_link( get_the_time( 'Y', $post_id ) ) ), sprintf( $this->labels['archive_year'], get_the_time( 'Y' ) ) );
-				}
-
-				// If using the %monthnum% tag, add a link to the monthly archive.
-				elseif ( '%monthnum%' == $tag ) {
+				} elseif ( '%monthnum%' === $tag ) {
+					// If using the %monthnum% tag, add a link to the monthly archive.
 					$this->items[] = sprintf( '<a href="%s">%s</a>', esc_url( get_month_link( get_the_time( 'Y', $post_id ), get_the_time( 'm', $post_id ) ) ), sprintf( $this->labels['archive_month'], get_the_time( 'F' ) ) );
-				}
-
-				// If using the %day% tag, add a link to the daily archive.
-				elseif ( '%day%' == $tag ) {
+				} elseif ( '%day%' === $tag ) {
+					// If using the %day% tag, add a link to the daily archive.
 					$this->items[] = sprintf( '<a href="%s">%s</a>', esc_url( get_day_link( get_the_time( 'Y', $post_id ), get_the_time( 'm', $post_id ), get_the_time( 'd', $post_id ) ) ), sprintf( $this->labels['archive_day'], get_the_time( 'j' ) ) );
-				}
-
-				// If using the %author% tag, add a link to the post author archive.
-				elseif ( '%author%' == $tag ) {
+				} elseif ( '%author%' === $tag ) {
+					// If using the %author% tag, add a link to the post author archive.
 					$this->items[] = sprintf( '<a href="%s">%s</a>', esc_url( get_author_posts_url( $post->post_author ) ), get_the_author_meta( 'display_name', $post->post_author ) );
-				}
-
-				// If using the %category% tag, add a link to the first category archive to match permalinks.
-				elseif ( taxonomy_exists( trim( $tag, '%' ) ) ) {
+				} elseif ( taxonomy_exists( trim( $tag, '%' ) ) ) {
+					// If using the %category% tag, add a link to the first category archive to match permalinks.
 
 					// Force override terms in this post type.
 					$this->post_taxonomy[ $post->post_type ] = false;

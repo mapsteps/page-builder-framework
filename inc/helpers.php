@@ -119,7 +119,7 @@ function wpbf_comments( $comment, $args, $depth ) {
 
 			<article <?php comment_class(); ?>>
 
-				<?php _e( 'Pingback:', 'page-builder-framework' ); ?>
+				<?php esc_html_e( 'Pingback:', 'page-builder-framework' ); ?>
 
 				<?php comment_author_link(); ?>
 
@@ -168,7 +168,7 @@ function wpbf_comments( $comment, $args, $depth ) {
 
 						<time class="comment-time" datetime="<?php comment_time( 'c' ); ?>" itemprop="datePublished">
 
-							<a href="<?php echo esc_url( get_comment_link( $comment->comment_ID ) ); ?>"><?php echo $date_icon; ?> <?php comment_time( __( 'F d, Y', 'page-builder-framework' ) ); ?></a>
+							<a href="<?php echo esc_url( get_comment_link( $comment->comment_ID ) ); ?>"><?php echo $date_icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icon markup set above. ?> <?php comment_time( __( 'F d, Y', 'page-builder-framework' ) ); ?></a>
 
 						</time>
 
@@ -176,10 +176,10 @@ function wpbf_comments( $comment, $args, $depth ) {
 
 				</footer>
 
-				<?php if ( '0' == $comment->comment_approved ) : ?>
+				<?php if ( '0' === $comment->comment_approved ) : ?>
 
 				<div class="wpbf-notice wpbf-notice-warning">
-					<?php _e( 'Your comment has yet to be approved.', 'page-builder-framework' ); ?>
+					<?php esc_html_e( 'Your comment has yet to be approved.', 'page-builder-framework' ); ?>
 				</div>
 
 				<?php endif; ?>
@@ -568,7 +568,7 @@ if ( ! function_exists( 'wpbf_svg' ) ) {
  * Add a class to our main navigation.
  */
 function wpbf_navigation_classes() {
-	echo apply_filters( 'wpbf_navigation_classes', 'wpbf-navigation' );
+	echo esc_attr( apply_filters( 'wpbf_navigation_classes', 'wpbf-navigation' ) );
 }
 
 /**
@@ -576,7 +576,7 @@ function wpbf_navigation_classes() {
  *
  * @param boolean $echo Determine wether result should return or echo.
  */
-function wpbf_inner_content( $echo = true ) {
+function wpbf_inner_content( $echo = true ) { // phpcs:ignore Universal.NamingConventions.NoReservedKeywordParameterNames.echoFound -- Renaming could break callers that use named arguments.
 
 	if ( is_singular() ) {
 
@@ -606,7 +606,7 @@ function wpbf_inner_content( $echo = true ) {
 			$fullwidth_global = isset( $wpbf_settings['wpbf_fullwidth_global'] ) ? $wpbf_settings['wpbf_fullwidth_global'] : array();
 
 			// If current post type has been set to full-width globally, set $inner_content to empty.
-			$inner_content = $fullwidth_global && in_array( get_post_type( get_the_ID() ), $fullwidth_global ) ? '' : $inner_content;
+			$inner_content = $fullwidth_global && in_array( get_post_type( get_the_ID() ), $fullwidth_global, true ) ? '' : $inner_content;
 
 		}
 	} else {
@@ -617,7 +617,7 @@ function wpbf_inner_content( $echo = true ) {
 	}
 
 	if ( $echo ) {
-		echo $inner_content;
+		echo $inner_content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Wrapper markup, filterable through wpbf_inner_content.
 	} else {
 		return $inner_content;
 	}
@@ -648,7 +648,7 @@ function wpbf_inner_content_close() {
 
 			$fullwidth_global = isset( $wpbf_settings['wpbf_fullwidth_global'] ) ? $wpbf_settings['wpbf_fullwidth_global'] : array();
 
-			$inner_content_close = $fullwidth_global && in_array( get_post_type( get_the_ID() ), $fullwidth_global ) ? '' : $inner_content_close;
+			$inner_content_close = $fullwidth_global && in_array( get_post_type( get_the_ID() ), $fullwidth_global, true ) ? '' : $inner_content_close;
 
 		}
 	} else {
@@ -657,7 +657,7 @@ function wpbf_inner_content_close() {
 
 	}
 
-	echo $inner_content_close;
+	echo $inner_content_close; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Wrapper markup, filterable through wpbf_inner_content_close.
 
 }
 
@@ -679,7 +679,7 @@ function wpbf_title() {
 
 		$removetitle_global = isset( $wpbf_settings['wpbf_removetitle_global'] ) ? $wpbf_settings['wpbf_removetitle_global'] : array();
 
-		$title = $removetitle_global && in_array( get_post_type( get_the_ID() ), $removetitle_global ) ? false : $title;
+		$title = $removetitle_global && in_array( get_post_type( get_the_ID() ), $removetitle_global, true ) ? false : $title;
 
 	}
 
@@ -691,7 +691,7 @@ function wpbf_title() {
 
 		do_action( 'wpbf_before_page_title' );
 
-		echo $title;
+		echo $title; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Title markup, filterable through wpbf_title.
 
 		do_action( 'wpbf_after_page_title' );
 
@@ -764,8 +764,8 @@ function wpbf_scrolltop() {
 		}
 
 		echo '<a class="scrolltop" rel="nofollow" href="javascript:void(0)" data-scrolltop-value="' . (int) $scrolltop . '">';
-		echo '<span class="screen-reader-text">' . __( 'Scroll to Top', 'page-builder-framework' ) . '</span>';
-		echo $icon;
+		echo '<span class="screen-reader-text">' . esc_html__( 'Scroll to Top', 'page-builder-framework' ) . '</span>';
+		echo $icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icon markup set above.
 		echo '</a>';
 
 	}
@@ -885,7 +885,7 @@ function wpbf_archive_header() {
 
 			echo '<h1 class="page-title">';
 
-			echo $blog_title;
+			echo wp_kses_post( $blog_title );
 
 			echo '</h1>';
 
@@ -898,14 +898,14 @@ function wpbf_archive_header() {
 
 		echo '<h1 class="page-title">';
 
-		echo apply_filters(
+		echo wp_kses_post( apply_filters(
 			'wpbf_search_page_title',
 			sprintf(
 				/* translators: Search query */
 				__( 'Search Results for: %s', 'page-builder-framework' ),
 				'<span>' . get_search_query() . '</span>'
 			)
-		);
+		) );
 
 		echo '</h1>';
 
@@ -1007,9 +1007,9 @@ function wpbf_do_post_links() {
 
 	?>
 
-	<nav class="post-links wpbf-clearfix" aria-label="<?php _e( 'Post Navigation', 'page-builder-framework' ); ?>">
+	<nav class="post-links wpbf-clearfix" aria-label="<?php esc_attr_e( 'Post Navigation', 'page-builder-framework' ); ?>">
 
-		<span class="screen-reader-text"><?php _e( 'Post Navigation', 'page-builder-framework' ); ?></span>
+		<span class="screen-reader-text"><?php esc_html_e( 'Post Navigation', 'page-builder-framework' ); ?></span>
 
 		<?php
 		previous_post_link( '<span class="previous-post-link">%link</span>', apply_filters( 'wpbf_previous_post_link', __( '&larr; Previous Post', 'page-builder-framework' ) ) );
@@ -1212,6 +1212,7 @@ function wpbf_do_author_meta() {
 	echo sprintf(
 		'<span class="article-author author vcard" itemscope="itemscope" itemprop="author" itemtype="https://schema.org/Person"><a class="url fn" href="%1$s" title="%2$s" rel="author" itemprop="url"><span itemprop="name">%3$s</span></a></span>',
 		esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ),
+		/* translators: %s: Author name. */
 		esc_attr( sprintf( __( 'View all posts by %s', 'page-builder-framework' ), get_the_author() ) ),
 		esc_html( get_the_author() )
 	);
@@ -1220,7 +1221,7 @@ function wpbf_do_author_meta() {
 		echo get_avatar( get_the_author_meta( 'ID' ), $avatar_size );
 	}
 
-	echo '<span class="article-meta-separator">' . apply_filters( 'wpbf_article_meta_separator', ' | ' ) . '</span>';
+	echo '<span class="article-meta-separator">' . wp_kses_post( apply_filters( 'wpbf_article_meta_separator', ' | ' ) ) . '</span>';
 
 }
 add_action( 'wpbf_author_meta', 'wpbf_do_author_meta' );
@@ -1230,8 +1231,8 @@ add_action( 'wpbf_author_meta', 'wpbf_do_author_meta' );
  */
 function wpbf_do_date_meta() {
 
-	echo '<span class="posted-on">' . __( 'Posted on', 'page-builder-framework' ) . '</span> <time class="article-time published" datetime="' . get_the_date( 'c' ) . '" itemprop="datePublished">' . get_the_date() . '</time>';
-	echo '<span class="article-meta-separator">' . apply_filters( 'wpbf_article_meta_separator', ' | ' ) . '</span>';
+	echo '<span class="posted-on">' . esc_html__( 'Posted on', 'page-builder-framework' ) . '</span> <time class="article-time published" datetime="' . esc_attr( get_the_date( 'c' ) ) . '" itemprop="datePublished">' . esc_html( get_the_date() ) . '</time>';
+	echo '<span class="article-meta-separator">' . wp_kses_post( apply_filters( 'wpbf_article_meta_separator', ' | ' ) ) . '</span>';
 
 }
 add_action( 'wpbf_date_meta', 'wpbf_do_date_meta' );
@@ -1251,7 +1252,7 @@ function wpbf_do_comments_meta() {
 
 	echo '</span>';
 
-	echo '<span class="article-meta-separator">' . apply_filters( 'wpbf_article_meta_separator', ' | ' ) . '</span>';
+	echo '<span class="article-meta-separator">' . wp_kses_post( apply_filters( 'wpbf_article_meta_separator', ' | ' ) ) . '</span>';
 
 }
 add_action( 'wpbf_comments_meta', 'wpbf_do_comments_meta' );
@@ -1326,7 +1327,7 @@ function wpbf_nav_menu() {
 
 		echo do_shortcode( $custom_menu );
 
-	} elseif ( in_array( $menu_position, array( 'menu-off-canvas', 'menu-off-canvas-left' ) ) ) {
+	} elseif ( in_array( $menu_position, array( 'menu-off-canvas', 'menu-off-canvas-left' ), true ) ) {
 
 		// Off canvas menu.
 		wp_nav_menu(
@@ -1443,7 +1444,7 @@ add_action( 'wpbf_mobile_navigation', 'wpbf_mobile_menu' );
  */
 function wpbf_is_off_canvas_menu() {
 
-	if ( in_array( get_theme_mod( 'menu_position' ), array( 'menu-off-canvas', 'menu-off-canvas-left', 'menu-full-screen' ) ) ) {
+	if ( in_array( get_theme_mod( 'menu_position' ), array( 'menu-off-canvas', 'menu-off-canvas-left', 'menu-full-screen' ), true ) ) {
 		return true;
 	} else {
 		return false;
@@ -1461,7 +1462,7 @@ function wpbf_is_off_canvas_menu() {
  *
  * @return string The updated nav menu item title.
  */
-function wpbf_sub_menu_indicators( $title, $item, $args, $depth ) {
+function wpbf_sub_menu_indicators( $title, $item, $args, $depth ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Matches the nav_menu_item_title filter signature.
 
 	// Let's stop if menu is not meant to have sub-menu's.
 	if ( strpos( $args->menu_class, 'wpbf-sub-menu' ) === false ) {
@@ -1496,7 +1497,7 @@ add_filter( 'nav_menu_item_title', 'wpbf_sub_menu_indicators', 10, 4 );
  */
 function wpbf_mobile_sub_menu_indicators( $item_output, $item, $depth, $args ) {
 
-	if ( 'mobile_menu' === $args->theme_location || ( in_array( get_theme_mod( 'menu_position' ), array( 'menu-off-canvas', 'menu-off-canvas-left' ) ) && 'main_menu' === $args->theme_location ) ) {
+	if ( 'mobile_menu' === $args->theme_location || ( in_array( get_theme_mod( 'menu_position' ), array( 'menu-off-canvas', 'menu-off-canvas-left' ), true ) && 'main_menu' === $args->theme_location ) ) {
 
 		if ( isset( $item->classes ) && in_array( 'menu-item-has-children', $item->classes, true ) ) {
 
@@ -1589,7 +1590,7 @@ function wpbf_navigation_attributes() {
 	$submenu_animation_duration = get_theme_mod( 'sub_menu_animation_duration' );
 	$navigation_attributes      = $submenu_animation_duration ? 'data-sub-menu-animation-duration="' . esc_attr( $submenu_animation_duration ) . '"' : 'data-sub-menu-animation-duration="250"';
 
-	echo apply_filters( 'wpbf_navigation_attributes', $navigation_attributes );
+	echo apply_filters( 'wpbf_navigation_attributes', $navigation_attributes ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attribute string, escaped above and filterable.
 
 }
 
@@ -1613,7 +1614,7 @@ function wpbf_logo_attributes() {
  *
  * @return string The updated HTML output.
  */
-function wpbf_responsive_embed( $html, $url, $attr ) {
+function wpbf_responsive_embed( $html, $url, $attr ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Matches the embed_oembed_html filter signature.
 
 	$providers = array( 'vimeo.com', 'youtube.com', 'youtu.be', 'wistia.com', 'wistia.net' );
 
@@ -1664,7 +1665,6 @@ function wpbf_page_builder_compatibility( $id ) {
 	}
 
 }
-// add_action( 'wpbf_page_builder_compatibility', 'task' );
 
 /**
  * Convert PHP array to JavaScript object.
@@ -1672,7 +1672,7 @@ function wpbf_page_builder_compatibility( $id ) {
  * @param array $array Array to parse.
  * @return string
  */
-function wpbf_array_to_js_object( $array ) {
+function wpbf_array_to_js_object( $array ) { // phpcs:ignore Universal.NamingConventions.NoReservedKeywordParameterNames.arrayFound -- Renaming could break callers that use named arguments.
 
 	foreach ( $array as $key => $value ) {
 		if ( ! is_scalar( $value ) ) {

@@ -26,50 +26,26 @@ function wpbf_divi_default_headline_styles() {
 	$inline_styles .= 'margin: 0 0 20px 0;';
 	$inline_styles .= '}';
 
-	// $line_height_h1 = get_theme_mod( 'page_h1_line_height' );
-	// $line_height_h2 = get_theme_mod( 'page_h2_line_height' );
-	// $line_height_h3 = get_theme_mod( 'page_h3_line_height' );
-	// $line_height_h4 = get_theme_mod( 'page_h4_line_height' );
-	// $line_height_h5 = get_theme_mod( 'page_h5_line_height' );
-	// $line_height_h6 = get_theme_mod( 'page_h6_line_height' );
-
-	// if ( $line_height_h1 ) {
-	// }
-
-	// if ( $line_height_h2 ) {
-	// }
-
-	// if ( $line_height_h3 ) {
-	// }
-
-	// if ( $line_height_h4 ) {
-	// }
-
-	// if ( $line_height_h5 ) {
-	// }
-
-	// if ( $line_height_h6 ) {
-	// }
-
 	$inline_styles = wpbf_minify_css( $inline_styles );
 
 	wp_add_inline_style( 'et-builder-modules-style', $inline_styles );
 
 }
+// phpcs:ignore Squiz.PHP.CommentedOutCode.Found, Squiz.Commenting.InlineComment.InvalidEndChar -- Switched off on purpose.
 // add_action( 'wp_enqueue_scripts', 'wpbf_divi_default_headline_styles', 999 );
 
 /**
  * Add back theme header.
  *
- * @param int  $layout_id The layout ID
- * @param bool $layout_enabled If layout enabled
- * @param int  $template_id The template ID
+ * @param int  $layout_id The layout ID.
+ * @param bool $layout_enabled If layout enabled.
+ * @param int  $template_id The template ID.
  */
-function wpbf_divi_theme_builder_custom_header( $layout_id, $layout_enabled, $template_id ) {
+function wpbf_divi_theme_builder_custom_header( $layout_id, $layout_enabled, $template_id ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Matches the Divi hook signature.
 	// Only add the custom header if there is no Theme Builder header
 	// being rendered and the header layout area is not disabled.
 	if ( 0 === $layout_id && $layout_enabled ) {
-		// Render our custom header, for example:
+		// Render our custom header.
 		wpbf_do_header();
 	}
 }
@@ -78,15 +54,15 @@ add_action( 'et_theme_builder_template_before_header', 'wpbf_divi_theme_builder_
 /**
  * Add back theme footer.
  *
- * @param int  $layout_id The layout ID
- * @param bool $layout_enabled If layout enabled
- * @param int  $template_id The template ID
+ * @param int  $layout_id The layout ID.
+ * @param bool $layout_enabled If layout enabled.
+ * @param int  $template_id The template ID.
  */
-function wpbf_divi_theme_builder_custom_footer( $layout_id, $layout_enabled, $template_id ) {
+function wpbf_divi_theme_builder_custom_footer( $layout_id, $layout_enabled, $template_id ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Matches the Divi hook signature.
 	// Only add the custom footer if there is no Theme Builder footer
 	// being rendered and the footer layout area is not disabled.
 	if ( 0 === $layout_id && $layout_enabled ) {
-		// Render our custom footer, for example:
+		// Render our custom footer.
 		wpbf_do_footer();
 	}
 }
