@@ -116,10 +116,79 @@ p.demo_store {
 			}
 		}
 
+		// No focus ring after a mouse click; keyboard focus keeps it.
+		&:focus:not(:focus-visible) {
+			outline: none;
+		}
+
+		// Adding to cart: the theme's spinner (as .wpbf-button.is-loading) instead of Woo's faded button and icon.
 		&.loading {
-			opacity: 0.5;
+			position: relative;
+			padding-right: 16px;
+			opacity: 1;
+			color: transparent !important;
+			pointer-events: none;
+			transition: none; // Otherwise the text fades out slowly behind the spinner.
+
+			&::after {
+				content: "";
+				position: absolute;
+				top: 50%;
+				left: 50%;
+				right: auto;
+				width: 1em;
+				height: 1em;
+				margin: -0.5em 0 0 -0.5em;
+				font-family: inherit;
+				border: 2px solid #fff;
+				border-color: transparent transparent #fff #fff;
+				border-radius: 50%;
+				animation: loadingSpinAround 0.5s infinite linear;
+			}
+		}
+
+		// Added to cart: no checkmark; the "View cart" link next to it says it.
+		&.added {
+			padding-right: 16px;
+
+			&::after {
+				content: none;
+			}
 		}
 	}
+
+	a.added_to_cart {
+		display: inline-block;
+		margin-left: 10px;
+		padding-top: 0;
+		vertical-align: middle;
+	}
+}
+
+/**
+ * Sale badge: as the Customizer's defaults (round, outside the picture, top left, green).
+ * The Customizer's sale badge settings change it from there.
+ */
+.woocommerce span.onsale,
+.woocommerce ul.products li.product .onsale {
+	top: 0;
+	left: 0;
+	right: auto;
+	width: 50px;
+	height: 50px;
+	min-width: 0;
+	min-height: 0;
+	margin: -10px 0 0 -10px;
+	padding: 0;
+	font-size: $small-fontsize;
+	font-weight: 700;
+	line-height: 50px;
+	text-align: center;
+	border-radius: 100%;
+	background-color: #4fe190;
+	color: #fff;
+	overflow: hidden;
+	z-index: 9;
 }
 
 /**
@@ -202,9 +271,10 @@ p.demo_store {
 		}
 	}
 
+	// Bottom left, so it never covers the sale badge (top left or right).
 	.wpbf-woo-loop-out-of-stock {
 		position: absolute;
-		top: 10px;
+		bottom: 10px;
 		left: 10px;
 		z-index: 9;
 		padding: $padding-small;
