@@ -193,7 +193,7 @@ wpbf_customizer_field()
 		'eddmenuitemcount' => array(
 			'container_inclusive' => true,
 			'selector'            => '#header',
-			'renderCallback'      => function () {
+			'render_callback'     => function () {
 				return get_template_part( 'inc/template-parts/header' );
 			},
 		),
