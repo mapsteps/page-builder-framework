@@ -11,6 +11,7 @@ Last updated: November 28, 2026.
   `CUSTOMIZER-PLAN.md`.
 - **Every theme setting checked** against its label (November 19) and the 30 problems sorted (November 27-28): 26 fixed,
   4 kept on purpose, block editor buttons left out. `SETTINGS-AUDIT.md`.
+- **Every Premium setting checked** (November 28): 10 problems fixed. Premium's `docs/SETTINGS-AUDIT.md`.
 - **Theme Settings page** on the new heatbox (2.12.3).
 - **Leaner Google Fonts**: one rule per font file, unused fonts deleted, text font preloaded, more weights per font
   (variable fonts get every weight). Switched-off fonts don't load.
@@ -20,21 +21,16 @@ Last updated: November 28, 2026.
 One clean, consistent look for every control, close to WordPress's own. Session "Uniform styling for the theme's
 Customizer controls". Open there: the undo icon, the last check.
 
-## 2. Premium settings check
+## 2. Premium settings check (done)
 
-The same round as the theme's audit, for Premium's own Customizer settings: does each one do what its label says, live
-and in the preview. Already found (details in `CUSTOMIZER-PLAN.md` -> Premium pass):
+Done November 28, 2026: every Premium Customizer setting checked live and in the preview, 10 problems fixed (Premium
+`docs/SETTINGS-AUDIT.md`). Left from it:
 
-- A post type's Sidebar setting beats the sidebar picked on a single post.
-- Mini cart buttons: Theme Button color also hits primary buttons (fixed in the theme, not in Premium).
-- Navigation Width without "px" in the stacked advanced menu.
-- Three width fields still say "Default: 1200px".
-- Premium's sizes need "px" when a plain number is typed; some previews (line height, letter spacing, off canvas
-  background) cover less than the live page.
-- Housekeeping: Premium's backwards compatibility and settings files run on every page.
 - Infinite scroll loader (blog and shop): an old animated GIF (`assets/img/loader.gif`, used by `js/infinite-scroll.js`
   and `js/wpbf-premium-woo-infinite-scroll.js`). Give it a modern look, e.g. the theme's own CSS spinner
   (`.wpbf-button.is-loading`). User, November 28, 2026: not now, note it.
+- The theme's cart menu item "Count" doesn't show a change until the visitor's cart changes (WooCommerce's stored cart
+  fragment) when Premium is off; Premium fixes it for all cart menu item options (`woocommerce_cart_fragment_name`).
 
 ## 3. Settings and grouping review (your decisions)
 
@@ -44,6 +40,8 @@ prepares a list to decide from; nothing changes without your yes. Open decisions
 - Font alphabets: load only the ones the site needs, as a Customizer option (default: all).
 - Slider numbers typed without a unit are saved without "px" (the theme adds it, Premium doesn't).
 - Premium's HTML code fields get no color highlighting (turning it on also shows HTML warnings).
+- Related Posts shows the latest posts, not posts from the same category (unless categories are typed in).
+- The shop's off canvas "Filter" button is hidden from screen readers (`aria-hidden="true"`).
 
 ## 4. "Built right" review of the rest of the theme
 
