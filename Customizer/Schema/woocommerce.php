@@ -133,11 +133,11 @@ return array(
 	),
 	'woocommerce_message_notice_color' => array(
 		'type'    => 'color',
-		'default' => '#4fe190',
+		'default' => '#15803d',
 	),
 	'woocommerce_error_notice_color' => array(
 		'type'    => 'color',
-		'default' => '#ff6347',
+		'default' => '#c62828',
 	),
 	'woocommerce_notice_bg_color' => array(
 		'type'    => 'color',

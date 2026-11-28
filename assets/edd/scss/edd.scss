@@ -871,11 +871,11 @@ table#edd_purchase_receipt_products .edd_bundled_product_name {
 /** Orange */
 .edd-submit.button.orange {
 	color: #ffffff;
-	background: #ed9c28;
+	background: #c2410c;
 }
 .edd-submit.button.orange:hover {
 	color: #ffffff;
-	background: #e59016;
+	background: rgba(#c2410c,.75);
 }
 .edd-submit.button.orange:active {
 	background-image: none;
