@@ -1,0 +1,79 @@
+/**
+ * EDD blocks: the theme's look on top of EDD's block styles (checkout, login, register, receipt, order history, ...).
+ *
+ * EDD prints each block's styles where the block is used (at the end of the page), so this file prints after them,
+ * only on pages with EDD blocks (see wpbf_edd_block_styles()). Selectors match EDD's own where needed, so they win by
+ * coming later. The Customizer's button settings (inc/customizer/styles/edd.php) use stronger selectors, so they still
+ * win over these defaults.
+ */
+
+@import "../../scss/config/config";
+
+// EDD's grey for borders and light backgrounds: the theme's.
+body {
+	--edd-blocks-light-grey: #{$base-color};
+}
+
+// Fields: the theme's size (EDD's are much thinner).
+.edd-blocks-form input[type=email],
+.edd-blocks-form input[type=password],
+.edd-blocks-form input[type=text],
+.edd-blocks-form select,
+.wp-block-edd-checkout #edd_purchase_form .edd-blocks-form input[type=email],
+.wp-block-edd-checkout #edd_purchase_form .edd-blocks-form input[type=password],
+.wp-block-edd-checkout #edd_purchase_form .edd-blocks-form input[type=text],
+.wp-block-edd-checkout #edd_purchase_form .edd-blocks-form select,
+.wp-block-edd-checkout #edd_purchase_form select {
+	padding: 13px 15px;
+}
+
+// The show/hide password button sits in the middle of the taller field.
+.wp-block-edd-login .button.wp-hide-pw,
+.wp-block-edd-register .button.wp-hide-pw {
+	top: 3px;
+	right: 3px;
+}
+
+// Secondary buttons ("Enter a discount code", "Generate Password", the checkout's log in / register switch): the
+// theme's regular button.
+.edd-button-secondary,
+.wp-block-edd-checkout #edd_purchase_form .edd-button-secondary {
+	padding: 14px 16px;
+	border: none;
+	border-radius: 0;
+	background-color: $base-color;
+	color: $brand-color-alt;
+	font-weight: 700;
+	line-height: 1;
+
+	&:hover {
+		background-color: $base-color-alt;
+		color: $brand-color-alt;
+	}
+}
+
+// The discount's Apply button: square like the theme's buttons (WordPress makes it a pill). :where() keeps it weak,
+// so the Customizer's corner radius for buttons still wins.
+.edd-apply-discount:where(.wp-block-button__link) {
+	border-radius: 0;
+}
+
+// Buttons don't jump up on hover, as everywhere else in the theme.
+.edd-button-secondary,
+.edd-submit,
+.wp-block-edd-checkout #edd_purchase_form .edd-button-secondary,
+.wp-block-edd-checkout #edd_purchase_form .edd-submit {
+	transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+
+	&:hover,
+	&:active {
+		transform: none;
+	}
+}
+
+// The discount field sits in the cart's last row: no grey box around it (the theme's classic checkout box).
+#edd_checkout_form_wrap.wp-block-edd-checkout #edd_discount_code {
+	padding: 0;
+	border: none;
+	background: none;
+}

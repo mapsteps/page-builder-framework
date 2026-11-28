@@ -30,6 +30,31 @@ function wpbf_edd_scripts() {
 add_action( 'wp_enqueue_scripts', 'wpbf_edd_scripts', 10 );
 
 /**
+ * The theme's look for EDD blocks (checkout, login, register, ...).
+ *
+ * EDD prints each block's styles where the block is used (at the end of the page), so ours prints at the very end,
+ * after them, and only when EDD's block styles were printed on the page.
+ */
+function wpbf_edd_block_styles() {
+
+	$edd_block_styles = array_filter(
+		wp_styles()->done,
+		function ( $handle ) {
+			return 0 === strpos( $handle, 'edd-' ) && '-style' === substr( $handle, -6 );
+		}
+	);
+
+	if ( empty( $edd_block_styles ) ) {
+		return;
+	}
+
+	wp_register_style( 'wpbf-edd-blocks', get_template_directory_uri() . '/css/min/edd-blocks-min.css', array(), WPBF_VERSION );
+	wp_print_styles( 'wpbf-edd-blocks' );
+
+}
+add_action( 'wp_footer', 'wpbf_edd_block_styles', 30 );
+
+/**
  * Render EDD customizer settings.
  */
 function wpbf_do_edd_customizer_settings() {
