@@ -42,18 +42,21 @@ Done November 28, 2026: Woo's own styles load again; the old copies (`assets/woo
 
 ## Keep working
 
-- Premium's custom breakpoints: Premium removes the theme's old `wpbf-woocommerce-smallscreen` stylesheet when custom
-  breakpoints are set (`inc/settings/functions.php`); that handle is gone now, so the line does nothing. Woo's own
-  small-screen styles switch at 768px; Premium should pass its breakpoint to Woo (`woocommerce_style_smallscreen_breakpoint`)
-  and drop the dead lines.
+Done November 28, 2026:
 
-- Every WooCommerce setting in the Customizer (`inc/customizer/styles/woocommerce.php` and the settings in
-  `woocommerce-customizer-settings.php`): check each selector still wins over Woo's own styles.
-- The `wpbf_woocommerce_scripts` filter (sites that switch our Woo styles off).
-- Premium's own Woo stylesheet (`wpbf-premium-woocommerce`, which also holds the inline Customizer CSS): check what it
-  relies on from the old copies.
-- Existing shops will look a little different after the switch. Decide whether to keep the old stylesheet available for
-  a while (e.g. behind a filter).
+- Premium's custom medium breakpoint is passed to Woo (`woocommerce_style_smallscreen_breakpoint`, Premium's
+  `inc/settings/functions.php`); the dead lines that removed the old theme stylesheet are gone.
+- Every Customizer Woo setting checked with test values on the live pages. Order matters: Premium's Woo stylesheet
+  (which carries the Customizer CSS when Premium is active) and the Customizer CSS file are made to load after
+  `wpbf-woocommerce` (`wpbf_woo_scripts()`); otherwise the new layer beat the Customizer settings.
+- Premium's own Woo stylesheet relies on nothing from the old copies; Quick View and the cart dropdown look right.
+
+Still open:
+
+- The `wpbf_woocommerce_scripts` filter (sites that switch our Woo styles off): not tested.
+- The instant Customizer preview, a site without Premium, and the Customizer CSS as a file: covered by the code, not
+  seen in the browser.
+- Existing shops will look a little different after the switch: say so in the release notes.
 
 ## Steps
 
