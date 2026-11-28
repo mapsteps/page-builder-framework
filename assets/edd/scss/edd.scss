@@ -442,6 +442,23 @@ a.edd-add-to-cart .edd-add-to-cart-label,
 	opacity: 1;
 	filter: alpha(opacity=100);
 }
+// Adding to cart: the theme's spinner (like .wpbf-button.is-loading and WooCommerce's), centered on the button.
+// EDD's Purchase button is a <button> now, which the a.edd-add-to-cart rules above don't reach.
+.edd_purchase_submit_wrapper .edd-add-to-cart {
+	position: relative;
+}
+.edd-add-to-cart .edd-loading {
+	top: 50%;
+	left: 50%;
+	width: 1em;
+	height: 1em;
+	margin: -0.5em 0 0 -0.5em;
+	font-size: inherit;
+	box-sizing: border-box;
+	border: 2px solid;
+	border-color: transparent transparent currentColor currentColor;
+	animation: loadingSpinAround 0.5s infinite linear;
+}
 .edd-cart-added-alert {
 	color: $green;
 }
