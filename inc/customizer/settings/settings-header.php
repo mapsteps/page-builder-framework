@@ -426,9 +426,9 @@ wpbf_customizer_field()
 	->priority( 2 )
 	->transport( 'postMessage' )
 	->properties( [
-		'min'          => 0,
-		'max'          => 500,
-		'step'         => 1,
+		'min'  => 0,
+		'max'  => 500,
+		'step' => 1,
 	] )
 	->activeCallback( [
 		array(
@@ -498,9 +498,9 @@ wpbf_customizer_field()
 		),
 	] )
 	->properties( [
-		'min'          => 0,
-		'max'          => 50,
-		'step'         => 1,
+		'min'  => 0,
+		'max'  => 50,
+		'step' => 1,
 	] )
 	->addToSection( 'title_tagline' );
 
@@ -617,9 +617,9 @@ wpbf_customizer_field()
 		),
 	] )
 	->properties( [
-		'min'          => 0,
-		'max'          => 50,
-		'step'         => 1,
+		'min'  => 0,
+		'max'  => 50,
+		'step' => 1,
 	] )
 	->addToSection( 'title_tagline' );
 
