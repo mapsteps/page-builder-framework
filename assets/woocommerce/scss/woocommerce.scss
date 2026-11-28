@@ -22,6 +22,10 @@
 	--wc-highligh-text: #fff; // Woo's own spelling.
 	--wc-subtext: #{$brand-color-alt};
 
+	// Status colors (stock, remove item, errors): the theme's readable green and red.
+	--wc-green: #{$green};
+	--wc-red: #{$red};
+
 	// Form fields like the theme's: thin light border, square corners.
 	--wc-form-border-color: #{$base-color};
 	--wc-form-border-radius: 0;
@@ -339,6 +343,78 @@ p.demo_store {
 
 		> :last-child {
 			margin-bottom: 0;
+		}
+	}
+}
+
+/**
+ * Classic cart and checkout (the [woocommerce_cart] and [woocommerce_checkout] pages).
+ */
+
+// Tables (cart, cart totals, order review, order details): the theme's light border, square corners.
+.woocommerce table.shop_table {
+	border-color: $base-color;
+	border-radius: 0;
+
+	th,
+	td,
+	tbody th,
+	tfoot td,
+	tfoot th {
+		border-color: $base-color;
+	}
+}
+
+.woocommerce-cart table.cart,
+.woocommerce table.cart {
+	.product-thumbnail img {
+		width: 64px;
+	}
+
+	td.actions {
+		background-color: $base-color-alt;
+	}
+}
+
+// Coupon field the size of the theme's fields, next to its button.
+// Woo's own rules for it go through #content, so these do too. On phones Woo's half-width layout stays.
+.woocommerce-page #content table.cart td.actions .coupon .input-text,
+.woocommerce #content table.cart td.actions .coupon .input-text,
+.woocommerce table.cart td.actions .coupon .input-text {
+	height: 44px; // As the button next to it.
+	margin-right: $margin-small;
+	padding: 0 15px;
+	line-height: 1;
+	border: 1px solid $base-color;
+	border-radius: 0;
+
+	@media (min-width: 769px) {
+		width: 180px;
+	}
+}
+
+// Checkout: room above "Your order", payment box in the theme's greys.
+.woocommerce-checkout #order_review_heading,
+.woocommerce #order_review_heading {
+	margin-top: $margin-medium;
+}
+
+.woocommerce-checkout #payment,
+.woocommerce #payment {
+	background-color: $base-color-alt;
+	border-radius: 0;
+
+	ul.payment_methods {
+		border-bottom-color: $base-color;
+	}
+
+	div.payment_box {
+		background-color: $base-color;
+		border-radius: 0;
+		color: $brand-color;
+
+		&::before {
+			border-bottom-color: $base-color;
 		}
 	}
 }
