@@ -129,6 +129,33 @@ wpbf_css( $wpbf_woo_buttons_hover, array( 'background' => '{button_primary_bg_co
 wpbf_css( $wpbf_woo_buttons_hover, array( 'color' => '{button_primary_text_color_alt}' ), array( 'when' => 'button_primary_text_color_alt' ) );
 
 // Shop loop.
+
+/*
+ * Products per row (phone, tablet, desktop): the theme's grid sets the columns, at the theme's breakpoints (Premium's
+ * custom ones too). Woo's own column widths (layout and small-screen stylesheets) would win over the grid's classes,
+ * so the widths are stated here, after them. Gaps and spacing: assets/woocommerce/scss/woocommerce.scss.
+ */
+$wpbf_products_per_row = json_decode( (string) get_theme_mod( 'woocommerce_loop_products_per_row' ), true );
+$wpbf_shop_grid_item   = '.woocommerce ul.products.wpbf-grid li.product, .woocommerce-page ul.products.wpbf-grid li.product';
+
+$wpbf_shop_columns = array(
+	''            => wpbf_get_theme_mod_value( $wpbf_products_per_row, 'mobile', 1, true ),
+	'min-mobile'  => wpbf_get_theme_mod_value( $wpbf_products_per_row, 'tablet', 3, true ),
+	'min-desktop' => wpbf_get_theme_mod_value( $wpbf_products_per_row, 'desktop', 4, true ),
+);
+
+foreach ( $wpbf_shop_columns as $wpbf_media => $wpbf_columns ) {
+	$wpbf_columns = max( 1, (int) $wpbf_columns );
+
+	wpbf_css(
+		$wpbf_shop_grid_item,
+		array( 'width' => 1 === $wpbf_columns ? '100%' : 'calc(100% / ' . $wpbf_columns . ')' ),
+		array(
+			'media'  => $wpbf_media,
+			'always' => true,
+		)
+	);
+}
 wpbf_css( '.archive.woocommerce #inner-content', array( 'max-width' => '{woocommerce_loop_custom_width|px}' ), array( 'when' => 'woocommerce_loop_custom_width' ) );
 wpbf_css( '.woocommerce ul.products li.product, .woocommerce-page ul.products li.product', array( 'text-align' => '{woocommerce_loop_content_alignment}' ), array( 'when' => 'woocommerce_loop_content_alignment' ) );
 

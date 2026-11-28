@@ -523,6 +523,27 @@ p.demo_store {
 	}
 }
 
+// Shop grid: the theme's grid sets the gap (Customizer: Grid Gap), not Woo's own margins. The columns (Products Per
+// Row) are set per screen size in inc/customizer/styles/woocommerce.php.
+.woocommerce,
+.woocommerce-page {
+	// The grid pulls the list left by one gap and each product adds it back on its left (Woo's own list margin and
+	// product padding would undo that).
+	@each $name, $gap in ("": $grid, "-small": $grid-small, "-medium": $grid-medium, "-large": $grid-large, "-xlarge": $grid-xlarge, "-collapse": 0) {
+		ul.products.wpbf-grid#{$name} {
+			margin-left: -$gap;
+
+			li.product {
+				padding-left: $gap;
+			}
+		}
+	}
+
+	ul.products.wpbf-grid li.product {
+		margin: 0 0 $margin-medium;
+	}
+}
+
 // Product loop: picture, "Out of stock" label, category line.
 .woocommerce ul.products li.product {
 	.wpbf-woo-loop-thumbnail-wrapper {
