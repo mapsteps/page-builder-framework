@@ -9,6 +9,120 @@
 @import "../../scss/config/config";
 
 /**
+ * Colors
+ */
+
+// WooCommerce's own color variables point at the theme's colors (blocks and newer Woo parts read these).
+:root {
+	--wc-primary: #{$accent-color};
+	--wc-primary-text: #fff;
+	--wc-secondary: #{$base-color-alt};
+	--wc-secondary-text: #{$brand-color};
+	--wc-highlight: #{$accent-color};
+	--wc-highligh-text: #fff; // Woo's own spelling.
+	--wc-subtext: #{$brand-color-alt};
+}
+
+// Store notice ("Coming soon", demo store).
+.woocommerce-store-notice,
+p.demo_store {
+	background-color: $accent-color;
+	color: #fff;
+
+	a {
+		color: #fff;
+	}
+}
+
+// Prices.
+.woocommerce ul.products li.product .price,
+.woocommerce div.product p.price,
+.woocommerce div.product span.price {
+	color: $brand-color;
+
+	del {
+		opacity: 0.5;
+	}
+
+	ins {
+		font-weight: 700;
+		text-decoration: none;
+	}
+}
+
+// Stock.
+.woocommerce div.product .stock {
+	color: var(--wc-green);
+}
+
+.woocommerce div.product .out-of-stock {
+	color: var(--wc-red);
+}
+
+// Price filter widget.
+.woocommerce .widget_price_filter .ui-slider .ui-slider-handle,
+.woocommerce .widget_price_filter .ui-slider .ui-slider-range {
+	background-color: $accent-color;
+}
+
+/**
+ * Buttons: every WooCommerce button looks like the theme's primary button
+ * (the Customizer's Theme Buttons > Primary colors apply to them too).
+ */
+.woocommerce {
+	a.button,
+	button.button,
+	input.button,
+	#respond input#submit {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 14px 16px;
+		line-height: 1;
+		font-weight: 700;
+		text-align: center;
+		background-color: $accent-color;
+		color: #fff;
+		border: none;
+		border-radius: 0;
+		transition: all 0.2s;
+
+		&:hover {
+			background-color: $accent-color-alt;
+			color: #fff;
+		}
+
+		&.alt {
+			background-color: $accent-color;
+			color: #fff;
+
+			&:hover {
+				background-color: $accent-color-alt;
+				color: #fff;
+			}
+		}
+
+		// Disabled buttons keep their color on hover.
+		&.disabled,
+		&:disabled,
+		&:disabled[disabled],
+		&.alt.disabled,
+		&.alt:disabled,
+		&.alt:disabled[disabled] {
+			&,
+			&:hover {
+				background-color: $accent-color;
+				color: #fff;
+			}
+		}
+
+		&.loading {
+			opacity: 0.5;
+		}
+	}
+}
+
+/**
  * Theme extras
  */
 
