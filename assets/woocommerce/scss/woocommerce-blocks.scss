@@ -43,6 +43,20 @@
 		background-color: $accent-color;
 		opacity: 0.5;
 	}
+
+	// Woo's outlined buttons (e.g. "View cart" next to "Checkout" in the mini cart): the theme's regular button.
+	&.is-style-outline,
+	&.outlined {
+		&,
+		&:hover,
+		&:focus,
+		&:not(:focus) {
+			background-color: $base-color;
+			color: $brand-color-alt;
+			border: none;
+			box-shadow: none;
+		}
+	}
 }
 
 // Fields: thin light border, square corners, accent color on focus.
@@ -102,6 +116,60 @@
 .wc-block-components-quantity-selector::after {
 	border-color: $base-color;
 	border-radius: 0;
+}
+
+/**
+ * Product grids (Product Collection and the older grid blocks like On Sale Products).
+ */
+
+// Buttons: the theme's square primary button instead of a pill.
+.wc-block-components-product-button .wp-block-button__link,
+.wc-block-grid__product-add-to-cart.wp-block-button .wp-block-button__link {
+	padding: 14px 16px;
+	font-weight: 700;
+	line-height: 1;
+	background-color: $accent-color;
+	color: #fff;
+	border: none;
+	border-radius: 0;
+	transition: all 0.2s;
+
+	&:hover,
+	&:focus {
+		background-color: $accent-color-alt;
+		color: #fff;
+	}
+}
+
+// Sale badge: the theme's round badge (as the shop's default).
+.wc-block-components-product-sale-badge,
+.wc-block-grid .wc-block-grid__product-onsale {
+	width: 50px;
+	height: 50px;
+	padding: 0;
+	font-size: $small-fontsize;
+	font-weight: 700;
+	line-height: 50px;
+	text-transform: none;
+	background-color: $accent-color;
+	color: #fff;
+	border: none;
+	border-radius: 100%;
+}
+
+// The badge's wrapper is "aligned right": without this, the theme's spacing for aligned items pushes the picture down.
+.wc-block-components-product-image .wp-block-woocommerce-product-sale-badge {
+	margin: 0;
+}
+
+// Product titles in the text color, as in the shop.
+.wp-block-woocommerce-product-collection .wp-block-post-title a,
+.wc-block-grid__product-title {
+	color: $brand-color;
+
+	&:hover {
+		color: $accent-color;
+	}
 }
 
 // Sale badge in the cart.
