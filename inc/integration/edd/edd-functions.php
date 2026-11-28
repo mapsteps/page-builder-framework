@@ -171,16 +171,18 @@ function wpbf_edd_menu_item( $markup = 'li' ) {
 	// Construct.
 	$menu_item = '<' . $markup . ' class="' . esc_attr( $css_classes ) . '">';
 
-	$menu_item .= '<a href="' . esc_url( $cart_url ) . '" title="' . esc_attr( $title ) . '">';
+	// The link's name for screen readers: "Shopping Cart", then the count ("2 items in cart"). No title attribute: screen
+	// readers read it as well, so they said "Shopping Cart" twice.
+	$menu_item .= '<a href="' . esc_url( $cart_url ) . '">';
 
-	$menu_item .= '<span class="screen-reader-text">' . __( 'Shopping Cart', 'page-builder-framework' ) . '</span>';
+	$menu_item .= '<span class="screen-reader-text">' . esc_html( $title ) . '</span>';
 
 	$menu_item .= apply_filters( 'wpbf_edd_before_menu_item', '' );
 
 	$menu_item .= $icon;
 
 	if ( 'hide' !== get_theme_mod( 'edd_menu_item_count' ) ) {
-		$menu_item .= '<span class="wpbf-edd-menu-item-count">' . wp_kses_data( $cart_count ) . '<span class="screen-reader-text">' . __( 'Items in Cart', 'page-builder-framework' ) . '</span></span>';
+		$menu_item .= '<span class="wpbf-edd-menu-item-count">' . wp_kses_data( $cart_count ) . '<span class="screen-reader-text"> ' . esc_html( _n( 'item in cart', 'items in cart', $cart_count, 'page-builder-framework' ) ) . '</span></span>';
 	}
 
 	$menu_item .= apply_filters( 'wpbf_edd_after_menu_item', '' );
