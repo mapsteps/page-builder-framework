@@ -1,0 +1,50 @@
+# WooCommerce: new styling approach
+
+Started November 28, 2026. Block editor is a separate integration and stays out of this.
+
+## Today
+
+- The theme switches off WooCommerce's own three stylesheets (`woocommerce_enqueue_styles` -> empty, in
+  `inc/integration/woocommerce/woocommerce.php`) and ships its own copies instead:
+  `assets/woocommerce/scss/woocommerce.scss`, `woocommerce-layout.scss`, `woocommerce-smallscreen.scss` (about 2,500
+  lines).
+- Those copies were last brought up to date in 2022. WooCommerce is at 11.3 now, and its own stylesheets have grown to
+  about 3,700 lines. Anything Woo added since then gets no styling with our theme.
+- Woo's block-based pages (Cart and Checkout blocks, product grids) don't use those stylesheets at all, so they never
+  get the theme's look.
+
+## New approach
+
+Keep WooCommerce's own styles switched on and add a thin layer on top that only carries our look:
+
+- colors from the theme's color variables (`--base-color`, `--brand-color`, `--accent-color` and their `-alt`)
+- buttons like the theme's buttons
+- form fields, borders, corner radius
+- notices, the sale badge, the star rating
+- the quantity +/- buttons
+
+Woo updates then stop breaking layouts, and the block pages pick up the same look.
+
+## Keep working
+
+- Every WooCommerce setting in the Customizer (`inc/customizer/styles/woocommerce.php` and the settings in
+  `woocommerce-customizer-settings.php`): check each selector still wins over Woo's own styles.
+- The `wpbf_woocommerce_scripts` filter (sites that switch our Woo styles off).
+- Premium's own Woo stylesheet (`wpbf-premium-woocommerce`, which also holds the inline Customizer CSS): check what it
+  relies on from the old copies.
+- Existing shops will look a little different after the switch. Decide whether to keep the old stylesheet available for
+  a while (e.g. behind a filter).
+
+## Steps
+
+1. Take screenshots of the shop pages as they look today: shop, category, product, cart, checkout, my account, mini
+   cart (classic and block versions).
+2. Switch Woo's styles back on and note what looks off.
+3. Write the layer, area by area.
+4. Compare with the screenshots; fix what differs on purpose vs. by accident.
+
+Needs real shop data: the Premium session left 4 test products on pbf.local.
+
+## Do first: default colors
+
+The new default colors (if any) come before this, since the Woo layer is built on the same color variables.
