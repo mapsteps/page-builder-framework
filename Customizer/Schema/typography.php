@@ -24,15 +24,15 @@ return array(
 	),
 	'page_font_color' => array(
 		'type'    => 'color',
-		'default' => '#6d7680',
+		'default' => '#475569',
 	),
 	'page_accent_color' => array(
 		'type'    => 'color',
-		'default' => '#1a73a8',
+		'default' => '#2563eb',
 	),
 	'page_accent_color_alt' => array(
 		'type'    => 'color',
-		'default' => '#3ba9d2',
+		'default' => '#3b82f6',
 	),
 	'menu_logo_font_toggle' => array(
 		'type'    => 'toggle',

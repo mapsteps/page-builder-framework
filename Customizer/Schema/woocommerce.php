@@ -73,7 +73,7 @@ return array(
 	),
 	'woocommerce_single_price_color' => array(
 		'type'    => 'color',
-		'default' => '#3e4349',
+		'default' => '#1e293b',
 	),
 	'woocommerce_single_price_size' => array(
 		'type'    => 'input-slider',
@@ -97,7 +97,7 @@ return array(
 	),
 	'woocommerce_single_tabs_font_color' => array(
 		'type'    => 'color',
-		'default' => '#3e4349',
+		'default' => '#1e293b',
 	),
 	'woocommerce_single_tabs_font_color_alt' => array(
 		'type'    => 'color',
@@ -222,7 +222,7 @@ return array(
 	),
 	'woocommerce_loop_sale_background_color' => array(
 		'type'    => 'color',
-		'default' => '#1a73a8',
+		'default' => '#2563eb',
 	),
 	'woocommerce_loop_sale_font_color' => array(
 		'type'    => 'color',
@@ -234,7 +234,7 @@ return array(
 	),
 	'woocommerce_loop_title_color' => array(
 		'type'    => 'color',
-		'default' => '#3e4349',
+		'default' => '#1e293b',
 	),
 	'woocommerce_loop_price_size' => array(
 		'type'    => 'input-slider',
@@ -242,7 +242,7 @@ return array(
 	),
 	'woocommerce_loop_price_color' => array(
 		'type'    => 'color',
-		'default' => '#3e4349',
+		'default' => '#1e293b',
 	),
 	'woocommerce_loop_out_of_stock_notice' => array(
 		'type'    => 'select',

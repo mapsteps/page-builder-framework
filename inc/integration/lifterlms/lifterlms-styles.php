@@ -16,14 +16,14 @@ function wpbf_do_lifterlms_customizer_css() {
 	$accent_color     = wpbf_mod( 'page_accent_color' );
 	$accent_color_alt = wpbf_mod( 'page_accent_color_alt' );
 
-	$primary = $accent_color === '#1a73a8' ? 'var(--accent-color)' : $accent_color;
-	$action  = $accent_color === '#1a73a8' ? 'var(--accent-color)' : $accent_color;
-	$accent  = $accent_color === '#1a73a8' ? 'var(--accent-color)' : $accent_color;
+	$primary = $accent_color === '#2563eb' ? 'var(--accent-color)' : $accent_color;
+	$action  = $accent_color === '#2563eb' ? 'var(--accent-color)' : $accent_color;
+	$accent  = $accent_color === '#2563eb' ? 'var(--accent-color)' : $accent_color;
 
 	if ( $primary ) {
 
-		$primary_dark  = $accent_color_alt === '#3ba9d2' ? 'var(--accent-color-alt)' : $accent_color_alt;
-		$primary_light = $accent_color_alt === '#3ba9d2' ? 'var(--accent-color-alt)' : $accent_color_alt;
+		$primary_dark  = $accent_color_alt === '#3b82f6' ? 'var(--accent-color-alt)' : $accent_color_alt;
+		$primary_light = $accent_color_alt === '#3b82f6' ? 'var(--accent-color-alt)' : $accent_color_alt;
 		$primary_text  = '#fff';
 
 		?>
@@ -101,8 +101,8 @@ function wpbf_do_lifterlms_customizer_css() {
 		<?php
 	} if ( $action ) {
 
-		$action_dark  = $accent_color_alt === '#3ba9d2' ? 'var(--accent-color-alt)' : $accent_color_alt;
-		$action_light = $accent_color_alt === '#3ba9d2' ? 'var(--accent-color-alt)' : $accent_color_alt;
+		$action_dark  = $accent_color_alt === '#3b82f6' ? 'var(--accent-color-alt)' : $accent_color_alt;
+		$action_light = $accent_color_alt === '#3b82f6' ? 'var(--accent-color-alt)' : $accent_color_alt;
 		$action_text  = '#fff';
 
 		?>
