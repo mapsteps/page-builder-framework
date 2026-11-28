@@ -4,7 +4,8 @@
 	"type": "wordpress-theme",
 	"license": "GPL-3.0-or-later",
 	"require-dev": {
-		"wp-coding-standards/wpcs": "^3.1"
+		"wp-coding-standards/wpcs": "^3.1",
+		"phpcompatibility/phpcompatibility-wp": "^2.1"
 	},
 	"config": {
 		"allow-plugins": {
@@ -12,7 +13,7 @@
 		}
 	},
 	"scripts": {
-		"lint": "phpcs --standard=phpcs.xml --exclude=Generic.Files.LineEndings .",
-		"fix": "phpcbf --standard=phpcs.xml --exclude=Generic.Files.LineEndings ."
+		"lint": "phpcs",
+		"fix": "phpcbf"
 	}
 }

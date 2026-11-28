@@ -1,13 +1,28 @@
 <?xml version="1.0"?>
 <ruleset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="MapSteps Coding Standards" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/PHPCSStandards/PHP_CodeSniffer/master/phpcs.xsd">
 
+	<!--
+	Page Builder Framework's coding standard: MapSteps' standard (the same as in the plugins), plus the theme's text
+	domain, minimum WordPress and PHP versions. The Premium Add-On has a copy of this file with its own text domain:
+	keep the two in step.
+
+	Check: composer lint    Fix what can be fixed automatically: composer fix
+	It must pass (no findings) before committing.
+	-->
+
 	<description>Page Builder Framework's Coding Standards.</description>
 
-	<!-- Exclude some directories. -->
+	<!-- Check the whole folder. -->
+	<file>.</file>
+
+	<!-- Not ours, or not PHP we ship. -->
 	<exclude-pattern>*/wp-admin/*</exclude-pattern>
 	<exclude-pattern>*/wp-includes/*</exclude-pattern>
 	<exclude-pattern>*/vendor/*</exclude-pattern>
 	<exclude-pattern>*/node_modules/*</exclude-pattern>
+
+	<!-- Block editor styles: a project of its own (see docs/ROADMAP.md). Remove this line when that's done. -->
+	<exclude-pattern>*/inc/integration/gutenberg/gutenberg-styles.php</exclude-pattern>
 
 	<!-- Only check PHP files. -->
 	<arg name="extensions" value="php"/>
@@ -21,6 +36,10 @@
 	<!-- Check up to 50 files simultaneously. -->
 	<arg name="parallel" value="50"/>
 
+	<!-- Versions the theme supports (style.css: Requires at least / Requires PHP). -->
+	<config name="minimum_wp_version" value="6.6"/>
+	<config name="testVersion" value="5.6-"/>
+
 
 	<!--
 	#############################################################################
@@ -33,6 +52,12 @@
 		<exclude name="WordPress.NamingConventions.ValidFunctionName.MethodNameInvalid"/>
 		<exclude name="WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents"/>
 		<exclude name="WordPress.WhiteSpace.ControlStructureSpacing.BlankLineAfterEnd"/>
+
+		<!--
+		Prefix check left out on purpose: it flags hundreds of plain variables in template files, and renaming them
+		could break child themes that override those templates. Functions, hooks and classes use "wpbf" anyway.
+		-->
+		<exclude name="WordPress.NamingConventions.PrefixAllGlobals"/>
 	</rule>
 
 
@@ -50,6 +75,9 @@
 
 		<exclude name="Squiz.Commenting.FileComment.Missing"/>
 		<exclude name="Squiz.Commenting.ClassComment.Missing"/>
+
+		<!-- Git turns line endings into CRLF on Windows checkouts; the repo itself stores LF. -->
+		<exclude name="Generic.Files.LineEndings"/>
 	</rule>
 
 	<rule ref="WordPress.Arrays.MultipleStatementAlignment">
@@ -57,6 +85,20 @@
 			<property name="alignMultilineItems" value="!=100"/>
 			<property name="exact" value="false" phpcs-only="true"/>
 		</properties>
+	</rule>
+
+	<!-- Every translatable text uses the theme's text domain. -->
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="page-builder-framework"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- Nothing that breaks on the oldest PHP the theme supports. Dev-only scripts (bin/) run on a current PHP. -->
+	<rule ref="PHPCompatibilityWP">
+		<exclude-pattern>*/bin/*</exclude-pattern>
 	</rule>
 
 </ruleset>
