@@ -25,7 +25,7 @@
 	color: #fff;
 	border: none;
 	border-radius: 0;
-	transition: all 0.2s;
+	transition: background-color 0.2s, color 0.2s; // Colors only: Woo's styles load late, and "all" would animate the shape too.
 
 	&:hover,
 	&:focus {
@@ -132,7 +132,7 @@
 	color: #fff;
 	border: none;
 	border-radius: 0;
-	transition: all 0.2s;
+	transition: background-color 0.2s, color 0.2s; // Colors only: Woo's styles load late, and "all" would animate the shape too.
 
 	&:hover,
 	&:focus {
@@ -170,6 +170,67 @@
 	&:hover {
 		color: $accent-color;
 	}
+}
+
+/*
+ * The same sizes and spacing as the shop page: picture, 16px bold title, small price, button below.
+ * A font size picked in the editor (a "...-font-size" class) still wins; so do the alignments set on the block.
+ */
+.wp-block-woocommerce-product-collection,
+.wc-block-grid {
+	.wc-block-components-product-image,
+	.wc-block-grid__product-image {
+		margin-bottom: $margin;
+	}
+
+	.wp-block-post-title:not([class*="-font-size"]),
+	.wc-block-grid__product-title {
+		margin: 0;
+		padding: 8px 0;
+		font-size: $base-fontsize;
+		font-weight: 700;
+		line-height: 1.2;
+	}
+
+	.wc-block-components-product-price:not([class*="-font-size"]),
+	.wc-block-grid__product-price {
+		margin: 0 0 0.5em;
+		font-size: 0.857 * $base-fontsize;
+		color: $brand-color;
+	}
+
+	.wc-block-components-product-button,
+	.wc-block-grid__product-add-to-cart.wp-block-button {
+		margin: $base-fontsize 0 $margin;
+
+		.wp-block-button__link {
+			font-size: $base-fontsize;
+		}
+	}
+}
+
+// The older grid blocks have no alignment setting: left, as the shop page.
+.wc-block-grid .wc-block-grid__product {
+	text-align: left;
+}
+
+// Sale badge slightly outside the picture's corner, as the shop page (on the side the block puts it).
+.wc-block-components-product-image .wc-block-components-product-sale-badge {
+	top: -10px;
+
+	&.alignright {
+		right: -10px;
+	}
+
+	&.alignleft {
+		left: -10px;
+	}
+}
+
+.wc-block-grid .wc-block-grid__product-onsale {
+	top: -10px;
+	right: auto;
+	left: -10px;
 }
 
 // Sale badge in the cart.
