@@ -291,6 +291,86 @@ add_action( 'wp_ajax_wpbf_edd_fragments', 'wpbf_edd_fragments' );
 add_action( 'wp_ajax_nopriv_wpbf_edd_fragments', 'wpbf_edd_fragments' );
 
 /**
+ * Download archives: the price and buy button instead of "Read more", no author and date.
+ *
+ * Downloads use the blog's archive layout. A download's author and date mean nothing to a buyer, and EDD's own
+ * downloads grid shows the purchase button, so the archive does the same.
+ *
+ * @param array $layout The blog layout (template parts for header, content, footer).
+ *
+ * @return array The updated layout.
+ */
+function wpbf_edd_archive_layout( $layout ) {
+
+	if ( ! wpbf_is_edd_archive() || ! function_exists( 'edd_get_purchase_link' ) ) {
+		return $layout;
+	}
+
+	if ( is_array( $layout['template_parts_header'] ) ) {
+		$layout['template_parts_header'] = array_values( array_diff( $layout['template_parts_header'], array( 'meta' ) ) );
+	}
+
+	$footer = is_array( $layout['template_parts_footer'] ) ? $layout['template_parts_footer'] : array();
+	$footer = array_values( array_diff( $footer, array( 'readmore' ) ) );
+
+	array_unshift( $footer, 'edd-purchase' );
+
+	$layout['template_parts_footer'] = $footer;
+
+	return $layout;
+
+}
+add_filter( 'wpbf_blog_layout', 'wpbf_edd_archive_layout' );
+
+/**
+ * Empty checkout: a button to the downloads (EDD only says "Your cart is empty.").
+ *
+ * @return string The button, or nothing when the downloads archive is switched off.
+ */
+function wpbf_edd_browse_downloads_button() {
+
+	$url = get_post_type_archive_link( 'download' );
+
+	if ( ! $url ) {
+		return '';
+	}
+
+	// translators: %s: EDD's name for downloads (plural), "Downloads" by default.
+	$text = apply_filters( 'wpbf_edd_browse_downloads_text', sprintf( __( 'Browse %s', 'page-builder-framework' ), edd_get_label_plural() ) );
+
+	return '<p class="wpbf-edd-browse-downloads"><a class="wpbf-button wpbf-button-primary" href="' . esc_url( $url ) . '">' . esc_html( $text ) . '</a></p>';
+
+}
+
+/**
+ * Empty checkout ([download_checkout] shortcode): the button below EDD's message.
+ */
+function wpbf_edd_empty_checkout() {
+
+	echo wpbf_edd_browse_downloads_button(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in wpbf_edd_browse_downloads_button().
+
+}
+add_action( 'edd_cart_empty', 'wpbf_edd_empty_checkout', 20 );
+
+/**
+ * Empty checkout (Checkout block): the button below EDD's message.
+ *
+ * @param string $content The block's HTML.
+ *
+ * @return string The updated HTML.
+ */
+function wpbf_edd_empty_checkout_block( $content ) {
+
+	if ( edd_get_cart_contents() || edd_cart_has_fees() ) {
+		return $content;
+	}
+
+	return $content . wpbf_edd_browse_downloads_button();
+
+}
+add_filter( 'render_block_edd/checkout', 'wpbf_edd_empty_checkout_block' );
+
+/**
  * Remove post navigation from EDD products.
  */
 function wpbf_edd_remove_post_navigation() {
