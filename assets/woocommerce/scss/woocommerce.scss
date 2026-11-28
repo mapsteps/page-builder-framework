@@ -298,8 +298,9 @@ p.demo_store {
 		margin: 0 0 -1px;
 		padding: 0;
 
+		// Woo draws a line under the tab row here (and its layout file keeps this element shown): no line.
 		&::before {
-			display: none;
+			border-bottom: none;
 		}
 
 		li {
@@ -438,11 +439,15 @@ p.demo_store {
 	font-weight: 700;
 	line-height: 50px;
 	text-align: center;
-	border-radius: 100%;
 	background-color: $accent-color;
 	color: #fff;
 	overflow: hidden;
 	z-index: 9;
+}
+
+// Round on its own, less specific rule: the Customizer's "Square" badge (.woocommerce span.onsale) overrides it.
+.woocommerce span.onsale {
+	border-radius: 100%;
 }
 
 /**

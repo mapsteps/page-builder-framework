@@ -59,6 +59,15 @@ function wpbf_woo_scripts() {
 	$woo_styles = array_values( array_filter( array( 'woocommerce-layout', 'woocommerce-smallscreen', 'woocommerce-general' ), 'wp_style_is' ) );
 	wp_enqueue_style( 'wpbf-woocommerce', get_template_directory_uri() . '/css/min/woocommerce-min.css', $woo_styles, WPBF_VERSION );
 
+	// What builds on it comes after it: Premium's Woo styles (which also carry the Customizer CSS when Premium is
+	// active) and the Customizer CSS file. Otherwise this stylesheet would beat the Customizer's Woo settings.
+	$wp_styles = wp_styles();
+	foreach ( array( 'wpbf-premium-woocommerce', 'wpbf-customizer' ) as $handle ) {
+		if ( isset( $wp_styles->registered[ $handle ] ) && ! in_array( 'wpbf-woocommerce', $wp_styles->registered[ $handle ]->deps, true ) ) {
+			$wp_styles->registered[ $handle ]->deps[] = 'wpbf-woocommerce';
+		}
+	}
+
 	// WooCommerce.
 	wp_enqueue_script( 'wpbf-woocommerce', get_template_directory_uri() . '/assets/woocommerce/js/woocommerce.js', array( 'jquery' ), WPBF_VERSION, true );
 
