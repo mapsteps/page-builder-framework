@@ -71,6 +71,35 @@ function wpbf_woo_scripts() {
 add_action( 'wp_enqueue_scripts', 'wpbf_woo_scripts', 20 );
 
 /**
+ * The theme's look for WooCommerce blocks (cart, checkout, mini cart, ...).
+ *
+ * Woo prints its block styles late (usually at the end of the page), so ours prints at the very end, after them,
+ * and only when Woo's block styles were printed on the page.
+ */
+function wpbf_woo_block_styles() {
+
+	if ( ! apply_filters( 'wpbf_woocommerce_scripts', true ) ) {
+		return;
+	}
+
+	$woo_block_styles = array_filter(
+		wp_styles()->done,
+		function ( $handle ) {
+			return 0 === strpos( $handle, 'wc-blocks' );
+		}
+	);
+
+	if ( ! $woo_block_styles ) {
+		return;
+	}
+
+	wp_register_style( 'wpbf-woocommerce-blocks', get_template_directory_uri() . '/css/min/woocommerce-blocks-min.css', array(), WPBF_VERSION );
+	wp_print_styles( 'wpbf-woocommerce-blocks' );
+
+}
+add_action( 'wp_footer', 'wpbf_woo_block_styles', 30 );
+
+/**
  * Render WooCommerce customizer settings.
  */
 function wpbf_do_woo_customizer_settings() {

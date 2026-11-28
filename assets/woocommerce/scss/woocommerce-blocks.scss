@@ -1,0 +1,157 @@
+/**
+ * WooCommerce blocks (cart, checkout, mini cart): the theme's look on top of Woo's block styles.
+ *
+ * Woo prints its block styles at the end of the page, so this file loads after them (only on pages with Woo blocks,
+ * see wpbf_woo_block_styles()). Selectors match Woo's own where needed, so they win by coming later.
+ */
+
+@import "../../scss/config/config";
+
+/**
+ * Cart and checkout blocks (and the other Woo blocks that use the same parts).
+ */
+
+// Woo adds the cart and checkout blocks as "wide"; keep them in line with the page instead of reaching past it.
+.wpbf-no-sidebar .wp-block-woocommerce-cart.alignwide,
+.wpbf-no-sidebar .wp-block-woocommerce-checkout.alignwide {
+	margin-left: 0;
+	margin-right: 0;
+}
+
+// Buttons: the theme's primary button.
+.wc-block-components-button:not(.is-link) {
+	font-weight: 700;
+	background-color: $accent-color;
+	color: #fff;
+	border: none;
+	border-radius: 0;
+	transition: all 0.2s;
+
+	&:hover,
+	&:focus {
+		background-color: $accent-color-alt;
+		color: #fff;
+	}
+
+	&:focus:not(:focus-visible) {
+		outline: none;
+		box-shadow: none;
+	}
+
+	&:disabled,
+	&:disabled:hover {
+		background-color: $accent-color;
+		opacity: 0.5;
+	}
+}
+
+// Fields: thin light border, square corners, accent color on focus.
+.wc-block-components-text-input input:is([type]),
+.wc-block-components-form .wc-block-components-text-input input:is([type]),
+.wc-block-components-textarea,
+.wc-block-components-form .wc-block-components-textarea,
+.wc-blocks-components-select .wc-blocks-components-select__select,
+.wc-block-components-combobox .wc-block-components-combobox-control input.components-combobox-control__input,
+.wc-block-components-form .wc-block-components-combobox .wc-block-components-combobox-control input.components-combobox-control__input {
+	border-color: $base-color;
+	border-radius: 0;
+
+	&:focus {
+		border-color: $accent-color;
+		box-shadow: inset 0 0 0 1px $accent-color;
+		outline: none;
+	}
+}
+
+.wc-blocks-components-select .wc-blocks-components-select__container {
+	border-radius: 0;
+}
+
+// Checkboxes and radio buttons.
+.wc-block-components-checkbox .wc-block-components-checkbox__input[type="checkbox"],
+.wc-block-components-radio-control .wc-block-components-radio-control__input {
+	border-color: $brand-color-alt;
+}
+
+.wc-block-components-checkbox .wc-block-components-checkbox__input[type="checkbox"] {
+	border-radius: 0;
+}
+
+.wc-block-components-checkbox .wc-block-components-checkbox__input[type="checkbox"]:checked {
+	background-color: $accent-color;
+	border-color: $accent-color;
+}
+
+.wc-block-components-checkbox .wc-block-components-checkbox__mark {
+	fill: #fff;
+}
+
+.wc-block-components-radio-control .wc-block-components-radio-control__input:checked {
+	border-color: $accent-color;
+
+	&::before {
+		background-color: $accent-color;
+	}
+}
+
+// Boxes: order summary, payment and shipping options, quantity.
+.wp-block-woocommerce-checkout-order-summary-block,
+.wc-block-components-radio-control--highlight-checked,
+.wc-block-components-radio-control-accordion-option,
+.wc-block-components-quantity-selector,
+.wc-block-components-quantity-selector::after {
+	border-color: $base-color;
+	border-radius: 0;
+}
+
+// Sale badge in the cart.
+.wc-block-components-sale-badge {
+	background-color: $accent-color;
+	border-color: $accent-color;
+	color: #fff;
+	border-radius: 0;
+}
+
+// Notices: as the classic ones (light background, colored line), the block's own icon stays.
+.wc-block-components-notice-banner {
+	background-color: $base-color-alt;
+	border: none;
+	border-top: 3px solid $accent-color;
+	border-radius: 0;
+	color: $brand-color;
+
+	&.is-info {
+		background-color: $base-color-alt;
+	}
+
+	> svg {
+		background-color: $accent-color;
+	}
+
+	&.is-success {
+		background-color: $base-color-alt;
+		border-top-color: $green;
+
+		> svg {
+			background-color: $green;
+		}
+	}
+
+	&.is-error {
+		background-color: $base-color-alt;
+		border-top-color: $red;
+
+		> svg {
+			background-color: $red;
+		}
+	}
+
+	&.is-warning {
+		background-color: $base-color-alt;
+		border-top-color: $yellow;
+
+		> svg {
+			background-color: $yellow;
+		}
+	}
+}
