@@ -382,8 +382,12 @@ p.demo_store {
 	align-items: stretch;
 	vertical-align: middle;
 
+	// 44px high, like the theme's buttons next to it.
 	.qty {
+		height: 44px;
 		margin: 0;
+		padding-top: 0;
+		padding-bottom: 0;
 		border-radius: 0;
 		-moz-appearance: textfield;
 		appearance: textfield;
