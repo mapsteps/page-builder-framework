@@ -17,15 +17,80 @@ WooCommerce plan and the EDD review (their open parts now live here only).
 
 ## 2. Older problems (already in 2.13 / Premium 2.11): after the release, bigger ones first
 
-- **Right-to-left** (pass on November 29, 2026; next: a second pass with the Test Index, `rtl` switch on every entry,
-  then fix): the page scrolls sideways on tablets and phones (the grid's negative margin isn't mirrored: 15px, 25px
-  on the Elements page); Premium has no right-to-left stylesheet at all (`wpbf-premium-rtl.scss` empty, not loaded),
-  so the header cart drop-down opens off-screen; quote lines on the left; select arrow under the text; blog archive
-  text forced left (Customizer prints `text-align:left` at the default, `inc/customizer/styles/blog.php`: print it
-  only when chosen); Previous/Next Post bunch up on the right; table columns with `wpbf-text-right` don't line up with
-  their heading; Customizer "Sub Menu Indent" (phone) indents from the left. Decisions: the helper classes
-  (`wpbf-text-left`, `wpbf-float-left`, …) swap sides in right-to-left; Premium's Filter sidebar slides in from the
-  left. Rule to consider: new CSS uses start/end (`padding-inline-start`, `text-align: start`) instead of left/right.
+- **Right-to-left** (full pass November 30, 2026: every Test Index entry with `rtl` at 1400/768/375, menus, cart
+  drop-downs, Quick View, Filter, off-canvas opened, Theme Settings and Customizer; screenshots and method in the
+  session notes). Ready to plan fixes. The theme's `rtl.scss` is unchanged since 2.13 and Premium 2.11 had no RTL
+  file either, so all of this is old unless marked *new*. Root cause of most: left/right CSS with no mirror.
+  - *Broken for every RTL site (default look):*
+    1. Sideways scrolling on nearly every page at tablet and phone (138 of 141 pages): the grid's gutters are
+       `margin-left` / `padding-left` only (`_framework.scss` `.wpbf-grid*`), so every grid (footer widgets, content
+       + sidebar, Elements grids, shop/related grids) sticks out on the left. Also makes columns sit off by one gutter
+       on desktop (sidebar closer to the content, footer columns uneven).
+    2. Phone header: the icons (cart, search, hamburger) keep their 15px gap on the right (`.wpbf-mobile-nav-item`,
+       `_navigation.scss`), so the row is pushed to the left edge; with items in the cart the cart text is cut off
+       (375px).
+    3. Phone footer bar: the second column ("Powered by …") is left-aligned instead of centered (`rtl.scss` sets
+       `.wpbf-inner-footer-right` / `-pre-header-right` to `text-align:left` at every width).
+    4. Quotes: line, padding and indent on the left (`_content.scss:474`).
+    5. Images aligned left/right: they swap sides (`rtl.scss`) but keep their 20px gap on the old side, so the text
+       touches the image (`_content.scss` `.alignleft/.alignright` margins).
+    6. Comment replies indent from the left (`ul.children` margin-left); comment date's 5px gap on the wrong side.
+    7. Select arrow sits under the text (fields on the Elements page, shop "Default sorting"); Woo's own variation
+       selects are fine.
+    8. Blog archive text forced left (Customizer prints `text-align:left` at the default,
+       `inc/customizer/styles/blog.php`; also grid, masonry, beside and boxed layouts, EDD archive, search results).
+    9. Previous/Next Post: both links bunch up on the right and the arrows point the LTR way.
+    10. Tables: columns with `wpbf-text-right` move left but their heading stays right (`rtl.scss` `th` rule).
+    11. Header cart (Woo and EDD): the count badge has its 7px gap on both sides / the "Cart" label's gap on the
+        wrong side; EDD drop-down's remove × touches the item name.
+    12. Shop page numbers sit on the left (`woocommerce.scss:856` `text-align:left`). *New in 2.14* (2.13 printed no
+        alignment, so they followed the page): a regression.
+    13. EDD `[downloads]` grid keeps LTR order (`edd.scss` `float:left`); EDD checkout total stays right.
+    14. Author avatar in the post meta touches the name (5px gap on the wrong side, all-meta and single posts).
+    15. LifterLMS course catalog cards and syllabus text forced left (cause not found yet: the theme's
+        `lifterlms.scss` or LifterLMS's own CSS).
+    16. Admin: the theme's notices (activation, BFCM, Premium's compatibility warning) have the icon's 25px gap on
+        the wrong side, so the text touches the icon (`assets/css/admin-notices.css`).
+    17. Customizer: headline rows ("Theme Buttons", "Font Settings" toggle) are pushed 24px out to the left
+        (`Controls/Headline/src/headline*.scss` `left:-24px`, the tabs control has an RTL rule, these don't); the
+        device icons touch their label ("Font Size", `responsive-control.scss` `margin-left:10px`); sections of type
+        `wpbf-expanded` (Premium's compatibility warning) show as an empty block, their content slid off to the left
+        (`Sections/src/section-types.scss` `margin-left:-100%`).
+  - *Broken only with certain settings:*
+    18. `footer-menus+menus`: both footer menus bunch up side by side in the right half instead of one per edge.
+    19. `shop-list`: picture stays left of the text (Customizer CSS `inc/customizer/styles/woocommerce.php:260-279`
+        floats).
+    20. `full-width-pages` (Premium setting, any full-width page with the main grid): sideways scroll even on desktop
+        (main grid's -25px gutter).
+    21. `off-canvas-left` (Premium): the hamburger stays on the left (`rtl.scss` sets `.wpbf-menu-toggle-container`
+        to left for every layout).
+  - *Premium-only* (Premium has no RTL CSS at all: `wpbf-premium-rtl.scss` is empty and never loaded, same for the
+    admin file):
+    22. Header cart drop-down opens off-screen to the left (`_navigation.scss:742`), also with `cart-label` and sticky.
+    23. Mega menu columns keep LTR order (Pages … Featured left to right; `_navigation.scss:139` `float:left`).
+    24. Off-canvas and full-screen side menus (`off-canvas`, `off-canvas-left`): the sub-menu arrows sit on top of the
+        labels and the × on top of "Home" (likely the toggles' and ×'s `right:0` / `left:0`, `_navigation.scss`
+        around line 345). The phone menus are fine.
+    25. Quick View: the product picture is pushed out of the popup on the right (cut off, "Sa…").
+    26. Shop: the Filter button's 20px gap is on the wrong side, it touches "Showing 1–16 …" (`_woocommerce.scss:200`);
+        the Filter panel's × touches its heading.
+    27. Related Posts and blog grid/masonry gutters (same grid cause as 1).
+  - *Decisions for the user:*
+    - Physical "left/right" settings: in RTL, does "left" mean the start side (mirror) or stay left? Today it's mixed:
+      sidebars, menu layouts, logo, scroll-to-top, helper classes (`wpbf-text-left`, `wpbf-float-left`,
+      `.alignleft`) and the default off-canvas side mirror; Premium's off-canvas left/right panel, phone off-canvas,
+      Filter sidebar and "Product page: image on the right" (`product-right`, gallery stays right) don't. The
+      helper-class padding (`wpbf-padding-medium-left/right`) doesn't swap either. One rule for all.
+    - Rule for new CSS: start/end (`padding-inline-start`, `text-align: start`) instead of left/right, so most of the
+      list above disappears instead of growing `rtl.scss`.
+    - Premium gets a real RTL stylesheet (and loads it), or Premium's CSS moves to start/end.
+  - From the first pass, not re-checked: Customizer "Sub Menu Indent" (phone) indents from the left (only shows
+    with a value set). Not checked: scroll-to-top position (needs a scrolled page), sticky header while scrolling,
+    the Customizer preview in RTL (switches don't reach it), LifterLMS quiz.
+  - Seen on the way, left-to-right too: home page 5px sideways scroll at 768/375 (divider grid, already listed under
+    the grid redo); `/downloads-grid/` 12px sideways scroll at 768 (EDD blocks grid); LifterLMS lesson page
+    `/lesson/first-lesson/` featured image 1600px wide on phones; phone header 8px too wide with items in the cart;
+    a PHP warning from EDD Stripe on the EDD checkout (EDD's own).
 - **Phone menu "Default"** ("Menu" button): no search icon and no Woo/EDD cart icon (only the hamburger and off-canvas
   templates run `wpbf_before_mobile_toggle`). Seen with `?pbf=menus+mobile-default+search-icon`.
 - **Premium shortcodes** `[wpbf-breadcrumbs]`, `[wpbf-woo-menu-item]`, `[wpbf-edd-menu-item]` print at the top of
