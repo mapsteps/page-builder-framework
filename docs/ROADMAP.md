@@ -27,13 +27,8 @@ undo arrow (session "Uniform styling for the theme's Customizer controls"; all p
 ## 2. Premium settings check (done)
 
 Done November 28, 2026: every Premium Customizer setting checked live and in the preview, 10 problems fixed (Premium
-`docs/SETTINGS-AUDIT.md`). Left from it:
-
-- Infinite scroll loader (blog and shop): an old animated GIF (`assets/img/loader.gif`, used by `js/infinite-scroll.js`
-  and `js/wpbf-premium-woo-infinite-scroll.js`). Give it a modern look, e.g. the theme's own CSS spinner
-  (`.wpbf-button.is-loading`). User, November 28, 2026: not now, note it.
-- The theme's cart menu item "Count" doesn't show a change until the visitor's cart changes (WooCommerce's stored cart
-  fragment) when Premium is off; Premium fixes it for all cart menu item options (`woocommerce_cart_fragment_name`).
+`docs/SETTINGS-AUDIT.md`). Its two leftovers were fixed November 29: infinite scroll shows the theme's spinner instead
+of an old GIF, and the theme's cart menu item follows its settings right away without Premium too.
 
 ## 3. Settings and grouping review (your decisions)
 

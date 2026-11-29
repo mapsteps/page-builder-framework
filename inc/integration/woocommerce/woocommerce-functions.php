@@ -673,6 +673,30 @@ function wpbf_woo_fragments( $fragments ) {
 add_filter( 'woocommerce_add_to_cart_fragments', 'wpbf_woo_fragments' );
 
 /**
+ * Give WooCommerce's stored cart menu item a name that changes with the cart menu item's settings.
+ *
+ * WooCommerce keeps the cart menu item in the visitor's browser and shows that stored copy on every page load until the
+ * cart changes. Without this, a changed icon or "Count" setting only showed for visitors with something in the cart
+ * after their cart changed (also in the Customizer preview, which reads the previewed values here). The Premium
+ * Add-On does the same for its own cart menu item settings.
+ *
+ * @param string $name The storage name.
+ *
+ * @return string The storage name.
+ */
+function wpbf_woo_menu_item_fragment_name( $name ) {
+
+	$values = array(
+		get_theme_mod( 'woocommerce_menu_item_icon', 'cart' ),
+		get_theme_mod( 'woocommerce_menu_item_count' ),
+	);
+
+	return $name . '_' . substr( md5( wp_json_encode( $values ) ), 0, 8 );
+
+}
+add_filter( 'woocommerce_cart_fragment_name', 'wpbf_woo_menu_item_fragment_name' );
+
+/**
  * Prevent redirection inside `wpbf_woo_single_add_to_cart` ajax request.
  *
  * @param string $location The existing redirection url.
