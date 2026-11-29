@@ -69,6 +69,9 @@ How to use it:
 - **Premium**: Hamburger Icon Size `16px` and the sticky Logo Area Background `#f5f5f7` now apply when set to exactly
   those values (they were skipped); the mini cart's Checkout button keeps the primary button colors when a Theme Button
   color is set.
+- **Premium's Filter button** (shop, Off Canvas Sidebar): looks like the other shop buttons (bold, 44px high, lighter on
+  hover) and follows the Theme Buttons settings (colors, hover colors, corner radius, border). The button's own Font
+  and Background Color still win, also on hover (no hover change, as before). It has WooCommerce's `button` class now.
 - **Premium EDD mini cart**: each item gets a remove link (×) and shows its price option ("Plugin — 5 sites"), a
   Subtotal row is added, the heading says "Products". "Subtotal" is a new text: translated sites show it in English
   until Premium's translations have it.

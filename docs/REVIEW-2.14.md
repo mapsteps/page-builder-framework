@@ -64,8 +64,9 @@ combinations, inline and file, old/new Premium). All pushed (theme 2d442fb0, Pre
 3. ~~**Cart menu items**~~ **Decided**: stay different; each keeps its look from Premium 2.11 (WooCommerce "Cart
    $0.00", EDD icon only, its new text and amount options off by default).
 4. ~~**EDD notices**~~ **Decided**: kept; the same rules as 2.13 (only the new red and green, already in the notes).
-5. **Premium's "Filter" button** (shop off-canvas sidebar): 47px, normal weight, no Theme Buttons radius/border, no
-   hover; give it the theme button look?
+5. ~~**Premium's "Filter" button**~~ **Done**: a WooCommerce button now (class `button`), so it looks like the other
+   shop buttons and follows Theme Buttons; its own colors still win (also on hover). Not seen: with theme 2.13 (legacy
+   CSS, selector updated) and the Customizer's instant preview.
 
 ## 2. Older problems (already in 2.13 / Premium 2.11), worth fixing before or after 2.14
 
