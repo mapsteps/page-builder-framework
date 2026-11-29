@@ -729,9 +729,11 @@ function wpbf_woo_single_add_to_cart() {
 		wc_clear_notices();
 		wp_send_json_success( $notices );
 	} else {
-		$notice_notices = wc_get_notices( 'notice' );
-		$error_notices  = wc_get_notices( 'error' );
-		$notices        = array_merge( $error_notices, $notice_notices );
+		// Errors and plain notices apart, so the script shows each in its own style.
+		$notices = array(
+			'error'  => wc_get_notices( 'error' ),
+			'notice' => wc_get_notices( 'notice' ),
+		);
 
 		wc_clear_notices();
 		wp_send_json_error( $notices, 401 );

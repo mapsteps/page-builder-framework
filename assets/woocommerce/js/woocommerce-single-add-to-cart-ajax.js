@@ -156,9 +156,12 @@ Wpbf.singleAddToCart = (function ($) {
 			$(document.body).trigger('added_to_cart', [{}, '', $(button)]);
 			if (response.data) printWcNotices(response.data, 'success');
 		}).fail(function (jqXHR) {
-			if (jqXHR.responseJSON && jqXHR.responseJSON.data) {
-				printWcNotices(jqXHR.responseJSON.data, 'error');
-			}
+			var data = jqXHR.responseJSON && jqXHR.responseJSON.data;
+			if (!data) return;
+
+			// Errors first, then plain notices, each in WooCommerce's own style.
+			printWcNotices(data.error, 'error');
+			printWcNotices(data.notice, 'notice');
 		}).always(function () {
 			loading.stop(button);
 			state.isRequesting = false;
@@ -181,15 +184,20 @@ Wpbf.singleAddToCart = (function ($) {
 	/**
 	 * Print Woocommerce notices.
 	 *
-	 * @param {object} jqXHR The jQuery XHR object.
-	 * @returns The error message.
+	 * @param {Array} data The notices (each with a `notice` text).
+	 * @param {string} type "success", "notice" or "error": WooCommerce's message, info or error style.
 	 */
 	function printWcNotices(data, type) {
 		if (!Array.isArray(data) || !data.length) return;
 		if (!type) type = "success";
 
 		var $noticesWrapper = $('.woocommerce-notices-wrapper');
-		var noticeClass = 'success' === type ? 'woocommerce-message' : 'woocommerce-error';
+		var noticeClasses = {
+			success: 'woocommerce-message',
+			notice: 'woocommerce-info',
+			error: 'woocommerce-error'
+		};
+		var noticeClass = noticeClasses[type] || noticeClasses.error;
 
 		data.forEach(function (item) {
 			if (!item.notice) return;

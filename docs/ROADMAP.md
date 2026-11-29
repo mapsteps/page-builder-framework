@@ -31,8 +31,9 @@ Last updated: November 29, 2026.
    a button but Space doesn't open it, no focus trap in Quick View and the Filter sidebar, the infinite scroll
    "Loading" announcement). Also click through the rebuilt scripts once: mobile menu, sub-menus by keyboard, search
    item, quick edit, notices.
-2. **Your decisions**: should the EDD Downloads archive keep its own layout settings (it now always shows price and
-   Purchase button)? Should plain notices after a failed Ajax add to cart stop looking like errors?
+2. **Your decisions** (made November 29, 2026): the EDD Downloads archive stays as it is (price and Purchase button,
+   no author/date or Read more; the layout style such as Premium's grid still applies). Plain notices after a failed
+   Ajax add to cart show in WooCommerce's info style, errors in the error style (done).
 3. **Typed-in and copied sizes** (WooCommerce 44px and paddings, the disabled-button padding, EDD block paddings, EDD's
    orange, the info blue as a copy of the accent, the sub-menu separator gray, LifterLMS' typed default): fixed with the
    spacing and type system below, not one by one.

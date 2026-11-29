@@ -91,7 +91,7 @@ How to use it:
 - **EDD Downloads archive**: shows price and Purchase button whatever the archive layout says (meta and Read more are
   left out). Keep the archive's own layout: `remove_filter( 'wpbf_blog_layout', 'wpbf_edd_archive_layout' );`.
 - **WooCommerce product page, adding to cart by Ajax fails**: each error shows once (they showed twice), and plain
-  notices from Woo or other plugins now show too, styled as errors.
+  notices from Woo or other plugins now show too, in WooCommerce's info style.
 - **Premium Quick View and Filter**: the Quick View link is a real link to the product (Ctrl/middle-click opens the
   product page) and can be reached by keyboard; when adding to cart fails, the popup stays open and shows the message.
   The closed Filter sidebar can't be reached by keyboard or screen readers; focus moves into it and back.
