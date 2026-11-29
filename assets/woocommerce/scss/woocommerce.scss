@@ -619,19 +619,3 @@ p.demo_store {
 		opacity: 0.5;
 	}
 }
-
-// Premium mini cart table.
-.wpbf-woo-sub-menu-table-wrap .wpbf-table {
-	th {
-		background: transparent;
-	}
-
-	td,
-	th {
-		border: none;
-	}
-
-	tr {
-		border-bottom: 1px solid $base-color-alt;
-	}
-}
