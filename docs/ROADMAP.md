@@ -26,8 +26,11 @@ Last updated: November 29, 2026.
 
 ## Next: before releasing 2.14
 
-1. **Browser pass, one area per session**: shop, product page, cart and checkout, EDD, header and menus, blog. Findings
-   listed first, nothing changed without your yes; accessibility points go with their area (Quick View's link acts as
+1. **Browser pass, one area per session**: shop, product page, cart and checkout, EDD, header and menus, blog. Each area
+   goes through all 16 directions under "Review areas" below (the ones marked **first** before 2.14), not only the look.
+   One extra session for what cuts across all areas: without Premium (and Woo only / EDD only), right-to-left, a site
+   with older saved settings, speed. Findings listed first, nothing changed without your yes; accessibility points go
+   with their area (Quick View's link acts as
    a button but Space doesn't open it, no focus trap in Quick View and the Filter sidebar, the infinite scroll
    "Loading" announcement). Also click through the rebuilt scripts once: mobile menu, sub-menus by keyboard, search
    item, quick edit, notices.
