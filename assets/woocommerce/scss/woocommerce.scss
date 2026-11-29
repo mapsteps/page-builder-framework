@@ -59,6 +59,20 @@ p.demo_store {
 	}
 }
 
+// Sizes the Customizer's Shop and Product Page settings start from (Title Font Size, Price Font Size): it only prints
+// a size that differs from these, so they're set here (as in 2.13), not left to Woo's own (smaller) sizes.
+.woocommerce ul.products li.product h3,
+.woocommerce ul.products li.product .woocommerce-loop-product__title,
+.woocommerce ul.products li.product .woocommerce-loop-category__title,
+.woocommerce ul.products li.product .price {
+	font-size: $base-fontsize;
+}
+
+.woocommerce div.product p.price,
+.woocommerce div.product span.price {
+	font-size: 22px;
+}
+
 // Stock.
 .woocommerce div.product .stock {
 	color: var(--wc-green);
