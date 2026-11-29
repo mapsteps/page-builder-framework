@@ -17,7 +17,6 @@ WooCommerce plan and the EDD review (their open parts now live here only).
 
 ## 2. Older problems (already in 2.13 / Premium 2.11): after the release, bigger ones first
 
-- **Divider grid on phones**: page 5px too wide (`.wpbf-grid-divider` pulls 25px, phone padding 20px).
 - **Right-to-left**: blog archive text forced left (Customizer prints `text-align:left` even at default,
   `inc/customizer/styles/blog.php` ~109); select arrow under the text; on phones the whole page is shifted 15px
   (probably the skip link's RTL rule).
@@ -105,6 +104,10 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
 - Front-end scripts and stylesheets, speed (only needed files per page, size, layout jumps).
 - **Block editor**: its own project (`inc/integration/gutenberg/`, `css/block-editor-styles.css`), incl. its hard-coded
   fallbacks for Premium's typography options and the block editor buttons vs the Accent Color. Untouched until its turn.
+- **Grid system redo** (after the cleanup; the user's plan): the theme's grid classes (`.wpbf-grid`, `wpbf-1-*`,
+  gutters, divider) rebuilt on flexbox properly (floats and negative margins today). Child themes and site content use
+  these classes, so existing sites first. Fold in: the divider grid makes phones 5px too wide (`.wpbf-grid-divider`
+  pulls 25px, phone side space 20px).
 - Build: `wpbf.mjs` still builds the theme's own assets and zip; `inc/customizer/{js,css}/customizer.*` could join the
   control bundle.
 
