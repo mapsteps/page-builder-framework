@@ -45,23 +45,6 @@ function wpbf_woo_theme_setup() {
 add_action( 'after_setup_theme', 'wpbf_woo_theme_setup' );
 
 /**
- * Register the theme's WooCommerce stylesheet early.
- *
- * Without Premium the Customizer CSS is attached to it (see wpbf_woo_change_inline_style_location()) at priority 11,
- * before wpbf_woo_scripts() runs. An inline style for a handle that isn't registered yet is silently dropped.
- */
-function wpbf_woo_register_style() {
-
-	if ( ! apply_filters( 'wpbf_woocommerce_scripts', true ) ) {
-		return;
-	}
-
-	wp_register_style( 'wpbf-woocommerce', get_template_directory_uri() . '/css/min/woocommerce-min.css', array(), WPBF_VERSION );
-
-}
-add_action( 'wp_enqueue_scripts', 'wpbf_woo_register_style', 5 );
-
-/**
  * Enqueue scripts & styles.
  *
  * WooCommerce's own stylesheets load as they are; the theme's look goes on top (see docs/WOOCOMMERCE-PLAN.md).
@@ -72,19 +55,10 @@ function wpbf_woo_scripts() {
 		return;
 	}
 
-	// The theme's look, after WooCommerce's own stylesheets (they're registered by now, at priority 20).
-	$wp_styles = wp_styles();
-
-	$wp_styles->registered['wpbf-woocommerce']->deps = array_values( array_filter( array( 'woocommerce-layout', 'woocommerce-smallscreen', 'woocommerce-general' ), 'wp_style_is' ) );
-	wp_enqueue_style( 'wpbf-woocommerce' );
-
-	// What builds on it comes after it: Premium's Woo styles (which also carry the Customizer CSS when Premium is
-	// active) and the Customizer CSS file. Otherwise this stylesheet would beat the Customizer's Woo settings.
-	foreach ( array( 'wpbf-premium-woocommerce', 'wpbf-customizer' ) as $handle ) {
-		if ( isset( $wp_styles->registered[ $handle ] ) && ! in_array( 'wpbf-woocommerce', $wp_styles->registered[ $handle ]->deps, true ) ) {
-			$wp_styles->registered[ $handle ]->deps[] = 'wpbf-woocommerce';
-		}
-	}
+	// The theme's look, after WooCommerce's own stylesheets: Woo enqueues them on this hook too, and its callback is
+	// added when the plugin loads (before the theme), so this one comes after them. Premium's Woo styles and the
+	// Customizer CSS file are enqueued at 11, after this.
+	wp_enqueue_style( 'wpbf-woocommerce', get_template_directory_uri() . '/css/min/woocommerce-min.css', array(), WPBF_VERSION );
 
 	// WooCommerce.
 	wp_enqueue_script( 'wpbf-woocommerce', get_template_directory_uri() . '/assets/woocommerce/js/woocommerce.js', array( 'jquery' ), WPBF_VERSION, true );
@@ -95,7 +69,7 @@ function wpbf_woo_scripts() {
 	}
 
 }
-add_action( 'wp_enqueue_scripts', 'wpbf_woo_scripts', 20 );
+add_action( 'wp_enqueue_scripts', 'wpbf_woo_scripts', 10 );
 
 /**
  * The theme's look for the WooCommerce Cart and Checkout blocks.
