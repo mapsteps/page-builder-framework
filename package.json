@@ -5,8 +5,9 @@
   "license": "GPL-3.0",
   "private": true,
   "scripts": {
-    "build": "node build-scripts/build.mjs",
-    "wpbf": "node wpbf.mjs",
+    "build": "node build-scripts/build.mjs && node build-scripts/build-assets.mjs",
+    "build:customizer": "node build-scripts/build.mjs",
+    "build:assets": "node build-scripts/build-assets.mjs",
     "collect-google-fonts": "node Customizer/Controls/Typography/src/collect-google-fonts.mjs"
   },
   "devDependencies": {
