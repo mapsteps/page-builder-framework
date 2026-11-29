@@ -99,8 +99,9 @@ p.demo_store {
 	}
 }
 
-// Product meta (SKU, categories, tags): small, one per line.
-.woocommerce div.product .product_meta {
+// Product meta (SKU, categories, tags): small, one per line. As light as in 2.13 (WooCommerce has no rule for it), so a
+// site's own CSS still wins.
+.product_meta {
 	font-size: $small-fontsize;
 
 	> span {
@@ -572,18 +573,18 @@ p.demo_store {
 
 // Checkout headings ("Billing details", "Ship to a different address?", "Additional information", "Your order"): base
 // size with a line below. ("Additional information" is new: 2.13 left it large next to the small "Billing details".)
+// The IDs alone, as in 2.13 (WooCommerce has no rule for these), so a site's own CSS still wins.
 .woocommerce-billing-fields h3,
 .woocommerce-additional-fields h3,
-.woocommerce #ship-to-different-address,
-.woocommerce #order_review_heading {
+#ship-to-different-address,
+#order_review_heading {
 	padding-bottom: $padding;
 	font-size: $base-fontsize;
 	border-bottom: 1px solid $base-color-alt;
 }
 
 // Checkout: room above "Your order", payment box in the theme's greys.
-.woocommerce-checkout #order_review_heading,
-.woocommerce #order_review_heading {
+#order_review_heading {
 	margin-top: $margin-medium;
 }
 
@@ -628,11 +629,16 @@ p.demo_store {
 	border-radius: 0;
 }
 
-// Order received: the summary (order number, date, total, payment method) in a light grey box, small capitals.
-.woocommerce ul.order_details.woocommerce-thankyou-order-details {
-	margin: 0 0 $margin-medium;
+// Order received: the summary (order number, date, total, payment method) in a light grey box, small capitals. The box
+// as light as in 2.13; spacing and list items exactly as strong as WooCommerce's own rules (ul.order_details), which they
+// replace (this file loads after WooCommerce's), so a site's own CSS still wins.
+.woocommerce .woocommerce-thankyou-order-details {
 	padding: $padding-medium;
 	background: $base-color-alt;
+}
+
+.woocommerce ul.woocommerce-thankyou-order-details {
+	margin: 0 0 $margin-medium;
 
 	li {
 		margin-right: $margin;
@@ -721,17 +727,23 @@ p.demo_store {
  * readable green). No accent color reaches it: only the Customizer's sale badge settings change it. Its side is written as start/end of the reading direction,
  * so right-to-left sites get it top right without an extra rule (as WooCommerce's own right-to-left styles do).
  */
+// Place: WooCommerce sets the shop grid's badge with its stronger rule (top right), so the same rule puts it back.
 .woocommerce span.onsale,
 .woocommerce ul.products li.product .onsale {
 	top: 0;
 	inset-inline-start: 0;
 	inset-inline-end: auto;
+	margin: -10px 0 0;
+	margin-inline-start: -10px;
+}
+
+// Look: as strong as WooCommerce's own (.woocommerce span.onsale) and 2.13's, so a site's own CSS still wins. The
+// Customizer's sale badge settings (same or stronger rules, printed later) change it.
+.woocommerce span.onsale {
 	width: 50px;
 	height: 50px;
 	min-width: 0;
 	min-height: 0;
-	margin: -10px 0 0;
-	margin-inline-start: -10px;
 	padding: 0;
 	font-size: $small-fontsize;
 	font-weight: 700;
@@ -739,13 +751,9 @@ p.demo_store {
 	text-align: center;
 	background-color: $green;
 	color: #fff;
+	border-radius: 100%;
 	overflow: hidden;
 	z-index: 9;
-}
-
-// Round on its own, less specific rule: the Customizer's "Square" badge (.woocommerce span.onsale) overrides it.
-.woocommerce span.onsale {
-	border-radius: 100%;
 }
 
 /**

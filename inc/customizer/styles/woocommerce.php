@@ -453,7 +453,7 @@ if ( 'side' === get_theme_mod( 'woocommerce_checkout_layout' ) ) {
 	echo '.woocommerce-checkout .col2-set .col-1, .woocommerce-checkout .col2-set .col-2 {float: none; width: 100%;}';
 	echo '#order_review_heading {float: right; width: 42%;}';
 	// No extra space above "Your order" here: it sits beside "Billing details" (the stylesheet adds space when stacked).
-	echo '.woocommerce-checkout #order_review_heading, .woocommerce #order_review_heading {margin-top: 0;}';
+	echo '#order_review_heading {margin-top: 0;}';
 	echo '.woocommerce-checkout-review-order {width: 42%; float: right;}';
 	echo '.woocommerce #payment #place_order, .woocommerce-page #payment #place_order {width: 100%;}';
 
@@ -471,7 +471,7 @@ if ( 'side' === get_theme_mod( 'woocommerce_checkout_layout' ) ) {
 
 	// Stacked again: the space above "Your order" comes back.
 	wpbf_css(
-		'.woocommerce-checkout #order_review_heading, .woocommerce #order_review_heading',
+		'#order_review_heading',
 		array( 'margin-top' => '40px' ),
 		array(
 			'media'  => 'max-medium',
