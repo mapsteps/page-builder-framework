@@ -3,7 +3,7 @@
 The one place to look. Four steps, one at a time; only ever think about the next one. Details live in
 `CUSTOMIZER-PLAN.md` ("For later") and `SETTINGS-AUDIT.md`; this file only says what's next and where things belong.
 
-Last updated: November 29, 2026.
+Last updated: November 29, 2026 (evening).
 
 ## Done
 
@@ -26,21 +26,20 @@ Last updated: November 29, 2026.
 
 ## Next: before releasing 2.14
 
-1. **Browser pass, one area per session**: shop, product page, cart and checkout, EDD, header and menus, blog. Each area
-   goes through all 16 directions under "Review areas" below (the ones marked **first** before 2.14), not only the look.
-   One extra session for what cuts across all areas: without Premium (and Woo only / EDD only), right-to-left, a site
-   with older saved settings, speed. Findings listed first, nothing changed without your yes; accessibility points go
-   with their area (Quick View's link acts as
-   a button but Space doesn't open it, no focus trap in Quick View and the Filter sidebar, the infinite scroll
-   "Loading" announcement). Also click through the rebuilt scripts once: mobile menu, sub-menus by keyboard, search
-   item, quick edit, notices.
-2. **Your decisions** (made November 29, 2026): the EDD Downloads archive stays as it is (price and Purchase button,
-   no author/date or Read more; otherwise it follows the blog's archive layout). Plain notices after a failed
-   Ajax add to cart show in WooCommerce's info style, errors in the error style (done).
-3. **Typed-in and copied sizes** (WooCommerce 44px and paddings, the disabled-button padding, EDD block paddings, EDD's
-   orange, the info blue as a copy of the accent, the sub-menu separator gray, LifterLMS' typed default): fixed with the
-   spacing and type system below, not one by one.
-4. **Optional**: the same calm read-only look at what's already in 2.13 (the Customizer rebuild and settings fixes).
+**Start here: `REVIEW-2.14.md`** (hand-over of November 29, 2026): how we work, testing tips for this site, and
+everything still open, in order:
+
+1. **Your 5 decisions** (Accent Color and the shop, WooCommerce's CSS on every page, cart item labels, EDD notices,
+   Premium's Filter button). The upgrade notes are wrong about the accent color until the first one is decided.
+2. **Older problems** found by the browser pass (already in 2.13), most important first: a saved Premium menu layout
+   without Premium, transparent + sticky header, Ajax add to cart on external products, the search button's name,
+   mobile menu toggle labels, and more.
+3. **Accessibility baseline** (below) and **typed-in / copied sizes** with the spacing and type system (below).
+
+Done: code review of everything after 2.13 and its fixes; browser pass of every area (7 sessions); 2.13's WooCommerce
+look restored where the redo had dropped it (complete comparison); Quick View hidden on out-of-stock products; sale
+badge mirrored on right-to-left; Customizer CSS always after every theme and Premium stylesheet. Decided: the EDD
+Downloads archive stays as it is; plain notices after a failed Ajax add to cart show in the info style.
 
 ## 1. Customizer control styling (done)
 
