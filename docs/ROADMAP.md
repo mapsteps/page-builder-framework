@@ -68,6 +68,11 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
 - Integrations: WooCommerce (done, `WOOCOMMERCE-PLAN.md`), EDD (done, `EDD-REVIEW.md`), then LifterLMS (its Customizer
   settings file never loads, an unused style backup), Elementor / Elementor Pro, Beaver Builder / Beaver Themer, Divi,
   Header Footer Elementor, Premium's GenerateBlocks and Customizer import/export.
+- **EDD Downloads archive layout** (user, November 29, 2026; for later): downloads have no layout settings of their
+  own. Premium leaves them out of its archive layouts (`wpbf_edd_remove_settings_post_type`, like Woo and LifterLMS),
+  so the archive uses the blog's layout, and the theme forces price + Purchase button (`wpbf_edd_archive_layout()`).
+  Idea: let downloads into Premium's archive layouts (grid, columns, parts), with the Purchase button as a part to pick
+  and price + button as the default.
 - Block editor: its own construction zone, to be tackled too (user, November 28, 2026); not touched while fixing other
   areas until it's its turn.
 - **Spacing and type system** (user, November 29, 2026): colors have one set of variables, spacing and font sizes
