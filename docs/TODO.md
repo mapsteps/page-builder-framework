@@ -8,6 +8,40 @@ have been fixed since.
 Collected November 29, 2026 from the 2.14 review, the roadmap, the Customizer plan, both settings audits, the
 WooCommerce plan and the EDD review (their open parts now live here only).
 
+## Start here: the CSS foundation (the user's decision, November 30, 2026)
+
+The starting point for everything that follows: improve the theme's CSS framework first, so later fixes disappear
+instead of piling up (most right-to-left items, grid and spacing problems, specificity fights). **Goal: nothing changes
+for existing sites** at the defaults (same look, existing class names keep working, child themes and site content
+untouched); before/after on the Test Index for each step, left to right and right to left. Premium's frozen copy for
+old themes stays out of it. Order:
+
+1. **One source for the responsive CSS.** The theme's `assets/scss/responsive/_responsive.scss` (772 lines) and
+   Premium's `inc/customizer/responsive.php` (763 lines, printed when custom breakpoints are set) are near copies: every
+   responsive change has to be made twice, or sites with custom breakpoints silently miss it. Instead Premium takes the
+   theme's built `responsive-min.css` and only swaps the breakpoint numbers. Same step: media queries in one style (a
+   mix of variables and typed-in `768px` / `769px` today; also the WooCommerce layer's `@media (min-width: 769px)`,
+   which ignores Premium's breakpoints).
+2. **Grid redo on flexbox with gaps, written start/end** (was in section 6). The grid classes (`.wpbf-grid`,
+   `wpbf-1-*`, `wpbf-small-*` …, gutters, divider) keep their names and look, only the inside changes (floats and
+   negative `margin-left` / `padding-left` today). Fixes on the way: the right-to-left sideways scroll on nearly every
+   page, the divider grid making phones 5px too wide (`.wpbf-grid-divider` pulls 25px, phone side space 20px), and the
+   copied gutter math in the WooCommerce grid (`woocommerce.scss`, `ul.products.wpbf-grid*`) and Premium's Related
+   Posts and blog grid.
+3. **Start/end instead of left/right** in all of the theme's CSS (about 120 left/right margins and paddings, 30
+   floats, `text-align: left/right`), together with step 2: each converted rule works right to left by itself, so
+   `rtl.scss` shrinks and most of the Right-to-left list (section 2) goes away without separate fixes. Physical
+   "left/right" settings wait for the user's decision there. Premium's CSS the same way (it has no RTL file).
+4. **Spacing and type as CSS variables** (section 4 has the list of typed-in values): about 290 typed-in px values and
+   SCSS variables that never reach the browser (the CSS-variable version is already sitting commented out in
+   `assets/scss/config/_config.scss`). One set like the colors (`--wpbf-…`); later spacing options in the Customizer
+   become simple.
+5. **Who wins, as a rule:** the theme's default styles stay weak on purpose (`:where()`, as in the Theme Buttons fix),
+   so saved Customizer settings and a site's own CSS win without special cases, and WooCommerce/EDD are beaten only as
+   much as needed. Written into the playbook's stylesheet rules once agreed; applied as files are touched.
+6. **Old browser prefixes out:** the mixins in `_config.scss` still print `-moz-`, `-o-`, `-ms-`, `-webkit-` (about 80
+   lines; also `@include flex()`); plain properties are enough today. Small, low risk, any time.
+
 ## 1. Release 2.14 (when the user says)
 
 - Version bump (asset URLs still say `?ver=2.13`; Premium warns until the theme says 2.14), release note from
@@ -143,6 +177,8 @@ errors tied to their fields, reduced motion respected, zoom to 200%.
 
 ## 4. Spacing and type system
 
+Part of "Start here: the CSS foundation" (step 4); the list below is what it has to replace.
+
 Colors have one set of variables; spacing and font sizes don't (values scattered across the SCSS and the Customizer
 CSS). One small set of sizes, like the colors. Then replace the typed-in and copied values:
 
@@ -183,11 +219,7 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
 - Front-end scripts and stylesheets, speed (only needed files per page, size, layout jumps).
 - **Block editor**: its own project (`inc/integration/gutenberg/`, `css/block-editor-styles.css`), incl. its hard-coded
   fallbacks for Premium's typography options and the block editor buttons vs the Accent Color. Untouched until its turn.
-- **Grid system redo** (after the cleanup; the user's plan; build it with start/end so right-to-left needs no mirror
-  rules, see the Right-to-left item): the theme's grid classes (`.wpbf-grid`, `wpbf-1-*`,
-  gutters, divider) rebuilt on flexbox properly (floats and negative margins today). Child themes and site content use
-  these classes, so existing sites first. Fold in: the divider grid makes phones 5px too wide (`.wpbf-grid-divider`
-  pulls 25px, phone side space 20px).
+- **Grid system redo**: moved to "Start here: the CSS foundation" (step 2).
 - Build: `wpbf.mjs` still builds the theme's own assets and zip; `inc/customizer/{js,css}/customizer.*` could join the
   control bundle.
 
