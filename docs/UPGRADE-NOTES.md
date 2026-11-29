@@ -53,7 +53,7 @@ How to use it:
   scripts & styles from non-shop pages" now removes WooCommerce's own stylesheets there too.
 - **WooCommerce sale badge**: still green, a darker green (`#15803d`, was `#4fe190`) so its white text is readable,
   and the text is bold. Only the sale badge's own color settings change it (no accent color reaches it, as before). A
-  sale badge color saved in the Customizer still applies.
+  sale badge color saved in the Customizer still applies; the Customizer's default for it is that green too.
 - **Contact Form 7**: error and "sent" messages use the new red and green.
 - **EDD**: the Downloads archive shows each download's price and Purchase button instead of author, date and Read more;
   an empty checkout gets a "Browse Downloads" button; EDD blocks (checkout, login, register) get the theme's fields and
