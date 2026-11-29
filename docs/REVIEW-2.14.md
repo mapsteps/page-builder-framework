@@ -83,8 +83,8 @@ Most important first.
   version has (no visible change).
 - ~~**Mobile menu toggles**~~ **Fixed**: `aria-controls="mobile-navigation"` in the three mobile menu templates; sub
   menu toggles named "%s sub menu" after their item.
-- **Phone header**: WooCommerce cart item with "Cart $0.00" pushes the hamburger to a third line (Premium shows text
-  and amount also in the mobile header).
+- ~~**Phone header**~~ **Decided: site setup.** "Cart $0.00" can push the hamburger to a new line; "Logo Container
+  Width (Mobile)" (free) and Premium's cart text/amount options cover it.
 - **Blog pagination**: with Customizer "Font Color" set, the current page is unreadable (`inc/customizer/styles/blog.php` ~22).
 - **Premium widget footer**: headings ignore "Headline Color" for block widgets (`h2.wp-block-heading`); social icons:
   Email invisible in "Filled", Dribbble shows Tumblr's color (duplicate rule) (`_content.scss` ~222/230).

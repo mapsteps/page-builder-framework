@@ -32,7 +32,7 @@ everything still open, in order:
 1. ~~**Your decisions**~~ All done: Accent Color and the shop (kept as in 2.13; sale badge green again); WooCommerce's
    CSS on every page (accepted, noted); cart menu items (stay as in 2.11); EDD notices (kept as in 2.13); Premium's
    Filter button (now like the other shop buttons).
-2. **Older problems** found by the browser pass (already in 2.13), most important first: phone header with the cart text,
+2. **Older problems** found by the browser pass (already in 2.13), most important first:
    blog pagination with a Font Color, Premium footer widgets, and more (see `REVIEW-2.14.md`).
 3. **Accessibility baseline** (below) and **typed-in / copied sizes** with the spacing and type system (below).
 
