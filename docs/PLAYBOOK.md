@@ -171,3 +171,7 @@ without Premium, right-to-left, …): go through it for every change and name wh
 - A version number was written into a comment → version numbers are the user's, everywhere.
 - Rules and to-dos were spread over five files and went stale → one playbook, one to-do list.
 - Right-to-left fixes were planned from three old to-do notes without looking at the rest → section 2, question 6.
+- The WooCommerce redo matched 2.13's page numbers with `text-align: left`: identical to 2.13 left to right, wrong in
+  right-to-left (2.13 printed no alignment, so it followed the direction). The comparison was only done left to
+  right → when matching or overriding a look, use `start`/`end` (or no alignment) unless "left" is really meant, and
+  check right-to-left too (`?pbf=rtl`).

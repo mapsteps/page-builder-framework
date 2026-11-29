@@ -43,38 +43,36 @@ WooCommerce plan and the EDD review (their open parts now live here only).
     10. Tables: columns with `wpbf-text-right` move left but their heading stays right (`rtl.scss` `th` rule).
     11. Header cart (Woo and EDD): the count badge has its 7px gap on both sides / the "Cart" label's gap on the
         wrong side; EDD drop-down's remove × touches the item name.
-    12. Shop page numbers sit on the left (`woocommerce.scss:856` `text-align:left`). *New in 2.14* (2.13 printed no
-        alignment, so they followed the page): a regression.
-    13. EDD `[downloads]` grid keeps LTR order (`edd.scss` `float:left`); EDD checkout total stays right.
-    14. Author avatar in the post meta touches the name (5px gap on the wrong side, all-meta and single posts).
-    15. LifterLMS course catalog cards and syllabus text forced left (cause not found yet: the theme's
+    12. EDD `[downloads]` grid keeps LTR order (`edd.scss` `float:left`); EDD checkout total stays right.
+    13. Author avatar in the post meta touches the name (5px gap on the wrong side, all-meta and single posts).
+    14. LifterLMS course catalog cards and syllabus text forced left (cause not found yet: the theme's
         `lifterlms.scss` or LifterLMS's own CSS).
-    16. Admin: the theme's notices (activation, BFCM, Premium's compatibility warning) have the icon's 25px gap on
+    15. Admin: the theme's notices (activation, BFCM, Premium's compatibility warning) have the icon's 25px gap on
         the wrong side, so the text touches the icon (`assets/css/admin-notices.css`).
-    17. Customizer: headline rows ("Theme Buttons", "Font Settings" toggle) are pushed 24px out to the left
+    16. Customizer: headline rows ("Theme Buttons", "Font Settings" toggle) are pushed 24px out to the left
         (`Controls/Headline/src/headline*.scss` `left:-24px`, the tabs control has an RTL rule, these don't); the
         device icons touch their label ("Font Size", `responsive-control.scss` `margin-left:10px`); sections of type
         `wpbf-expanded` (Premium's compatibility warning) show as an empty block, their content slid off to the left
         (`Sections/src/section-types.scss` `margin-left:-100%`).
   - *Broken only with certain settings:*
-    18. `footer-menus+menus`: both footer menus bunch up side by side in the right half instead of one per edge.
-    19. `shop-list`: picture stays left of the text (Customizer CSS `inc/customizer/styles/woocommerce.php:260-279`
+    17. `footer-menus+menus`: both footer menus bunch up side by side in the right half instead of one per edge.
+    18. `shop-list`: picture stays left of the text (Customizer CSS `inc/customizer/styles/woocommerce.php:260-279`
         floats).
-    20. `full-width-pages` (Premium setting, any full-width page with the main grid): sideways scroll even on desktop
+    19. `full-width-pages` (Premium setting, any full-width page with the main grid): sideways scroll even on desktop
         (main grid's -25px gutter).
-    21. `off-canvas-left` (Premium): the hamburger stays on the left (`rtl.scss` sets `.wpbf-menu-toggle-container`
+    20. `off-canvas-left` (Premium): the hamburger stays on the left (`rtl.scss` sets `.wpbf-menu-toggle-container`
         to left for every layout).
   - *Premium-only* (Premium has no RTL CSS at all: `wpbf-premium-rtl.scss` is empty and never loaded, same for the
     admin file):
-    22. Header cart drop-down opens off-screen to the left (`_navigation.scss:742`), also with `cart-label` and sticky.
-    23. Mega menu columns keep LTR order (Pages … Featured left to right; `_navigation.scss:139` `float:left`).
-    24. Off-canvas and full-screen side menus (`off-canvas`, `off-canvas-left`): the sub-menu arrows sit on top of the
+    21. Header cart drop-down opens off-screen to the left (`_navigation.scss:742`), also with `cart-label` and sticky.
+    22. Mega menu columns keep LTR order (Pages … Featured left to right; `_navigation.scss:139` `float:left`).
+    23. Off-canvas and full-screen side menus (`off-canvas`, `off-canvas-left`): the sub-menu arrows sit on top of the
         labels and the × on top of "Home" (likely the toggles' and ×'s `right:0` / `left:0`, `_navigation.scss`
         around line 345). The phone menus are fine.
-    25. Quick View: the product picture is pushed out of the popup on the right (cut off, "Sa…").
-    26. Shop: the Filter button's 20px gap is on the wrong side, it touches "Showing 1–16 …" (`_woocommerce.scss:200`);
+    24. Quick View: the product picture is pushed out of the popup on the right (cut off, "Sa…").
+    25. Shop: the Filter button's 20px gap is on the wrong side, it touches "Showing 1–16 …" (`_woocommerce.scss:200`);
         the Filter panel's × touches its heading.
-    27. Related Posts and blog grid/masonry gutters (same grid cause as 1).
+    26. Related Posts and blog grid/masonry gutters (same grid cause as 1).
   - *Decisions for the user:*
     - Physical "left/right" settings: in RTL, does "left" mean the start side (mirror) or stay left? Today it's mixed:
       sidebars, menu layouts, logo, scroll-to-top, helper classes (`wpbf-text-left`, `wpbf-float-left`,

@@ -850,10 +850,10 @@ p.demo_store {
 	}
 }
 
-// Page numbers: like the blog's (flat light grey blocks, the current page darker, left), not Woo's bordered box in
-// purple.
+// Page numbers: like the blog's (flat light grey blocks, the current page darker, at the start of the line, as in
+// 2.13: left, right in right-to-left), not Woo's centered, bordered box in purple.
 .woocommerce nav.woocommerce-pagination {
-	text-align: left;
+	text-align: start;
 
 	ul {
 		margin: 0;
