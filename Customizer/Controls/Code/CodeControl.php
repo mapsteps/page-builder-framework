@@ -66,13 +66,17 @@ class CodeControl extends BaseControl {
 			return;
 		}
 
+		$language = strtolower( $language );
+		$language = ( 'htm' === $language ) ? 'html' : $language;
+		$language = ( 'yml' === $language ) ? 'yaml' : $language;
+
 		switch ( $language ) {
 			case 'json':
 			case 'xml':
-				$this->code_type = 'application/' . $this->code_type;
+				$this->code_type = 'application/' . $language;
 				break;
 			case 'http':
-				$this->code_type = 'message/' . $this->code_type;
+				$this->code_type = 'message/' . $language;
 				break;
 			case 'js':
 			case 'javascript':
@@ -84,13 +88,10 @@ class CodeControl extends BaseControl {
 			case 'css':
 			case 'jsx':
 			case 'html':
-				$this->code_type = 'text/' . $this->code_type;
+				$this->code_type = 'text/' . $language;
 				break;
 			default:
-				$this->code_type = ( 'js' === $this->code_type ) ? 'javascript' : $this->code_type;
-				$this->code_type = ( 'htm' === $this->code_type ) ? 'html' : $this->code_type;
-				$this->code_type = ( 'yml' === $this->code_type ) ? 'yaml' : $this->code_type;
-				$this->code_type = 'text/x-' . $this->code_type;
+				$this->code_type = 'text/x-' . $language;
 				break;
 		}
 
@@ -100,6 +101,13 @@ class CodeControl extends BaseControl {
 
 		if ( ! isset( $this->editor_settings['codemirror']['mode'] ) ) {
 			$this->editor_settings['codemirror']['mode'] = $this->code_type;
+		}
+
+		// HTML fields (scripts and markup pasted into the site): colors, but no HTML warnings, which flag code that's fine
+		// in a snippet (e.g. a lone <script> tag) and only confuse.
+		if ( 'text/html' === $this->code_type && ! isset( $this->editor_settings['codemirror']['lint'] ) ) {
+			$this->editor_settings['codemirror']['lint']    = false;
+			$this->editor_settings['codemirror']['gutters'] = array();
 		}
 
 		if ( 'text/x-scss' === $this->editor_settings['codemirror']['mode'] ) {

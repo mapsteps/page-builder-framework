@@ -33,13 +33,12 @@ of an old GIF, and the theme's cart menu item follows its settings right away wi
 ## 3. Settings and grouping review (your decisions)
 
 Which settings to add, modernize or drop, and whether the Customizer panels and sections are grouped sensibly. Claude
-prepares a list to decide from; nothing changes without your yes. Open decisions already waiting:
+prepares a list to decide from; nothing changes without your yes.
 
-- Font alphabets: load only the ones the site needs, as a Customizer option (default: all).
-- Slider numbers typed without a unit are saved without "px" (the theme adds it, Premium doesn't).
-- Premium's HTML code fields get no color highlighting (turning it on also shows HTML warnings).
-- Related Posts shows the latest posts, not posts from the same category (unless categories are typed in).
-- The shop's off canvas "Filter" button is hidden from screen readers (`aria-hidden="true"`).
+Decided November 29, 2026: font alphabets as an option (dropped: browsers already skip alphabets a page doesn't use);
+slider numbers without "px" (already fixed: Premium adds px like the theme); HTML code fields now show colors, without
+HTML warnings; Related Posts shows posts from the same categories unless categories are typed in; the shop's "Filter"
+button already works with screen readers and the keyboard.
 
 ## 4. "Built right" review of the rest of the theme
 
