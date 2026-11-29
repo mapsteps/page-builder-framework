@@ -226,21 +226,25 @@ wpbf_css( '.wpbf-button:hover, input[type="submit"]:hover', array( 'border-color
 wpbf_css( '.wpbf-button-primary', array( 'border-color' => '{button_primary_border_color}' ), array( 'when' => 'button_border_width' ) );
 wpbf_css( '.wpbf-button-primary:hover', array( 'border-color' => '{button_primary_border_color_alt}' ), array( 'when' => 'button_border_width' ) );
 
-// Theme buttons: shape and colors. The background leaves out primary buttons (also .wpbf-button): they keep the
-// accent color unless their own colors are set below, whatever the order and even at the default accent color.
+// Theme buttons: shape and colors. Primary buttons (also .wpbf-button) take these too, background and text as a pair;
+// their own colors below change them from there (decided, see docs/PLAYBOOK.md). Keep these selectors plain: a
+// stronger one would beat a site's own button CSS.
 wpbf_css(
 	'.wpbf-button, input[type="submit"]',
 	array(
 		'border-radius' => '{button_border_radius}px',
+		'background'    => '{button_bg_color}',
 		'color'         => '{button_text_color}',
 	)
 );
 
-wpbf_css( '.wpbf-button:not(.wpbf-button-primary), input[type="submit"]', array( 'background' => '{button_bg_color}' ) );
-
-wpbf_css( '.wpbf-button:hover, input[type="submit"]:hover', array( 'color' => '{button_text_color_alt}' ) );
-
-wpbf_css( '.wpbf-button:not(.wpbf-button-primary):hover, input[type="submit"]:hover', array( 'background' => '{button_bg_color_alt}' ) );
+wpbf_css(
+	'.wpbf-button:hover, input[type="submit"]:hover',
+	array(
+		'background' => '{button_bg_color_alt}',
+		'color'      => '{button_text_color_alt}',
+	)
+);
 
 wpbf_css(
 	'.wpbf-button-primary',

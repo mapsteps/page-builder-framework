@@ -51,6 +51,9 @@ Decided for good (don't bring back):
   without Premium" means the free theme as such.
 - The theme's Accent Color (Typography → Text) is for text: links and the theme's own primary buttons. Shop accents
   follow Premium's global Theme Colors; shop buttons follow the free Theme Buttons settings.
+- Primary buttons (`.wpbf-button-primary`, also `.wpbf-button`) inherit the Theme Buttons colors, background and text
+  as a pair, until their own primary colors are set (as it worked for years). 2.13 kept them off primary buttons; that
+  split the pair (dark text on the accent) and made the rules too strong, so it was undone. Don't exclude them again.
 
 ## 3. Making a change
 
@@ -107,8 +110,11 @@ For every change to the theme's or Premium's stylesheets (SCSS in `assets/`, Cus
    settings.
 4. **Defaults in both places.** A changed default look changes the stylesheet and the setting's default in the schema
    (section 4), so both say the same.
-5. **Not stronger than the Customizer.** A new rule must not be more specific than the Customizer rule for the same
-   property, or saved settings lose. Check with test values.
+5. **Not stronger than the Customizer, not stronger than before.** A new rule must not be more specific than the
+   Customizer rule for the same property, or saved settings lose. And no rule (stylesheet or Customizer) may become
+   more specific than the last release's rule for the same thing, or the minimum needed to beat the plugin's own
+   rule (WooCommerce, EDD), or a site's own CSS (child theme, Additional CSS) loses. A `:not()` adds strength: to
+   leave something out without that, use `:where(:not(…))`. Check with test values and a rule like the site's own.
 6. **Premium's frozen copy stays frozen.** `inc/customizer/legacy/styles.php` isn't changed with Premium's Customizer
    CSS (section 3 has the one exception).
 7. **Review your own diff before committing**, as if someone else wrote it: typed-in sizes, repetition, missed places,
@@ -152,6 +158,10 @@ without Premium, right-to-left, …): go through it for every change and name wh
 - Replacing WooCommerce's stylesheets dropped much of 2.13's look → list what an old stylesheet covered before
   replacing it (section 5, rule 13); comparing with 2.13 line by line is what got it right.
 - A later stylesheet beat saved Customizer settings in some plugin setups → the Customizer CSS has its own place, last.
+- 2.13's `.wpbf-button:not(.wpbf-button-primary)` made the Theme Buttons rule stronger, so it beat a live site's own
+  button CSS (a green button's hover turned the Theme Buttons blue); the WooCommerce redo raised four looks the same
+  way → section 5, rule 5. The exclusion itself also split background from text color → undone, primary buttons
+  inherit again (section 2). A "fix" to something that worked for years needs the user's yes as a design change.
 - Upgrade notes claimed things that weren't true (the sale badge "follows the Accent Color") → check each claim.
 - A changed default look kept its old Customizer default → section 4.
 - Test values saved into the stored Customizer CSS for everyone → switch the CSS cache off in test helpers.

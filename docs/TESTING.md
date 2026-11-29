@@ -75,6 +75,8 @@ add_filter( 'theme_mod_button_primary_bg_color', function () { return '#dc2626';
 ```
 
 - **Customizer settings:** `theme_mod_<id>` filters as above. Always with the cache line.
+- **Query parameter names:** not WordPress's own (`p`, `page`, `tb`, `s`, `cat`, `name`, …): `?tb=1` answers with a
+  trackback error instead of the page.
 - **Plugins off** for one request: filter `option_active_plugins` and remove `wpbf-premium/wpbf-premium.php`,
   `woocommerce/woocommerce.php`, `easy-digital-downloads-pro/easy-digital-downloads.php` or `lifterlms/lifterlms.php`.
   With Woo or EDD off the home page redirects: test on `/blog/`.

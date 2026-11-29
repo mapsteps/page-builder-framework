@@ -51,6 +51,13 @@ How to use it:
   WooCommerce's styles load on every page (WooCommerce's default, so product blocks and shortcodes work anywhere); they
   are about 9 KB (compressed) bigger than 2.13's trimmed copies. Premium's performance setting "Remove WooCommerce
   scripts & styles from non-shop pages" now removes WooCommerce's own stylesheets there too.
+- **Theme Buttons back to how they worked before 2.13**: the Theme Buttons background and hover colors reach primary
+  buttons again ("Read more" set to Button (Primary), EDD's "Browse Downloads"), as a pair with the Theme Buttons
+  text color, until the primary button colors are set. 2.13 kept only the background off them, which gave dark text
+  on the accent color when the Theme Buttons text is dark, and made those rules strong enough to beat a site's or
+  child theme's own button CSS (e.g. a button the site colors green turned the Theme Buttons hover color on hover).
+  Sites on 2.13 that set Theme Buttons colors but not the primary ones see their primary buttons take the Theme
+  Buttons colors again; to keep the accent color there, set the primary button colors.
 - **WooCommerce sale badge**: still green, a darker green (`#15803d`, was `#4fe190`) so its white text is readable,
   and the text is bold. Only the sale badge's own color settings change it (no accent color reaches it, as before). A
   sale badge color saved in the Customizer still applies; the Customizer's default for it is that green too.
@@ -67,8 +74,7 @@ How to use it:
 - **LifterLMS**: notices outside the page content get their light accent background again (it printed invalid CSS);
   inside posts and pages they stay white, as before.
 - **Premium**: Hamburger Icon Size `16px` and the sticky Logo Area Background `#f5f5f7` now apply when set to exactly
-  those values (they were skipped); the mini cart's Checkout button keeps the primary button colors when a Theme Button
-  color is set.
+  those values (they were skipped).
 - **Premium widget footer, Headline Color**: now also colors headings in block widgets (Heading blocks, which have no
   widget title), not only classic widget titles. A heading with its own color from the editor keeps it. Only sites
   with a Headline Color set see a change.
