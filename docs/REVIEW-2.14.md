@@ -74,9 +74,9 @@ Most important first.
 
 - ~~**Without Premium, a saved Premium menu layout**~~ **Decided: not handled.** Premium switched off while one of its
   layouts is saved is the site owner's doing; the theme doesn't make up for it.
-- **Transparent + sticky header** (Premium): after scrolling, white menu text on the light sticky bar (or see-through
-  bar). Idea: transparent rules only for `.wpbf-navigation-transparent:not(.wpbf-navigation-active)`
-  (Premium `inc/customizer/styles/header.php` ~195).
+- ~~**Transparent + sticky header**~~ **Decided: works as designed.** The sticky header inherits the header's current
+  look (here the transparent one) and its own settings (background, colors) change it from there, as with the normal
+  header. Sites combining both set the sticky colors.
 - **Ajax add to cart on, external products**: "Buy on …" does nothing, script error (the click handler stops every
   `.single_add_to_cart_button`, external products have no `add-to-cart` field). `assets/woocommerce/js/woocommerce-single-add-to-cart-ajax.js`.
 - **Search form button without a name** (icon-font version, the default): `searchform.php:36` needs the
