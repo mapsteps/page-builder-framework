@@ -45,7 +45,7 @@ button already works with screen readers and the keyboard.
 Area by area, like the Customizer rebuild: what's there, what's wrong, fix in small steps.
 
 - Templates: header, footer, blog, posts, pages, archives, search, 404 (and the hooks child themes rely on).
-- Integrations: WooCommerce (styling session running), EDD (done, `EDD-REVIEW.md`), then LifterLMS (its Customizer
+- Integrations: WooCommerce (done, `WOOCOMMERCE-PLAN.md`), EDD (done, `EDD-REVIEW.md`), then LifterLMS (its Customizer
   settings file never loads, an unused style backup), Elementor / Elementor Pro, Beaver Builder / Beaver Themer, Divi,
   Header Footer Elementor, Premium's GenerateBlocks and Customizer import/export.
 - Block editor: its own construction zone, to be tackled too (user, November 28, 2026); not touched while fixing other
