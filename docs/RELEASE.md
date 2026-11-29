@@ -32,7 +32,8 @@ The user decides the version number, writes or approves the release note, and do
 - Premium: `wpbf-premium.php`, both the header `Version:` and `WPBF_PREMIUM_VERSION`.
 - A test build for a live site gets its own number (e.g. `2.14-rc1`), never the final one.
 - Release note in the user's HTML format: `<h3>Version X - Date</h3><ul><li>New: …</li><li>Fix: …</li></ul>`.
-  Major changes only; say when sites will look different.
+  Major changes only. Everything in `docs/UPGRADE-NOTES.md` ("Not released yet") goes in as heads-up lines (the user
+  decides how loud); afterwards move those lines under "Released" with the version.
 
 ## 4. Package
 
