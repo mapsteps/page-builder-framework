@@ -370,6 +370,10 @@ function wpbf_create_customizer_css_file() {
  *
  * The CSS comes from the cache (built when settings change). The Customizer preview prints its live CSS itself
  * (wpbf_customizer_preview_css()), so it's left out here.
+ *
+ * Inline or as a file, it gets a place of its own ("wpbf-customizer"), enqueued here, at priority 11 after the theme's
+ * stylesheets (10) and Premium's (11, hooked earlier because plugins load first): it comes after all of them, so a
+ * saved setting always wins over their defaults, whatever is active (WooCommerce, EDD, LifterLMS, Premium, RTL).
  */
 function wpbf_customizer_frontend_scripts() {
 
@@ -381,7 +385,19 @@ function wpbf_customizer_frontend_scripts() {
 
 	if ( 'inline' === $css_output ) {
 
-		wp_add_inline_style( apply_filters( 'wpbf_add_inline_style', 'wpbf-style' ), CustomizerCss::current()['css'] );
+		$handle = apply_filters( 'wpbf_add_inline_style', 'wpbf-customizer' );
+
+		// Older versions (theme 2.13 and older, Premium 2.11 and older) asked for a place after one of these
+		// stylesheets; the Customizer's own place comes after all of them. Only another stylesheet (custom code) is
+		// honored as asked.
+		if ( in_array( $handle, array( 'wpbf-customizer', 'wpbf-style', 'wpbf-premium', 'wpbf-woocommerce', 'wpbf-premium-woocommerce' ), true ) ) {
+			$handle = 'wpbf-customizer';
+
+			wp_register_style( $handle, false, array(), WPBF_VERSION );
+			wp_enqueue_style( $handle );
+		}
+
+		wp_add_inline_style( $handle, CustomizerCss::current()['css'] );
 
 	} elseif ( 'file' === $css_output ) {
 

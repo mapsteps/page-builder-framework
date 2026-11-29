@@ -9,25 +9,6 @@
 defined( 'ABSPATH' ) || die( "Can't access directly" );
 
 /**
- * Change inline styles location.
- *
- * @param string $location The stylesheet handle.
- *
- * @return string The updated stylesheet handle.
- */
-function wpbf_woo_change_inline_style_location( $location ) {
-
-	// Don't change location if WooCommerce scripts are removed.
-	if ( ! apply_filters( 'wpbf_woocommerce_scripts', true ) ) {
-		return $location;
-	}
-
-	return wpbf_is_premium() ? 'wpbf-premium-woocommerce' : 'wpbf-woocommerce';
-
-}
-add_filter( 'wpbf_add_inline_style', 'wpbf_woo_change_inline_style_location' );
-
-/**
  * WooCommerce theme setup.
  */
 function wpbf_woo_theme_setup() {

@@ -77,6 +77,14 @@ How to use it:
   Sticky Navigation Width, Footer Width) now apply as px. A site that typed `1400` saw no effect before; it now gets
   1400px.
 - **Premium post layouts**: the sidebar picked on a single post wins over its post type's Sidebar setting.
+- **Customizer CSS always last** (theme and Premium): it gets a place of its own after every theme and Premium
+  stylesheet, in every setup. Before, it sat after one of them (which one depended on Premium and WooCommerce), so in
+  some setups a later stylesheet beat a saved setting (e.g. EDD without Premium: the Theme Buttons colors didn't reach
+  the Purchase buttons; LifterLMS and Premium's EDD styles likewise). In the page source the style tag is now
+  `wpbf-customizer-inline-css` (was `wpbf-style-inline-css`, `wpbf-premium-inline-css`, `wpbf-woocommerce-inline-css`
+  or `wpbf-premium-woocommerce-inline-css`): caching or custom code that looks for the old name needs updating. The
+  `wpbf_add_inline_style` filter still works for another stylesheet; naming one of the theme's or Premium's own now
+  gives the new place.
 - **Premium + custom breakpoints**: WooCommerce's own small-screen layout follows Premium's medium breakpoint (Premium's
   copy of Woo's old small-screen styles is gone).
 - **Premium needs theme 2.14**: with an older theme (from 2.12.2) Premium keeps working but shows its "please update
@@ -115,8 +123,8 @@ How to use it:
   `css/min/` (it loads from `fonts/`), 29 images (`img/icons/credit-cards/*`, `img/icons/edit.png`,
   `img/icons/loader.svg`, `img/edd/loading.gif`, the `.gif` card icons and amazon/paypal/iphone icons in
   `img/edd/icons/`), Premium's `assets/img/loader.gif`. A child theme's CSS pointing at one of these shows nothing there.
-- Functions: `wpbf_do_lifterlms_customizer_settings()` (theme, it did nothing) and Premium's
-  `wpbf_premium_woo_responsive_customizer_css()`. Calling them directly is a fatal error; `remove_action()` on them is
+- Functions: `wpbf_do_lifterlms_customizer_settings()` (theme, it did nothing), `wpbf_woo_change_inline_style_location()`
+  (theme, a `wpbf_add_inline_style` filter callback) and Premium's `wpbf_premium_woo_responsive_customizer_css()`. Calling them directly is a fatal error; `remove_action()` on them is
   harmless.
 - Premium's infinite scroll script data: `image_loader` (the GIF's address) is now `loader` and `loading_text`. Only
   custom JavaScript reading it notices.
