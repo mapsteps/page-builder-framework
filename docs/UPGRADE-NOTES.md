@@ -69,6 +69,9 @@ How to use it:
 - **Premium**: Hamburger Icon Size `16px` and the sticky Logo Area Background `#f5f5f7` now apply when set to exactly
   those values (they were skipped); the mini cart's Checkout button keeps the primary button colors when a Theme Button
   color is set.
+- **Premium widget footer, Headline Color**: now also colors headings in block widgets (Heading blocks, which have no
+  widget title), not only classic widget titles. A heading with its own color from the editor keeps it. Only sites
+  with a Headline Color set see a change.
 - **Premium's Filter button** (shop, Off Canvas Sidebar): looks like the other shop buttons (bold, 44px high, lighter on
   hover) and follows the Theme Buttons settings (colors, hover colors, corner radius, border). The button's own Font
   and Background Color still win, also on hover (no hover change, as before). It has WooCommerce's `button` class now.
