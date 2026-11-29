@@ -3,7 +3,7 @@
 The one place to look. Four steps, one at a time; only ever think about the next one. Details live in
 `CUSTOMIZER-PLAN.md` ("For later") and `SETTINGS-AUDIT.md`; this file only says what's next and where things belong.
 
-Last updated: November 28, 2026.
+Last updated: November 29, 2026.
 
 ## Done
 
@@ -15,6 +15,9 @@ Last updated: November 28, 2026.
 - **Theme Settings page** on the new heatbox (2.12.3).
 - **Leaner Google Fonts**: one rule per font file, unused fonts deleted, text font preloaded, more weights per font
   (variable fonts get every weight). Switched-off fonts don't load.
+- **Foundation** (November 29, 2026): one coding standard for theme and Premium (`composer lint`, must pass before
+  committing), PHP 7.4+ for both, one build command each (`pnpm build`), setup notes (`readme.md`, Premium
+  `README.md`), release checklist (`RELEASE.md`). WooCommerce redone on Woo's own styles (`WOOCOMMERCE-PLAN.md`).
 
 ## 1. Finish the Customizer control styling (running)
 
@@ -53,9 +56,15 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
   Header Footer Elementor, Premium's GenerateBlocks and Customizer import/export.
 - Block editor: its own construction zone, to be tackled too (user, November 28, 2026); not touched while fixing other
   areas until it's its turn.
-- Front-end scripts and stylesheets, accessibility, speed.
-- Settings page code (e.g. the compatibility notice), the build scripts (`wpbf.mjs`), lint errors outside the
-  Customizer.
+- **Spacing and type system** (user, November 29, 2026): colors have one set of variables, spacing and font sizes
+  don't (values scattered across the SCSS and the Customizer CSS). One small set of sizes, like the colors, so
+  everything matches out of the box.
+- **Accessibility baseline** (user, November 29, 2026), once for the whole theme rather than page by page: visible
+  focus ring everywhere, contrast of text and buttons (also with Customizer colors), everything usable by keyboard
+  (menus, cart dropdown, Quick View, tabs, quantity), screen reader labels, form errors tied to their fields, reduced
+  motion respected, zoom to 200%.
+- Front-end scripts and stylesheets, speed.
+- Settings page code (e.g. the compatibility notice).
 - Not tested yet (needs real shop data): WooCommerce products per row, cart count, AJAX add to cart, block cart/checkout
   colors. (EDD's cart menu item and "Count" preview: tested and fixed, `EDD-REVIEW.md`.)
 - Theme Buttons: setting only the regular color leaves hover at the theme's default color (looks off). Idea: an empty
