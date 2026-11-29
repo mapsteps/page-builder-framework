@@ -61,6 +61,10 @@ How to use it:
 - **Premium post layouts**: the sidebar picked on a single post wins over its post type's Sidebar setting.
 - **Premium + custom breakpoints**: WooCommerce's own small-screen layout follows Premium's medium breakpoint (Premium's
   copy of Woo's old small-screen styles is gone).
+- **Premium needs theme 2.14**: with an older theme (from 2.12.2) Premium keeps working but shows its "please update
+  the theme" warning; on theme 2.13 the shop's small-screen layout uses 768px instead of a custom breakpoint until the
+  theme is updated. Release the theme first. Premium no longer carries its own copy of the theme's color variables, so
+  updating Premium alone doesn't change a site's colors.
 - **Cart menu item** (theme and Premium): WooCommerce's stored copy of the cart menu item gets a new name when its
   settings change, so visitors see the new look right away (their stored copy is replaced once).
 
