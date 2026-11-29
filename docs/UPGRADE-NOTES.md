@@ -114,6 +114,9 @@ How to use it:
   left out). Keep the archive's own layout: `remove_filter( 'wpbf_blog_layout', 'wpbf_edd_archive_layout' );`.
 - **WooCommerce product page, adding to cart by Ajax fails**: each error shows once (they showed twice), and plain
   notices from Woo or other plugins now show too, in WooCommerce's info style.
+- **External/affiliate products with the product page's Ajax add to cart on**: the "Buy on …" button goes to the other
+  shop again (it did nothing, with a script error). The Ajax script now only takes over forms that add to this shop's
+  cart (with WooCommerce's `add-to-cart` field).
 - **Premium Quick View and Filter**: the Quick View link is a real link to the product (Ctrl/middle-click opens the
   product page) and can be reached by keyboard; when adding to cart fails, the popup stays open and shows the message.
   The closed Filter sidebar can't be reached by keyboard or screen readers; focus moves into it and back.

@@ -77,8 +77,8 @@ Most important first.
 - ~~**Transparent + sticky header**~~ **Decided: works as designed.** The sticky header inherits the header's current
   look (here the transparent one) and its own settings (background, colors) change it from there, as with the normal
   header. Sites combining both set the sticky colors.
-- **Ajax add to cart on, external products**: "Buy on …" does nothing, script error (the click handler stops every
-  `.single_add_to_cart_button`, external products have no `add-to-cart` field). `assets/woocommerce/js/woocommerce-single-add-to-cart-ajax.js`.
+- ~~**Ajax add to cart on, external products**~~ **Fixed**: the script leaves forms without an `add-to-cart` field
+  alone. Checked: external (goes to the other shop), simple, grouped, variable (request and error notice).
 - **Search form button without a name** (icon-font version, the default): `searchform.php:36` needs the
   `<span class="screen-reader-text">` the SVG version has.
 - **Mobile menu toggles**: `aria-controls="navigation"` should be `mobile-navigation` (three mobile menu templates);
