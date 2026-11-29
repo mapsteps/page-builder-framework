@@ -61,8 +61,8 @@ combinations, inline and file, old/new Premium). All pushed (theme 2d442fb0, Pre
 2. ~~**WooCommerce's own CSS on every page**~~ **Decided**: accepted, it's what the new approach means (2.13's copies
    loaded on every page too; Woo's current styles are ~9 KB gzipped bigger). Upgrade notes say so, with Premium's
    "Remove WooCommerce scripts & styles from non-shop pages".
-3. **Cart menu items**: WooCommerce's shows "Cart $0.00 -" by default (old default), EDD's only the icon (new options,
-   off by default). Align?
+3. ~~**Cart menu items**~~ **Decided**: stay different; each keeps its look from Premium 2.11 (WooCommerce "Cart
+   $0.00", EDD icon only, its new text and amount options off by default).
 4. **EDD notices** (`.edd-alert*`, red box with full border, rounded) vs WooCommerce's (grey box, colored top line,
    icon): give EDD the Woo look?
 5. **Premium's "Filter" button** (shop off-canvas sidebar): 47px, normal weight, no Theme Buttons radius/border, no
