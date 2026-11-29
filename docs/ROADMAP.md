@@ -32,8 +32,7 @@ everything still open, in order:
 1. ~~**Your decisions**~~ All done: Accent Color and the shop (kept as in 2.13; sale badge green again); WooCommerce's
    CSS on every page (accepted, noted); cart menu items (stay as in 2.11); EDD notices (kept as in 2.13); Premium's
    Filter button (now like the other shop buttons).
-2. **Older problems** found by the browser pass (already in 2.13), most important first: a saved Premium menu layout
-   without Premium, transparent + sticky header, Ajax add to cart on external products, the search button's name,
+2. **Older problems** found by the browser pass (already in 2.13), most important first: transparent + sticky header, Ajax add to cart on external products, the search button's name,
    mobile menu toggle labels, and more.
 3. **Accessibility baseline** (below) and **typed-in / copied sizes** with the spacing and type system (below).
 

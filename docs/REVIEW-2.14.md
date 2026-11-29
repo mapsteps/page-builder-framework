@@ -72,9 +72,8 @@ combinations, inline and file, old/new Premium). All pushed (theme 2d442fb0, Pre
 
 Most important first.
 
-- **Without Premium, a saved Premium menu layout** (off-canvas, full screen, stacked advanced) shows the whole menu as
-  an unstyled list (styles and script live in Premium). Idea: fall back to `menu-right` when Premium isn't active.
-  Review direction 8 "without Premium" is marked **first**.
+- ~~**Without Premium, a saved Premium menu layout**~~ **Decided: not handled.** Premium switched off while one of its
+  layouts is saved is the site owner's doing; the theme doesn't make up for it.
 - **Transparent + sticky header** (Premium): after scrolling, white menu text on the light sticky bar (or see-through
   bar). Idea: transparent rules only for `.wpbf-navigation-transparent:not(.wpbf-navigation-active)`
   (Premium `inc/customizer/styles/header.php` ~195).
