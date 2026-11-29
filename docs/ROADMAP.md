@@ -29,8 +29,9 @@ Last updated: November 29, 2026 (evening).
 **Start here: `REVIEW-2.14.md`** (hand-over of November 29, 2026): how we work, testing tips for this site, and
 everything still open, in order:
 
-1. **Your decisions** (EDD notices, Premium's Filter button). Decided: Accent Color and the shop (kept as in 2.13;
-   sale badge green again); WooCommerce's CSS on every page (accepted, noted); cart menu items (stay as in 2.11).
+1. **Your decisions** (Premium's Filter button). Decided: Accent Color and the shop (kept as in 2.13; sale badge
+   green again); WooCommerce's CSS on every page (accepted, noted); cart menu items (stay as in 2.11); EDD notices
+   (kept as in 2.13).
 2. **Older problems** found by the browser pass (already in 2.13), most important first: a saved Premium menu layout
    without Premium, transparent + sticky header, Ajax add to cart on external products, the search button's name,
    mobile menu toggle labels, and more.

@@ -63,8 +63,7 @@ combinations, inline and file, old/new Premium). All pushed (theme 2d442fb0, Pre
    "Remove WooCommerce scripts & styles from non-shop pages".
 3. ~~**Cart menu items**~~ **Decided**: stay different; each keeps its look from Premium 2.11 (WooCommerce "Cart
    $0.00", EDD icon only, its new text and amount options off by default).
-4. **EDD notices** (`.edd-alert*`, red box with full border, rounded) vs WooCommerce's (grey box, colored top line,
-   icon): give EDD the Woo look?
+4. ~~**EDD notices**~~ **Decided**: kept; the same rules as 2.13 (only the new red and green, already in the notes).
 5. **Premium's "Filter" button** (shop off-canvas sidebar): 47px, normal weight, no Theme Buttons radius/border, no
    hover; give it the theme button look?
 
