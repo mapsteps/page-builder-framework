@@ -43,10 +43,11 @@ p.demo_store {
 	}
 }
 
-// Prices.
+// Prices (also in a grouped product's list).
 .woocommerce ul.products li.product .price,
 .woocommerce div.product p.price,
-.woocommerce div.product span.price {
+.woocommerce div.product span.price,
+.woocommerce div.product .woocommerce-grouped-product-list-item__price {
 	color: $brand-color;
 
 	del {
@@ -73,6 +74,40 @@ p.demo_store {
 	font-size: 22px;
 }
 
+// Product titles in the shop: normal weight, a small gap below (as in 2.13; Woo makes them bold with padding).
+.woocommerce ul.products li.product h3,
+.woocommerce ul.products li.product .woocommerce-loop-product__title,
+.woocommerce ul.products li.product .woocommerce-loop-category__title {
+	margin: 0 0 ($margin-small - 5);
+	padding: 0;
+	font-weight: 400;
+}
+
+// Breadcrumbs (Woo's): small, in the theme's text and link colors, not Woo's grey. The Customizer's Accent Color
+// reaches the links through inc/customizer/styles/woocommerce.php.
+.woocommerce .woocommerce-breadcrumb {
+	margin-bottom: $margin;
+	font-size: $small-fontsize;
+	color: inherit;
+
+	a {
+		color: $accent-color;
+
+		&:hover {
+			color: $accent-color-alt;
+		}
+	}
+}
+
+// Product meta (SKU, categories, tags): small, one per line.
+.woocommerce div.product .product_meta {
+	font-size: $small-fontsize;
+
+	> span {
+		display: block;
+	}
+}
+
 // Stock.
 .woocommerce div.product .stock {
 	color: var(--wc-green);
@@ -82,10 +117,41 @@ p.demo_store {
 	color: var(--wc-red);
 }
 
-// Price filter widget.
+// Price filter widget: accent handles and range on a light grey track (Woo's track is dark purple).
 .woocommerce .widget_price_filter .ui-slider .ui-slider-handle,
 .woocommerce .widget_price_filter .ui-slider .ui-slider-range {
 	background-color: $accent-color;
+}
+
+.woocommerce .widget_price_filter .price_slider_wrapper .ui-widget-content {
+	background-color: $base-color;
+}
+
+// Product lists in widgets (and the cart widget): 64px pictures on the left, as in 2.13 (Woo: 32px on the right).
+.woocommerce ul.cart_list li img,
+.woocommerce ul.product_list_widget li img {
+	float: left;
+	width: 64px;
+	margin: 0 $margin-small 0 0;
+}
+
+// Cart widget: the remove link top right, no double line above the total.
+.woocommerce .widget_shopping_cart .cart_list li,
+.woocommerce.widget_shopping_cart .cart_list li {
+	padding-left: 0;
+	padding-right: 2em;
+
+	a.remove {
+		left: auto;
+		right: 0;
+	}
+}
+
+.woocommerce .widget_shopping_cart .total,
+.woocommerce.widget_shopping_cart .total {
+	margin-top: $margin;
+	padding-top: 0;
+	border-top: none;
 }
 
 /**
@@ -147,8 +213,20 @@ p.demo_store {
 			outline: none;
 		}
 
+		// Added to cart: no checkmark; the "View cart" link next to it says it. (Before the loading rule: a button that
+		// was added once and is adding again shows the spinner.)
+		&.added {
+			padding-right: 16px;
+
+			&::after {
+				content: none;
+			}
+		}
+
 		// Adding to cart: the theme's spinner (as .wpbf-button.is-loading) instead of Woo's faded button and icon.
-		&.loading {
+		// .loading: Woo's (shop); .is-loading: the theme's Ajax add to cart on product pages.
+		&.loading,
+		&.is-loading {
 			position: relative;
 			padding-right: 16px;
 			opacity: 1;
@@ -170,15 +248,6 @@ p.demo_store {
 				border-color: transparent transparent #fff #fff;
 				border-radius: 50%;
 				animation: loadingSpinAround 0.5s infinite linear;
-			}
-		}
-
-		// Added to cart: no checkmark; the "View cart" link next to it says it.
-		&.added {
-			padding-right: 16px;
-
-			&::after {
-				content: none;
 			}
 		}
 	}
@@ -210,12 +279,23 @@ p.demo_store {
 		line-height: $base-lineheight;
 	}
 
+	// Labels small and bold, required fields marked with the red asterisk (Woo hides it and only marks optional ones).
+	label {
+		font-size: $small-fontsize;
+		font-weight: 700;
+		line-height: 2.2;
+	}
+
+	.required {
+		visibility: visible;
+		color: $red;
+	}
+
 	select {
 		padding-right: 3em;
 	}
 }
 
-// Country and state dropdowns (select2).
 // Country and state dropdowns (select2): same height as the other fields.
 .woocommerce .select2-container--default .select2-selection--single {
 	height: auto;
@@ -368,6 +448,13 @@ p.demo_store {
 				display: block;
 				padding: $padding-small $padding;
 				font-weight: 700;
+			}
+
+			// One text color for every tab, also hovered and active (Woo turns those grey). The Customizer's tab font
+			// color uses the same three selectors (inc/customizer/styles/woocommerce.php).
+			a,
+			a:hover,
+			&.active a {
 				color: $brand-color;
 			}
 
@@ -436,6 +523,64 @@ p.demo_store {
 	}
 }
 
+// Cells: only Woo's line between rows. The theme's global table rule would draw every side (vertical lines, doubled
+// lines at the edges); labels in the body and footer on white, as in 2.13 (the header row stays grey).
+.woocommerce table.shop_table {
+	th,
+	td {
+		border-right: 0;
+		border-bottom: 0;
+		border-left: 0;
+	}
+
+	thead th {
+		border-top: 0;
+	}
+
+	tbody th,
+	tfoot th {
+		background: transparent;
+	}
+}
+
+// Cart totals: the heading as a grey bar on the table, the table with room inside, the discount in the text color
+// (Woo: olive).
+.woocommerce .cart-collaterals .cart_totals,
+.woocommerce-page .cart-collaterals .cart_totals {
+	h2 {
+		margin-bottom: 0;
+		padding: 8px;
+		font-size: $base-fontsize;
+		line-height: $base-lineheight;
+		background: $base-color-alt;
+		border: 1px solid $base-color;
+		border-bottom: 0;
+	}
+
+	table {
+		padding: $padding;
+
+		th {
+			width: 40%;
+		}
+	}
+
+	.discount td {
+		color: inherit;
+	}
+}
+
+// Checkout headings ("Billing details", "Ship to a different address?", "Additional information", "Your order"): base
+// size with a line below. ("Additional information" is new: 2.13 left it large next to the small "Billing details".)
+.woocommerce-billing-fields h3,
+.woocommerce-additional-fields h3,
+.woocommerce #ship-to-different-address,
+.woocommerce #order_review_heading {
+	padding-bottom: $padding;
+	font-size: $base-fontsize;
+	border-bottom: 1px solid $base-color-alt;
+}
+
 // Checkout: room above "Your order", payment box in the theme's greys.
 .woocommerce-checkout #order_review_heading,
 .woocommerce #order_review_heading {
@@ -459,6 +604,115 @@ p.demo_store {
 		&::before {
 			border-bottom-color: $base-color;
 		}
+
+		// Card fields: the theme's field border and placeholder, not Woo's purple-grey.
+		input.input-text,
+		textarea {
+			border-color: $base-color;
+		}
+
+		::placeholder {
+			color: $brand-color;
+			opacity: 0.5;
+		}
+	}
+}
+
+// Login, register and checkout coupon boxes: square, in the theme's light border (Woo: rounded, darker).
+.woocommerce form.login,
+.woocommerce form.register,
+.woocommerce form.checkout_coupon {
+	margin: 0 0 $margin-medium;
+	padding: $padding;
+	border: 1px solid $base-color;
+	border-radius: 0;
+}
+
+// Order received: the summary (order number, date, total, payment method) in a light grey box, small capitals.
+.woocommerce ul.order_details.woocommerce-thankyou-order-details {
+	margin: 0 0 $margin-medium;
+	padding: $padding-medium;
+	background: $base-color-alt;
+
+	li {
+		margin-right: $margin;
+		padding-right: $padding;
+		font-size: $small-fontsize;
+		line-height: $base-lineheight;
+		border-right-color: $base-color;
+
+		strong {
+			font-size: inherit;
+		}
+	}
+}
+
+// Customer details (order received, view order): the address in a square box with the theme's light border.
+.woocommerce .woocommerce-customer-details address {
+	padding: 9px 12px;
+	border: 1px solid $base-color;
+	border-radius: 0;
+}
+
+// Reviews: square boxes in the theme's light border, the larger avatar and comment field of 2.13.
+.woocommerce #reviews {
+	#comment {
+		height: 200px;
+	}
+
+	#comments ol.commentlist li {
+		img.avatar {
+			width: 45px;
+			padding: 0;
+			background: $base-color;
+			border: 0;
+		}
+
+		.meta {
+			font-size: $small-fontsize;
+			color: inherit;
+		}
+
+		.comment-text {
+			margin-left: 55px;
+			padding: $padding;
+			border: 1px solid $base-color;
+			border-radius: 0;
+
+			p {
+				margin: 0 0 $margin-small;
+			}
+
+			p:last-child {
+				margin-bottom: 0;
+			}
+
+			p.meta {
+				font-size: $small-fontsize;
+			}
+		}
+	}
+}
+
+// Additional information table: small text, labels on white, every other row light grey, the theme's light lines.
+.woocommerce table.shop_attributes {
+	font-size: $small-fontsize;
+	border: 0;
+
+	th,
+	td {
+		padding: 8px;
+		border: 1px solid $base-color;
+		background: transparent;
+	}
+
+	td p {
+		padding: 0;
+	}
+
+	tr:nth-child(even) th,
+	tr:nth-child(even) td {
+		background: $base-color-alt;
 	}
 }
 
@@ -583,6 +837,46 @@ p.demo_store {
 
 	ul.products.wpbf-grid li.product {
 		margin: 0 0 $margin-medium;
+	}
+}
+
+// Page numbers: like the blog's (flat light grey blocks, the current page darker, left), not Woo's bordered box in
+// purple.
+.woocommerce nav.woocommerce-pagination {
+	text-align: left;
+
+	ul {
+		margin: 0;
+		border: 0;
+		white-space: normal;
+
+		li {
+			display: inline-block;
+			float: none;
+			overflow: visible;
+			border: 0;
+
+			a,
+			span {
+				height: 50px;
+				min-width: 0;
+				padding: 0 $padding;
+				font-size: inherit;
+				line-height: 50px;
+				background: $base-color-alt;
+			}
+
+			a:hover,
+			a:focus {
+				color: $accent-color-alt;
+				background: $base-color-alt;
+			}
+
+			span.current {
+				color: inherit;
+				background: $base-color;
+			}
+		}
 	}
 }
 

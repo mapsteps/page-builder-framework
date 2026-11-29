@@ -36,8 +36,12 @@ How to use it:
     `#f5f5f7`) now prints that old value instead of following the palette. The reverse too: a color saved as the new
     default now follows the palette.
 - **WooCommerce redone**: WooCommerce's own styles load again with a small theme layer on top (the theme's old copies
-  of Woo's styles are gone). Every shop looks a little different: shop grid, product page, cart, checkout, My Account,
-  notices, sale badge, tabs, quantity box (44px high). The Cart and Checkout blocks now get the theme's look and follow
+  of Woo's styles are gone). The layer keeps 2.13's look where 2.13 styled something (page numbers, breadcrumbs, tabs,
+  product meta, reviews, tables, cart totals, checkout headings and labels, login/register/coupon boxes, order
+  received, widgets, price filter); the rest is WooCommerce's own look, so shops still look a little different
+  (spacing, small details). Required checkout fields show the red asterisk again, and WooCommerce's "(optional)" on the
+  others. The checkout's "Additional information" heading is now as small as "Billing details". Changed on purpose:
+  notices, sale badge, quantity box (44px high). The Cart and Checkout blocks now get the theme's look and follow
   the Customizer's Theme Buttons (primary) and WooCommerce notice colors; other Woo blocks (product grids, mini cart
   block) keep WooCommerce's own look. Customizer Woo settings still apply. All Woo buttons, including the review form's
   Submit and disabled ones like "Update cart", follow the Theme Buttons (primary) settings.

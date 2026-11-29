@@ -30,6 +30,10 @@ $wpbf_accent_default = OptionSchema::defaultValue( OptionSchema::find( 'page_acc
 $wpbf_accent         = get_theme_mod( 'page_accent_color' );
 $wpbf_accent_is_set  = $wpbf_accent && strtolower( (string) $wpbf_accent ) !== strtolower( (string) $wpbf_accent_default );
 
+// Woo's breadcrumb links follow the Accent Color like other links (Woo's own grey rule is stronger than "a").
+wpbf_css( '.woocommerce .woocommerce-breadcrumb a', array( 'color' => '{page_accent_color}' ) );
+wpbf_css( '.woocommerce .woocommerce-breadcrumb a:hover', array( 'color' => '{page_accent_color_alt}' ) );
+
 /*
  * Notices. Store and info notices: their own color, else the accent color, written from the fallback to the own color
  * so the own color comes last and wins (the same result as the old if/elseif, each color instant).
@@ -379,7 +383,9 @@ if ( 'show' === get_theme_mod( 'woocommerce_single_summary_separator' ) ) {
 $wpbf_tabs = '.woocommerce div.product .woocommerce-tabs ul.tabs';
 
 wpbf_css( $wpbf_tabs . ' li a', array( 'font-size' => '{woocommerce_single_tabs_font_size|px}' ), array( 'when' => 'woocommerce_single_tabs_font_size' ) );
-wpbf_css( $wpbf_tabs . ' li a', array( 'color' => '{woocommerce_single_tabs_font_color}' ), array( 'when' => 'woocommerce_single_tabs_font_color' ) );
+// The font color for every tab, also hovered and active (Woo's rules for those are stronger than "li a"); the hover and
+// active colors below come later and win where set.
+wpbf_css( $wpbf_tabs . ' li a, ' . $wpbf_tabs . ' li a:hover, ' . $wpbf_tabs . ' li.active a', array( 'color' => '{woocommerce_single_tabs_font_color}' ), array( 'when' => 'woocommerce_single_tabs_font_color' ) );
 wpbf_css( $wpbf_tabs . ' li a:hover', array( 'color' => '{woocommerce_single_tabs_font_color_alt}' ), array( 'when' => 'woocommerce_single_tabs_font_color_alt' ) );
 wpbf_css( $wpbf_tabs . ' li.active a', array( 'color' => '{woocommerce_single_tabs_font_color_active}' ), array( 'when' => 'woocommerce_single_tabs_font_color_active' ) );
 
@@ -473,3 +479,18 @@ if ( 'side' === get_theme_mod( 'woocommerce_checkout_layout' ) ) {
 	);
 
 }
+
+// Phones and tablets: field pairs (first and last name, ...) one under the other, as in 2.13 (Woo keeps them side by
+// side). Here and not in the stylesheet, so it follows Premium's custom breakpoints like Woo's small-screen layout.
+wpbf_css(
+	'.woocommerce form .form-row-first, .woocommerce form .form-row-last, .woocommerce-page form .form-row-first, .woocommerce-page form .form-row-last',
+	array(
+		'width'        => '100%',
+		'float'        => 'none',
+		'margin-right' => '0',
+	),
+	array(
+		'media'  => 'max-medium',
+		'always' => true,
+	)
+);
