@@ -104,17 +104,14 @@
 }
 
 /* Buttons */
-// Form buttons (submit, button, reset) look like the theme's buttons.
-.wpbf-button,
-input[type="submit"],
-input[type="button"],
-input[type="reset"] {
+.wpbf-button, input[type="submit"] {
 	position: relative;
 	-webkit-appearance: none;
 	text-align: center;
 	padding: 14px 16px;
 	background: $base-color;
 	color: $brand-color-alt;
+	outline: 0;
 	border: none;
 	display: inline-block; // For fallback.
 	display: inline-flex;
@@ -126,21 +123,9 @@ input[type="reset"] {
 	font-weight: 700;
 }
 
-.wpbf-button:hover,
-input[type="submit"]:hover,
-input[type="button"]:hover,
-input[type="reset"]:hover {
+.wpbf-button:hover, input[type="submit"]:hover {
 	background: $base-color;
 	color: $brand-color-alt;
-}
-
-// Disabled form buttons: faded, not clickable.
-.wpbf-button:disabled,
-input[type="submit"]:disabled,
-input[type="button"]:disabled,
-input[type="reset"]:disabled {
-	opacity: 0.5;
-	cursor: not-allowed;
 }
 
 // Button modifier (primary)
@@ -169,14 +154,9 @@ input[type="reset"]:disabled {
 	width: 100%;
 }
 
-// Loading: the text and icon hide, the spinner takes the button's text color (so it shows on every button).
 .wpbf-button.is-loading {
-	-webkit-text-fill-color: transparent;
+	color: transparent !important;
 	pointer-events: none;
-}
-
-.wpbf-button.is-loading > * {
-	visibility: hidden;
 }
 
 .wpbf-button.is-loading::after {
@@ -185,8 +165,10 @@ input[type="reset"]:disabled {
 	width: 1em;
 	display: block;
 	height: 1em;
-	border: 2px solid;
-	border-color: transparent transparent currentColor currentColor !important;
+	border: 2px solid #dbdbdb;
+	/* border: 2px solid $accent-color; */
+	border-color: transparent transparent #fff #fff !important;
+	/* border-color: transparent transparent $accent-color $accent-color !important; */
 	border-radius: 290486px;
 	-webkit-animation: loadingSpinAround 0.5s infinite linear;
 	animation: loadingSpinAround 0.5s infinite linear;
@@ -198,14 +180,6 @@ input[type="radio"] {
 	cursor: pointer;
 }
 
-// Checkboxes, radio buttons, sliders and progress bars in the accent color.
-input[type="checkbox"],
-input[type="radio"],
-input[type="range"],
-progress {
-	accent-color: $accent-color;
-}
-
 textarea,
 select,
 input[type="text"],
@@ -215,12 +189,7 @@ input[type="url"],
 input[type="search"],
 input[type="tel"],
 input[type="number"],
-input[type="datetime"],
-input[type="datetime-local"],
-input[type="date"],
-input[type="time"],
-input[type="month"],
-input[type="week"] {
+input[type="datetime"] {
 	-webkit-appearance: none;
 	width: 100%;
 	background: #fff;
@@ -259,72 +228,6 @@ select {
 	background-position: right 20px center;
 	background-repeat: no-repeat;
 	background-size: 10px auto;
-}
-
-// Date and time fields: no extra inner space, so they're as tall as the other fields.
-input::-webkit-datetime-edit,
-input::-webkit-datetime-edit-fields-wrapper {
-	padding: 0;
-	line-height: 1;
-}
-
-input::-webkit-calendar-picker-indicator {
-	margin: 0;
-	padding: 0;
-	cursor: pointer;
-}
-
-// A list (multiple select) has no dropdown arrow.
-select[multiple],
-select[size]:not([size="1"]) {
-	background-image: none;
-	line-height: $base-lineheight;
-}
-
-// Color picker: the same frame and height as the other fields (their 13px inner space and 1px border around one
-// line of text), so it grows with the field font size like they do.
-input[type="color"] {
-	-webkit-appearance: none;
-	width: calc(2em + 28px);
-	height: calc(1em + 28px);
-	padding: 4px;
-	background: #fff;
-	border: 1px solid $base-color;
-	cursor: pointer;
-}
-
-// File field: its button looks like a small theme button (the Customizer's Theme Buttons settings apply too).
-input[type="file"] {
-	max-width: 100%;
-}
-
-input[type="file"]::file-selector-button {
-	margin-right: $margin-small;
-	padding: 10px 12px;
-	background: $base-color;
-	color: $brand-color-alt;
-	border: none;
-	font-weight: 700;
-	cursor: pointer;
-	@include transition(all 0.2s);
-}
-
-// Fieldset: a frame in the fields' border color.
-fieldset {
-	margin: 0 0 $margin;
-	padding: $padding;
-	border: 1px solid $base-color;
-}
-
-// The last item's own space below would add to the padding: even space at top and bottom.
-fieldset > :last-child {
-	margin-bottom: 0;
-}
-
-legend {
-	padding: 0 $padding-small;
-	font-weight: 700;
-	color: $brand-color;
 }
 
 /* Notices */
