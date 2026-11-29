@@ -79,8 +79,8 @@ Most important first.
   header. Sites combining both set the sticky colors.
 - ~~**Ajax add to cart on, external products**~~ **Fixed**: the script leaves forms without an `add-to-cart` field
   alone. Checked: external (goes to the other shop), simple, grouped, variable (request and error notice).
-- **Search form button without a name** (icon-font version, the default): `searchform.php:36` needs the
-  `<span class="screen-reader-text">` the SVG version has.
+- ~~**Search form button without a name**~~ **Fixed**: the icon-font button has the hidden "Search" text the SVG
+  version has (no visible change).
 - **Mobile menu toggles**: `aria-controls="navigation"` should be `mobile-navigation` (three mobile menu templates);
   every sub-menu toggle is called "Menu Toggle".
 - **Phone header**: WooCommerce cart item with "Cart $0.00" pushes the hamburger to a third line (Premium shows text

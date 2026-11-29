@@ -33,7 +33,9 @@ $prefix = 'searchform-';
 
 		<?php } else { ?>
 
-			<button value="<?php esc_attr_e( 'Search', 'page-builder-framework' ); ?>" class="wpbff wpbff-search"></button>
+			<button value="<?php esc_attr_e( 'Search', 'page-builder-framework' ); ?>" class="wpbff wpbff-search">
+				<span class="screen-reader-text"><?php esc_html_e( 'Search', 'page-builder-framework' ); ?></span>
+			</button>
 
 		<?php } ?>
 
