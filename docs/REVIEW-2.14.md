@@ -146,8 +146,9 @@ copied. Rules that only repeat WooCommerce's own (out-of-stock color, `--wc-form
 - Shop page numbers have no settings of their own and the blog's pagination settings don't reach them (as in 2.13):
   let the blog's settings style the shop's page numbers too? (new feature)
 - LifterLMS integration: the user considers removing it (kept for now; a removal needs an upgrade note).
-- Sample content on pbfredo for checking the blog pagination: 30 posts "Sample post 01–30" in the category "Sample
-  Posts" and a "Sample Posts" item in the main menu. Delete when no longer needed.
+- Sample content on pbfredo stays for good (the user's decision: this site is where the theme gets tested in every
+  respect, and more sample content may be added): e.g. 30 posts "Sample post 01–30" in the category "Sample Posts"
+  (blog pagination) and a "Sample Posts" item in the main menu. Don't delete test content there.
 - Release: bump the version to 2.14 (asset URLs still say `?ver=2.13`), release note from `UPGRADE-NOTES.md` when the
   user asks, theme first, then Premium. **Not yet: the user decides when.**
 - Release checks, done November 29, 2026: Premium's "Remove WooCommerce scripts & styles from non-shop pages" (Woo's
