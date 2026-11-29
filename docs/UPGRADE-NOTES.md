@@ -99,6 +99,10 @@ How to use it:
 - **Premium Quick View and Filter**: the Quick View link is a real link to the product (Ctrl/middle-click opens the
   product page) and can be reached by keyboard; when adding to cart fails, the popup stays open and shows the message.
   The closed Filter sidebar can't be reached by keyboard or screen readers; focus moves into it and back.
+- **Premium Quick View** is no longer shown on products that are out of stock (nothing to add to the cart, and the
+  theme's "Out of stock" label sits where the Quick View bar would show).
+- **WooCommerce sale badge on right-to-left sites**: top right (mirrored), as WooCommerce's own right-to-left styles
+  have it; the theme kept it top left. The Customizer's sale badge alignment mirrors too ("Right" = top left there).
 - **Premium WooCommerce mini cart**: removing an item fades only that row and updates the cart right away (the whole
   dropdown faded and waited before).
 

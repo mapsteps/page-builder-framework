@@ -290,16 +290,17 @@ if ( 'list' === get_theme_mod( 'woocommerce_loop_layout' ) ) {
 
 }
 
-// Sale badge: alignment, shape, position.
+// Sale badge: alignment, shape, position. Sides as start/end of the reading direction (left/right on left-to-right
+// sites, mirrored on right-to-left ones), like the stylesheet.
 $wpbf_sale_alignment = get_theme_mod( 'woocommerce_loop_sale_alignment' );
 $wpbf_sale_layout    = get_theme_mod( 'woocommerce_loop_sale_layout' );
 
 if ( 'right' === $wpbf_sale_alignment ) {
-	echo '.woocommerce ul.products li.product .onsale {right: 0; left: auto; margin-right: -10px;}';
+	echo '.woocommerce ul.products li.product .onsale {inset-inline-start: auto; inset-inline-end: 0; margin-inline-end: -10px;}';
 }
 
 if ( 'center' === $wpbf_sale_alignment ) {
-	echo '.woocommerce ul.products li.product .onsale {left: 50%; width: 90px; margin: 0 0 0 -45px; height: auto; line-height: 1; padding: 8px 0; border-radius: 0px;';
+	echo '.woocommerce ul.products li.product .onsale {inset-inline-start: 50%; width: 90px; margin: 0; margin-inline-start: -45px; height: auto; line-height: 1; padding: 8px 0; border-radius: 0px;';
 
 	if ( 'square' !== $wpbf_sale_layout ) {
 		echo 'border-bottom-left-radius: 4px; border-bottom-right-radius: 4px;';
@@ -315,14 +316,14 @@ if ( 'square' === $wpbf_sale_layout ) {
 if ( 'inside' === get_theme_mod( 'woocommerce_loop_sale_position' ) ) {
 
 	if ( ! $wpbf_sale_alignment || 'left' === $wpbf_sale_alignment ) {
-		echo '.woocommerce ul.products li.product .onsale {margin: 10px 0 0 10px;}';
+		echo '.woocommerce ul.products li.product .onsale {margin: 10px 0 0; margin-inline-start: 10px;}';
 	}
 
 	if ( 'right' === $wpbf_sale_alignment ) {
-		echo '.woocommerce ul.products li.product .onsale {margin: 10px 10px 0 0;}';
+		echo '.woocommerce ul.products li.product .onsale {margin: 10px 0 0; margin-inline-end: 10px;}';
 	}
 
-	echo '.woocommerce span.onsale {margin: 10px 0 0 10px;}';
+	echo '.woocommerce span.onsale {margin: 10px 0 0; margin-inline-start: 10px;}';
 
 }
 

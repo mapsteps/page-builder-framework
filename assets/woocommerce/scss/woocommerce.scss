@@ -718,18 +718,20 @@ p.demo_store {
 
 /**
  * Sale badge: as the Customizer's defaults (round, outside the picture, top left, accent color).
- * The Customizer's sale badge settings change it from there.
+ * The Customizer's sale badge settings change it from there. Its side is written as start/end of the reading direction,
+ * so right-to-left sites get it top right without an extra rule (as WooCommerce's own right-to-left styles do).
  */
 .woocommerce span.onsale,
 .woocommerce ul.products li.product .onsale {
 	top: 0;
-	left: 0;
-	right: auto;
+	inset-inline-start: 0;
+	inset-inline-end: auto;
 	width: 50px;
 	height: 50px;
 	min-width: 0;
 	min-height: 0;
-	margin: -10px 0 0 -10px;
+	margin: -10px 0 0;
+	margin-inline-start: -10px;
 	padding: 0;
 	font-size: $small-fontsize;
 	font-weight: 700;
