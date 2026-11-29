@@ -47,7 +47,10 @@ How to use it:
   notices, quantity box (44px high). The Cart and Checkout blocks now get the theme's look and follow
   the Customizer's Theme Buttons (primary) and WooCommerce notice colors; other Woo blocks (product grids, mini cart
   block) keep WooCommerce's own look. Customizer Woo settings still apply. All Woo buttons, including the review form's
-  Submit and disabled ones like "Update cart", follow the Theme Buttons (primary) settings.
+  Submit and disabled ones like "Update cart", follow the Theme Buttons (primary) settings. Like 2.13's copies,
+  WooCommerce's styles load on every page (WooCommerce's default, so product blocks and shortcodes work anywhere); they
+  are about 9 KB (compressed) bigger than 2.13's trimmed copies. Premium's performance setting "Remove WooCommerce
+  scripts & styles from non-shop pages" now removes WooCommerce's own stylesheets there too.
 - **WooCommerce sale badge**: still green, a darker green (`#15803d`, was `#4fe190`) so its white text is readable,
   and the text is bold. Only the sale badge's own color settings change it (no accent color reaches it, as before). A
   sale badge color saved in the Customizer still applies.

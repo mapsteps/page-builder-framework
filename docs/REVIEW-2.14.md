@@ -58,9 +58,9 @@ combinations, inline and file, old/new Premium). All pushed (theme 2d442fb0, Pre
    Text) is for text (links, the theme's own primary buttons); everything on `var(--accent-color)` follows Premium's
    global Theme Colors (a Premium feature); shop buttons follow the free Theme Buttons (Primary). The sale badge went
    back to green (the theme's readable `$green`), changed only by its own settings. Upgrade notes corrected.
-2. **WooCommerce's own CSS on every page** (~+10 KB gzipped on non-shop pages; 2.13 loaded the theme's copies). Accept
-   (Woo's default; Premium's "Remove WooCommerce scripts & styles" option removes it outside shop pages) and say so in
-   the notes, or load it only on shop pages.
+2. ~~**WooCommerce's own CSS on every page**~~ **Decided**: accepted, it's what the new approach means (2.13's copies
+   loaded on every page too; Woo's current styles are ~9 KB gzipped bigger). Upgrade notes say so, with Premium's
+   "Remove WooCommerce scripts & styles from non-shop pages".
 3. **Cart menu items**: WooCommerce's shows "Cart $0.00 -" by default (old default), EDD's only the icon (new options,
    off by default). Align?
 4. **EDD notices** (`.edd-alert*`, red box with full border, rounded) vs WooCommerce's (grey box, colored top line,
