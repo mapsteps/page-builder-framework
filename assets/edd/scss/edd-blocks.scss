@@ -3,8 +3,9 @@
  *
  * EDD prints each block's styles where the block is used (at the end of the page), so this file prints after them,
  * only on pages with EDD blocks (see wpbf_edd_block_styles()). Selectors match EDD's own where needed, so they win by
- * coming later. The Customizer's button settings (inc/customizer/styles/edd.php) use stronger selectors, so they still
- * win over these defaults.
+ * coming later. The Customizer's button settings (inc/customizer/styles/edd.php) use the same selectors with "body" in
+ * front, one step stronger, so they still win over these defaults (the Customizer CSS prints earlier on the page). Keep
+ * a rule here no stronger than that, or it silently beats the Customizer.
  */
 
 @import "../../scss/config/config";

@@ -24,7 +24,9 @@ How to use it:
   `#f5f5f7`), status colors green `#15803d` (was `#4fe190`), red `#c62828` (was tomato `#ff6347`), yellow `#a16207` (was
   `#e8bb1a`), info blue = the accent (was `#308ae0`), EDD orange `#c2410c` (was `#ed9c28`, hover `#e59016`; the hover is
   now the same orange, a bit see-through). Affects every site that never set these colors (most sites): links,
-  buttons, borders, light backgrounds, notices.
+  buttons, borders, light backgrounds, notices. Three lines that had their own fixed gray `#d9d9e0` now use the border
+  color too: the product page's summary separator, the top line of the Modern tabs, and the grid divider on
+  right-to-left sites.
   - Keep the old look: accent and accent hover in the Customizer (Accent Color); base and brand colors only with
     Premium's global color palette; the status and EDD orange colors have no setting (custom CSS only).
   - Sites that saved a color exactly at the old default (e.g. by picking it in the Customizer) keep that old value

@@ -5,7 +5,10 @@
  * The shop pages and Premium's menu cart are what the theme supports. Decided November 28, 2026.
  *
  * Woo prints its block styles at the end of the page, so this file loads after them (only on pages with Woo blocks,
- * see wpbf_woo_block_styles()). Selectors match Woo's own where needed, so they win by coming later.
+ * see wpbf_woo_block_styles()). Selectors match Woo's own where needed, so they win by coming later. The Customizer's
+ * button and notice settings (inc/customizer/styles/woocommerce.php) use the same selectors with "body" in front, one
+ * step stronger, so they still win (the Customizer CSS prints earlier on the page). Keep a rule here no stronger than
+ * that, or it silently beats the Customizer.
  */
 
 @import "../../scss/config/config";

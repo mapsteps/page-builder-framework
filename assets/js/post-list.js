@@ -120,7 +120,7 @@ function insertPresetValues() {
  * @this {HTMLElement}
  */
 function updatePresetValues() {
-	const $editRow = $(this).closest(".inline-edit-row-page");
+	const $editRow = jQuery(this).closest(".inline-edit-row-page");
 	if (!$editRow.length) return;
 
 	let postId = $editRow[0].id;

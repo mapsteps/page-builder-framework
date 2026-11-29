@@ -372,7 +372,7 @@ wpbf_css( $wpbf_product_images, array( 'width' => 'calc({woocommerce_single_imag
 wpbf_css( $wpbf_product_summary, array( 'width' => 'calc(98% - {woocommerce_single_image_width}%)' ), $wpbf_image_width );
 
 if ( 'show' === get_theme_mod( 'woocommerce_single_summary_separator' ) ) {
-	echo '.woocommerce div.product form.cart {padding-top: 20px; padding-bottom: 20px; border-top: 1px solid #d9d9e0; border-bottom: 1px solid #d9d9e0;}';
+	echo '.woocommerce div.product form.cart {padding-top: 20px; padding-bottom: 20px; border-top: 1px solid var(--base-color); border-bottom: 1px solid var(--base-color);}';
 }
 
 // Tabs.
@@ -413,7 +413,7 @@ if ( ! $wpbf_tabs_style || 'default' === $wpbf_tabs_style ) {
 // Modern tabs: a line above the active tab in the active tab's font color, else the accent color.
 if ( 'modern' === $wpbf_tabs_style ) {
 
-	echo esc_attr( $wpbf_tabs ) . ' {border-top: 1px solid #d9d9e0;}';
+	echo esc_attr( $wpbf_tabs ) . ' {border-top: 1px solid var(--base-color);}';
 	echo esc_attr( $wpbf_tabs ) . ' li {border: none; border-top: 5px solid transparent; background: none; margin: 0 40px 0 0;}';
 	echo esc_attr( $wpbf_tabs ) . ' li a {padding-left: 0; padding-right: 0;}';
 	echo esc_attr( $wpbf_tabs ) . ' li:last-child {border-right: none;}';

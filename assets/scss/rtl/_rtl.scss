@@ -139,7 +139,7 @@ img.alignleft, figure.alignleft {
 
 .wpbf-grid-divider > [class*="wpbf-medium-"]:nth-child(n+2):not(.wpbf-medium-1-1) {
 	border-left: none;
-	border-right: 1px solid #d9d9e0;
+	border-right: 1px solid $base-color;
 }
 
 /* Footer */

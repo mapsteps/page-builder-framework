@@ -12,7 +12,7 @@ jQuery( function( $ ) {
 			url: wpbf_edd_fragments.ajaxurl,
 			data: data,
 			success: function( response ) {
-				var $fresh = $( $.parseHTML( $.trim( response ) ) ).filter( '.wpbf-edd-menu-item' ).first();
+				var $fresh = $( $.parseHTML( String( response ).trim() ) ).filter( '.wpbf-edd-menu-item' ).first();
 
 				if ( ! $fresh.length ) {
 					return;
