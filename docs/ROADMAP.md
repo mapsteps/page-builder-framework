@@ -19,10 +19,10 @@ Last updated: November 29, 2026.
   committing), PHP 7.4+ for both, one build command each (`pnpm build`), setup notes (`readme.md`, Premium
   `README.md`), release checklist (`RELEASE.md`). WooCommerce redone on Woo's own styles (`WOOCOMMERCE-PLAN.md`).
 
-## 1. Finish the Customizer control styling (running)
+## 1. Customizer control styling (done)
 
-One clean, consistent look for every control, close to WordPress's own. Session "Uniform styling for the theme's
-Customizer controls". Open there: the undo icon, the last check.
+Done November 28, 2026: one clean, consistent look for every control, close to WordPress's own, including the calm
+undo arrow (session "Uniform styling for the theme's Customizer controls"; all pushed).
 
 ## 2. Premium settings check (done)
 
