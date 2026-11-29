@@ -129,6 +129,23 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
 - Footer column texts are stored untranslated (translating them changes output).
 - `bin/check-schema.php` needs `-d memory_limit=512M` with WooCommerce active.
 
+## 8. 3.0: drop backwards compatibility (theme 3.0 and Premium 3.0 together)
+
+Decided with the user (November 29, 2026): the old-version safety nets go with the next major version, each with an
+upgrade note, and theme and Premium then require each other's 3.0. Before removing each: check what still uses it.
+
+- Premium's frozen CSS for themes before 2.12.2 (`inc/customizer/legacy/styles.php` and the
+  `wpbf_premium_theme_ready()` fallback): Premium needs a recent theme; on an older one it only shows "please update
+  the theme".
+- The theme's Kirki safety net for Premium 2.9 and older (`Customizer/Compatibility/kirki-compatibility.php`) and
+  Premium's Kirki branch in `inc/customizer/controls/settings-compatibility.php`.
+- Old-settings conversions: theme and Premium `inc/backwards-compatibility.php` (incl. the commented-out conversion).
+- Deprecated functions kept for custom code: the theme's `inc/customizer/settings/settings-helpers.php`,
+  `inc/integration/lifterlms/lifterlms-helpers.php` (LifterLMS color helpers), Premium's `inc/deprecated.php`.
+- Old style tag names the `wpbf_add_inline_style` filter still accepts (`inc/customizer/customizer-functions.php`).
+- `WPBF_PREMIUM_MIN_VERSION` (theme) and `WPBF_MIN_VERSION` (Premium) raised accordingly; the version numbers are the
+  user's.
+
 ## Decided (don't reopen)
 
 Rules decided for good (Accent Color, Premium switched off) are in `PLAYBOOK.md` section 2. Single items:
