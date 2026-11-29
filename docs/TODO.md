@@ -17,9 +17,20 @@ WooCommerce plan and the EDD review (their open parts now live here only).
 
 ## 2. Older problems (already in 2.13 / Premium 2.11): after the release, bigger ones first
 
-- **Right-to-left**: blog archive text forced left (Customizer prints `text-align:left` even at default,
-  `inc/customizer/styles/blog.php` ~109); select arrow under the text; on phones the whole page is shifted 15px
-  (probably the skip link's RTL rule).
+- **Right-to-left** (pass on November 29, 2026; next: a second pass with the Test Index, `rtl` switch on every entry,
+  then fix): the page scrolls sideways on tablets and phones (the grid's negative margin isn't mirrored: 15px, 25px
+  on the Elements page); Premium has no right-to-left stylesheet at all (`wpbf-premium-rtl.scss` empty, not loaded),
+  so the header cart drop-down opens off-screen; quote lines on the left; select arrow under the text; blog archive
+  text forced left (Customizer prints `text-align:left` at the default, `inc/customizer/styles/blog.php`: print it
+  only when chosen); Previous/Next Post bunch up on the right; table columns with `wpbf-text-right` don't line up with
+  their heading; Customizer "Sub Menu Indent" (phone) indents from the left. Decisions: the helper classes
+  (`wpbf-text-left`, `wpbf-float-left`, …) swap sides in right-to-left; Premium's Filter sidebar slides in from the
+  left. Rule to consider: new CSS uses start/end (`padding-inline-start`, `text-align: start`) instead of left/right.
+- **Phone menu "Default"** ("Menu" button): no search icon and no Woo/EDD cart icon (only the hamburger and off-canvas
+  templates run `wpbf_before_mobile_toggle`). Seen with `?pbf=menus+mobile-default+search-icon`.
+- **Premium shortcodes** `[wpbf-breadcrumbs]`, `[wpbf-woo-menu-item]`, `[wpbf-edd-menu-item]` print at the top of
+  the content instead of where they're placed (they echo instead of returning). Seen on "Test pages › Premium
+  shortcodes". *(Check first: how in Premium 2.11.)*
 - **Checkout "Layout: Side by Side"** only reaches the classic checkout; the block checkout ignores it (and the notice
   colors don't reach the block cart/checkout).
 - **WooCommerce endpoint titles** ("Lost password", "Order received") show the parent page's title (`wpbf_title()`
@@ -45,8 +56,10 @@ WooCommerce plan and the EDD review (their open parts now live here only).
 - **Blog/pages**: "Nothing found" page reads like an error and has no search field; full-width page with a sidebar:
   text touches the edge; blog page has no h1 (titles h3); post navigation prints an empty landmark; social icon links:
   title only, new tab unannounced, tiny tap size; author meta starts with " | " without author; post date underlined
-  but not a link; empty `<p>` on author archive without bio; scroll-to-top covers the footer text; footer setting
-  `->choices()` twice (`settings-footer.php:73`); Twitter brand color still the old bird blue.
+  but not a link; empty `<p>` on author archive without bio; scroll-to-top covers the footer text; footer and
+  pre-header settings call `->choices()` twice (`settings-footer.php:73`, the pre-header column layouts; the first list
+  is dead code); Twitter brand color still the old bird blue; the post list column and Quick Edit have no "Custom
+  width" choice (a page with custom width shows "Inherit Global Settings" there).
 - **Across**: no-JS menus can't open (desktop sub-menus, mobile toggle); Premium Quick View loads product-page scripts
   on every page; theme `edd-min.css`, `lifterlms-min.css` load everywhere when those plugins are active.
 - **Wording** *(check first)*: "Hide Breadcrumbs" also hides them on product pages; "Visibility (Desktop)" does nothing

@@ -30,23 +30,41 @@ Go through the list, check what the change can reach, and say what was and wasn'
 - **pbfredo.local** (Local) is the test site for every part of the theme, for good. Theme and Premium there are the
   git clones (`wp-content/themes/page-builder-framework`, `wp-content/plugins/wpbf-premium`, branch master).
   pbf.local is an old site with its own copies: don't work there.
+- **The Test Index** (`/test-index/`, private, admins only) lists every core feature of the theme and Premium, each
+  linked to the page and switch that shows it. Start every check there. The tools behind it (switches, content
+  script) are in `bin/test-site/` (its `README.md` lists all test content).
 - **Test content stays** (the user's decision), and more may be added. Don't delete it:
-  - WooCommerce: 18 sample products (some on sale, 2 out of stock; `/product/hoodie/` variable,
-    `/product/logo-collection/` grouped, `/product/wordpress-pennant/` external). Pages: `/shop/`, `/cart/` and
-    `/checkout/` (blocks), `/classic-cart/` and `/classic-checkout/` (shortcodes), `/my-account/`, "Woo Blocks".
+  - The front page "Elements": every element the theme styles, one section each.
+  - Blog: 30 posts "Sample post 01–30" (category "Sample Posts", 3 pages of page numbers) plus special posts (sticky,
+    password `test`, split into pages, long title, second author, comments closed, excerpt, long discussion).
+  - "Test pages" (`/test-pages/`): a page per page option, Premium shortcodes, Premium Custom Sections.
+  - WooCommerce: 18 sample products (some on sale, 2 out of stock, most with images; `/product/hoodie/` variable with
+    upsells, `/product/logo-collection/` grouped, `/product/wordpress-pennant/` external). Pages: `/shop/`, `/cart/`
+    and `/checkout/` (blocks), `/classic-cart/` and `/classic-checkout/` (shortcodes), `/my-account/`, "Woo Blocks".
     Check payments and Cash on delivery on.
   - EDD: 4 downloads, test mode, `/downloads/`, `/buy-buttons/` (shortcodes), its own login page.
-  - Blog: 30 posts "Sample post 01–30" in the category "Sample Posts" (3 pages of page numbers), a "Sample Posts" item
-    in the main menu, a block widget with a Heading block in the widget footer.
-  - Main menu: Shop (with sub menus), Downloads, Sample Posts. No menu is assigned to the mobile menu location.
+  - LifterLMS: a course, two lessons, a quiz, a membership.
+  - Main menu (saved): Shop (with sub menus), Downloads, Sample Posts. No menu in the mobile, pre-header and footer
+    locations: the `menus` switch fills them, `test-menu` puts the full test menu (with mega menu) in place.
+- **To make the content again** (e.g. on a fresh site): `bin/test-site/README.md`.
 - Adding to the cart for a check is fine; empty it again afterwards (the remove links on `/classic-cart/`).
 - The admin isn't logged in in the browser pane. For the Customizer, ask the user to log in there (never type
   passwords).
 
-## Test values without changing anything
+## Switches: layouts and options without changing anything
 
-A temporary mu-plugin `wp-content/mu-plugins/zz-<name>.php` that only acts on a query parameter (`?t=<name>`), so
-normal page views stay untouched. Delete it afterwards and load a page to check no test value shows.
+`?pbf=<switch>` shows a layout or option for viewing only (e.g. `?pbf=sticky`, several with `+`, in links `%2B`). It
+stays on while clicking around (the dark bar at the bottom left says which); `?pbf=off` ends it. Nothing is saved, the
+stored Customizer CSS is bypassed, and switches never apply in the admin or the Customizer. The full list is at the end
+of the Test Index; a new switch goes into `bin/test-site/switches.php`. Use switches for anything the list covers,
+including right-to-left (`rtl`), visitors' view (`no-admin-bar`) and Premium's Theme Settings.
+
+## Test values for one check
+
+For a value no switch covers (a color, a size, an edge case), a temporary mu-plugin
+`wp-content/mu-plugins/zz-<name>.php` that only acts on a query parameter (`?t=<name>`), so normal page views stay
+untouched. Delete it afterwards and load a page to check no test value shows. (A value needed again and again belongs
+in a switch instead.)
 
 ```php
 <?php
@@ -60,13 +78,7 @@ add_filter( 'theme_mod_button_primary_bg_color', function () { return '#dc2626';
 - **Plugins off** for one request: filter `option_active_plugins` and remove `wpbf-premium/wpbf-premium.php`,
   `woocommerce/woocommerce.php`, `easy-digital-downloads-pro/easy-digital-downloads.php` or `lifterlms/lifterlms.php`.
   With Woo or EDD off the home page redirects: test on `/blog/`.
-- **Premium's Theme Settings** (`wpbf_settings` option, e.g. performance options, transparent header per page type):
-  filter `option_wpbf_settings`.
-- **Right-to-left:** on `init` set `$GLOBALS['wp_locale']->text_direction = 'rtl'` and `wp_styles()->text_direction =
-  'rtl'` (otherwise WooCommerce's RTL stylesheets don't load).
-- **Customizer CSS as a file:** filter `wpbf_css_output` to `'file'`; delete `wp-content/uploads/page-builder-framework/`
-  afterwards.
-- **A menu in a location:** filter `theme_mod_nav_menu_locations` (e.g. the main menu as mobile menu).
+- **Premium's Theme Settings** (`wpbf_settings` option): filter `option_wpbf_settings`.
 - **An older theme release** (e.g. Premium on theme 2.13; 2.12.2 is the oldest that runs Premium's normal code,
   older ones get its frozen fallback): `git archive 2.13 | tar -x -C ../zz-pbf-213` into a
   temporary theme folder, then in the helper filter `template` and `stylesheet` to `zz-pbf-213`, and
@@ -88,8 +100,11 @@ add_filter( 'theme_mod_button_primary_bg_color', function () { return '#dc2626';
 - **Keyboard:** focus the element before, press Tab, check `document.activeElement` and `:focus-visible`.
 - **Screen reader names:** the pane's `find` doesn't read names from visually hidden text; check the markup (a
   `.screen-reader-text` span inside the button) instead.
-- The pane may be shared with other sessions: a test cookie set elsewhere can change pages for everyone. Check
-  `document.cookie` and which theme folder the stylesheets come from before trusting a check.
+- The pane may be shared with other sessions: a test cookie set elsewhere can change pages for everyone (also the
+  `pbf_switch` cookie: the switch bar shows it). Check `document.cookie` and which theme folder the stylesheets come
+  from before trusting a check.
+- **Every link of the Test Index at once** (status and PHP warnings): list them with
+  `pbf_test_index_url()` in a PHP script and `curl` each; only the 404 page and the empty checkout (redirect) aren't 200.
 
 ## The Customizer
 
