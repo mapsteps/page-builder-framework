@@ -76,6 +76,10 @@ How to use it:
   Tumblr's color, Tumblr the accent). In the "Filled" style the Email icon gets the accent color as its background,
   lighter on hover (it was white on light grey, nearly invisible). Every shape now fades on hover like "Boxed" did
   (0.2s): the "Rounded" shape with the "Filled" style switched its background instantly.
+- **Premium Related Posts** (single posts; its own Layout setting on "Grid", the default; the blog layouts aren't
+  touched): 20px of space between rows that wrap (tablet, phone, or more posts than columns), so they no longer
+  touch; the space below the block is unchanged. A post without a featured image no longer gets an empty
+  image link, and an empty Headline setting no longer prints an empty heading.
 - **Premium's Filter button** (shop, Off Canvas Sidebar): looks like the other shop buttons (bold, 44px high, lighter on
   hover) and follows the Theme Buttons settings (colors, hover colors, corner radius, border). The button's own Font
   and Background Color still win, also on hover (no hover change, as before). It has WooCommerce's `button` class now.

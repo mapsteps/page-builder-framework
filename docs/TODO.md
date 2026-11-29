@@ -17,8 +17,6 @@ WooCommerce plan and the EDD review (their open parts now live here only).
 
 ## 2. Older problems (already in 2.13 / Premium 2.11): after the release, bigger ones first
 
-- **Related Posts** (Premium): no row gap (date seems to belong to the wrong post), empty link without featured image,
-  empty `<h4>` with empty headline.
 - **Divider grid on phones**: page 5px too wide (`.wpbf-grid-divider` pulls 25px, phone padding 20px).
 - **Right-to-left**: blog archive text forced left (Customizer prints `text-align:left` even at default,
   `inc/customizer/styles/blog.php` ~109); select arrow under the text; on phones the whole page is shifted 15px
