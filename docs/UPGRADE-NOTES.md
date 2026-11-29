@@ -9,7 +9,7 @@ How to use it:
 - Add a line the moment such a change is made (who is affected, what they'll see, what they can do).
 - At release: these lines become the release note's heads-up (the user decides how loud), then move under "Released".
 
-## Not released yet (since theme 2.13 and Premium 2.11)
+## Not released yet (since theme 2.13.1 and Premium 2.11)
 
 ### Requirements
 
@@ -51,13 +51,6 @@ How to use it:
   WooCommerce's styles load on every page (WooCommerce's default, so product blocks and shortcodes work anywhere); they
   are about 9 KB (compressed) bigger than 2.13's trimmed copies. Premium's performance setting "Remove WooCommerce
   scripts & styles from non-shop pages" now removes WooCommerce's own stylesheets there too.
-- **Theme Buttons back to how they worked before 2.13**: the Theme Buttons background and hover colors reach primary
-  buttons again ("Read more" set to Button (Primary), EDD's "Browse Downloads"), as a pair with the Theme Buttons
-  text color, until the primary button colors are set. 2.13 kept only the background off them, which gave dark text
-  on the accent color when the Theme Buttons text is dark, and made those rules strong enough to beat a site's or
-  child theme's own button CSS (e.g. a button the site colors green turned the Theme Buttons hover color on hover).
-  Sites on 2.13 that set Theme Buttons colors but not the primary ones see their primary buttons take the Theme
-  Buttons colors again; to keep the accent color there, set the primary button colors.
 - **WooCommerce sale badge**: still green, a darker green (`#15803d`, was `#4fe190`) so its white text is readable,
   and the text is bold. Only the sale badge's own color settings change it (no accent color reaches it, as before). A
   sale badge color saved in the Customizer still applies; the Customizer's default for it is that green too.
@@ -169,3 +162,14 @@ How to use it:
 ## Released
 
 (Moved here at each release, with the version.)
+
+### Theme 2.13.1 (November 30, 2026; hotfix from 2.13, not tagged)
+
+- **Theme Buttons back to how they worked before 2.13**: the Theme Buttons background and hover colors reach primary
+  buttons again ("Read more" set to Button (Primary)), as a pair with the Theme Buttons text color, until the primary
+  button colors are set. 2.13 kept only the background off them, which gave dark text on the accent color when the
+  Theme Buttons text is dark, and made those rules strong enough to beat a site's or child theme's own button CSS
+  (e.g. a button the site colors green turned the Theme Buttons hover color on hover). Sites on 2.13 that set Theme
+  Buttons colors but not the primary ones see their primary buttons take the Theme Buttons colors again; to keep the
+  accent color there, set the primary button colors. (Master has the same change for 2.14; Premium's mini cart
+  Checkout button follows it there, as in Premium 2.11.)

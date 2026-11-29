@@ -31,7 +31,8 @@ after a long review of rushed changes (what went wrong is at the end).
 
 Ask these in order before changing anything:
 
-1. **How was it in the last release?** Check the last release tag (e.g. `git show 2.13:path`). Same as before means it's not a
+1. **How was it in the last release?** Check the last release tag (e.g. `git show 2.13:path`; 2.13.1 has no tag: it's 2.13 with master's Theme Buttons
+   rules, see `UPGRADE-NOTES.md`). Same as before means it's not a
    regression: a change has to earn its place and is a decision for the user, not a fix.
 2. **Is it really broken, or a combination of settings?** The rule everywhere: a part inherits the look it sits in,
    and its own settings change it from there (the sticky header inherits the transparent header, the current page
