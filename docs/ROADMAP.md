@@ -71,3 +71,43 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
   Hover keeps the button's own color. User noticed it November 28, 2026; older than 2.13.
 - Customizer leftovers: the font list is sent 13 times (Customizer page could be half the size); typography select after
   a reset; color fields showing `#000000` for transparent; a few preview-only glitches; small code cleanups.
+
+## Review areas (theme and Premium, WooCommerce and EDD in mind)
+
+The full list of directions to check (user, November 29, 2026). Before the next release, the ones marked **first**;
+the rest when a release touches that area or a user reports something.
+
+1. **Default look** (fresh install, nothing set): every Woo page (shop, category, tag, search, no results, page 2,
+   every product type, cart, checkout, order received, every My Account page), every EDD page, Cart and Checkout
+   blocks vs classic, the unsupported Woo blocks, spacing / font sizes / buttons consistent with normal pages, empty
+   states (empty cart, no orders, no downloads, no products).
+2. **Customizer settings work**: every Woo and EDD setting (theme and Premium) at default and with a test value; the
+   instant preview and after Publish (**first**: the instant preview for Woo settings); edge values (0, huge, empty,
+   no "px"); settings that hide or override each other; old saved settings still give the same result.
+3. **Customizer output**: nothing printed for defaults, no duplicate or dead rules, CSS as a file vs. in the page
+   (**first**), load order (Customizer settings win), cache cleared on update.
+4. **Global settings reach the shop**: colors, buttons, fonts, corner radius, fields, page width, custom breakpoints,
+   sidebars, full width / contained, transparent and sticky header on shop pages.
+5. **Phones and tablets** (**first**): every page from 1. Known: product tabs wrap; the header with both carts (EDD +
+   Woo) wraps. Tables don't run off the screen, tap sizes, menus and cart dropdown by tap.
+6. **Accessibility** (**first**): see "Accessibility baseline" above.
+7. **Interactions**: add to cart (shop, product, Quick View, EDD), remove, quantity, coupon, shipping / payment change,
+   spinners and "added" states alike in Woo and EDD, off canvas filter, infinite scroll, image flip, sale badges.
+8. **Without things**: a site without Premium (**first**), Woo only, EDD only, both, no JavaScript, our Woo styles
+   switched off (`wpbf_woocommerce_scripts` filter).
+9. **Other environments**: right-to-left, long translations, other currencies and price formats, taxes on/off, logged
+   in vs. out.
+10. **Page builders and blocks**: shop pages built with Elementor / Beaver Builder, Woo shortcodes in pages, block
+    editor (its own project).
+11. **Other plugins**: Woo extensions (subscriptions, bookings), payment gateways (Stripe, PayPal fields), EDD add-ons,
+    LifterLMS next to Woo.
+12. **Speed**: only needed files load per page, size of the theme's own styles, layout jumps while loading.
+13. **Future updates**: a short test list to run after each WooCommerce or EDD release.
+14. **Code health**: done November 29, 2026 (coding standard, no PHP warnings or console errors, no unused code).
+15. **Docs and release**: release note (when releasing; the user asks), upgrade note ("shops look a little different"),
+    Customizer settings docs, theme page screenshots.
+16. **Existing sites after the update** (**first**): the WooCommerce redo and the new default colors change how sites
+    look; check a site with older saved settings.
+
+Left from the WooCommerce redo (design pass, the user's): the old smaller checkout headings and the cart totals title
+bar were not brought back.
