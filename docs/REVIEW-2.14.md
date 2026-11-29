@@ -142,5 +142,10 @@ copied. Rules that only repeat WooCommerce's own (out-of-stock color, `--wc-form
 - EDD Downloads archive has no layout settings of its own (Premium leaves downloads out; theme forces price +
   Purchase button). Idea in `ROADMAP.md`.
 - Optional: the same calm read-only look at what's already in 2.13 (Customizer rebuild, settings fixes).
+- Shop page numbers have no settings of their own and the blog's pagination settings don't reach them (as in 2.13):
+  let the blog's settings style the shop's page numbers too? (new feature)
+- LifterLMS integration: the user considers removing it (kept for now; a removal needs an upgrade note).
+- Sample content on pbfredo for checking the blog pagination: 30 posts "Sample post 01–30" in the category "Sample
+  Posts" and a "Sample Posts" item in the main menu. Delete when no longer needed.
 - Release: bump the version to 2.14 (asset URLs still say `?ver=2.13`), release note from `UPGRADE-NOTES.md` when the
   user asks, theme first, then Premium.
