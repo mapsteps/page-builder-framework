@@ -18,21 +18,34 @@ How to use it:
 
 ### Looks different
 
-- **New default colors** (theme and Premium): accent blue `#2563eb` (was `#3ba9d2`), hover `#3b82f6`, brand colors
-  `#1e293b` / `#475569` (darker), base grays `#e2e8f0` / `#f1f5f9` (were `#dedee5` / `#f5f5f7`), status colors green
-  `#15803d`, red `#c62828`, yellow `#a16207`, EDD orange `#c2410c`. Affects every site that never set these colors in the
-  Customizer (most sites): links, buttons, borders, light backgrounds, notices. Keep the old look: set the old values
-  in the Customizer.
+- **New default colors** (theme and Premium): accent blue `#2563eb` (was `#3ba9d2`), hover `#3b82f6` (was `#79c4e0`),
+  brand colors `#1e293b` / `#475569` (were `#3e4349` / `#6d7680`), base grays `#e2e8f0` / `#f1f5f9` (were `#dedee5` /
+  `#f5f5f7`), status colors green `#15803d` (was `#4fe190`), red `#c62828` (was tomato `#ff6347`), yellow `#a16207` (was
+  `#e8bb1a`), info blue = the accent (was `#308ae0`), EDD orange `#c2410c` (was `#ed9c28`, hover `#e59016`; the hover is
+  now the same orange, a bit see-through). Affects every site that never set these colors (most sites): links,
+  buttons, borders, light backgrounds, notices.
+  - Keep the old look: accent and accent hover in the Customizer (Accent Color); base and brand colors only with
+    Premium's global color palette; the status and EDD orange colors have no setting (custom CSS only).
+  - Sites that saved a color exactly at the old default (e.g. by picking it in the Customizer) keep that old value
+    while everything else gets the new colors: links and primary buttons can stay the old blue while borders, notices
+    and other accents turn the new blue. Check the color settings on such sites.
 - **WooCommerce redone**: WooCommerce's own styles load again with a small theme layer on top (the theme's old copies
   of Woo's styles are gone). Every shop looks a little different: shop grid, product page, cart, checkout, My Account,
-  notices, sale badge, tabs, quantity box (44px high). The Cart and Checkout blocks now get the theme's look; other Woo
-  blocks (product grids, mini cart block) keep WooCommerce's own look. Customizer Woo settings still apply.
+  notices, sale badge, tabs, quantity box (44px high). The Cart and Checkout blocks now get the theme's look and follow
+  the Customizer's Theme Buttons (primary) and WooCommerce notice colors; other Woo blocks (product grids, mini cart
+  block) keep WooCommerce's own look. Customizer Woo settings still apply. All Woo buttons, including the review form's
+  Submit and disabled ones like "Update cart", follow the Theme Buttons (primary) settings.
 - **EDD**: the Downloads archive shows each download's price and Purchase button instead of author, date and Read more;
   an empty checkout gets a "Browse Downloads" button; EDD blocks (checkout, login, register) get the theme's fields and
-  square buttons; adding to cart shows the theme's spinner.
+  square buttons (no lift on hover), the theme's gray for borders, and the discount field loses its gray box; adding to
+  cart shows the theme's spinner. Secondary buttons ("Enter a discount code", "Generate Password") follow the
+  Customizer's Theme Buttons settings (colors, border, corner radius). Purchase and other EDD buttons and the price
+  options show the keyboard focus ring. WordPress' Caps Lock warning on EDD's password fields only shows when Caps Lock
+  is on (it showed all the time).
 - **Spinners**: adding to cart (Woo, EDD) and Premium's infinite scroll show the theme's spinner (infinite scroll had
   an animated GIF).
-- **LifterLMS**: notices get their light accent background again.
+- **LifterLMS**: notices outside the page content get their light accent background again (it printed invalid CSS);
+  inside posts and pages they stay white, as before.
 - **Premium**: Hamburger Icon Size `16px` and the sticky Logo Area Background `#f5f5f7` now apply when set to exactly
   those values (they were skipped); the mini cart's Checkout button keeps the primary button colors when a Theme Button
   color is set.

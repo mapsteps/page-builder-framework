@@ -76,6 +76,44 @@ wpbf_css( '.woocommerce-info, .woocommerce-message, .woocommerce-error', array( 
 wpbf_css( '.woocommerce-info, .woocommerce-message, .woocommerce-error', array( 'color' => '{woocommerce_notice_text_color}' ), array( 'when' => 'woocommerce_notice_text_color' ) );
 
 /*
+ * Cart and Checkout blocks: the same notice and button settings. The theme's block stylesheet prints at the end of the
+ * page (after this CSS), so these selectors start with "body" to be one step more specific than its rules.
+ *
+ * @param string $wpbf_part The selector inside the cart and checkout blocks.
+ *
+ * @return string Both blocks' selectors.
+ */
+$wpbf_woo_block = function ( $wpbf_part ) {
+	return 'body .wp-block-woocommerce-cart ' . $wpbf_part . ', body .wp-block-woocommerce-checkout ' . $wpbf_part;
+};
+
+foreach ( array( 'page_accent_color', 'woocommerce_info_notice_color' ) as $wpbf_option ) {
+	wpbf_css( $wpbf_woo_block( '.wc-block-components-notice-banner' ) . ', ' . $wpbf_woo_block( '.wc-block-components-notice-banner.is-info' ), array( 'border-top-color' => '{' . $wpbf_option . '}' ), array( 'when' => $wpbf_option ) );
+	wpbf_css( $wpbf_woo_block( '.wc-block-components-notice-banner > svg' ) . ', ' . $wpbf_woo_block( '.wc-block-components-notice-banner.is-info > svg' ), array( 'background-color' => '{' . $wpbf_option . '}' ), array( 'when' => $wpbf_option ) );
+}
+
+foreach ( array(
+	'message' => 'is-success',
+	'error'   => 'is-error',
+) as $wpbf_notice => $wpbf_block_notice ) {
+
+	$wpbf_color = wpbf_css_saved_mod( 'woocommerce_' . $wpbf_notice . '_notice_color' );
+
+	if ( ! $wpbf_color ) {
+		continue;
+	}
+
+	echo $wpbf_woo_block( '.wc-block-components-notice-banner.' . $wpbf_block_notice ) . ' {border-top-color: ' . esc_attr( $wpbf_color ) . ';}'; // phpcs:ignore WordPress.Security.EscapeOutput -- Fixed selector, escaped color.
+	echo $wpbf_woo_block( '.wc-block-components-notice-banner.' . $wpbf_block_notice . ' > svg' ) . ' {background-color: ' . esc_attr( $wpbf_color ) . ';}'; // phpcs:ignore WordPress.Security.EscapeOutput -- Fixed selector, escaped color.
+
+}
+
+$wpbf_woo_block_notices = $wpbf_woo_block( '.wc-block-components-notice-banner' ) . ', ' . $wpbf_woo_block( '.wc-block-components-notice-banner.is-info' ) . ', ' . $wpbf_woo_block( '.wc-block-components-notice-banner.is-success' ) . ', ' . $wpbf_woo_block( '.wc-block-components-notice-banner.is-error' ) . ', ' . $wpbf_woo_block( '.wc-block-components-notice-banner.is-warning' );
+
+wpbf_css( $wpbf_woo_block_notices, array( 'background-color' => '{woocommerce_notice_bg_color}' ), array( 'when' => 'woocommerce_notice_bg_color' ) );
+wpbf_css( $wpbf_woo_block_notices, array( 'color' => '{woocommerce_notice_text_color}' ), array( 'when' => 'woocommerce_notice_text_color' ) );
+
+/*
  * Cart menu item count: its own color, else the menu's font color, else the accent color (mobile: its own color, the
  * desktop count color, the mobile menu's font color, the menu's font color, the accent color). Written from the last
  * fallback to the first, so the first one that's set comes last and wins.
@@ -104,8 +142,8 @@ foreach ( $wpbf_woo_count_colors as $wpbf_selector => $wpbf_count ) {
 }
 
 // Theme buttons on WooCommerce buttons: border (only with a border width).
-$wpbf_woo_buttons       = '.woocommerce a.button, .woocommerce button.button, .woocommerce a.button.alt, .woocommerce button.button.alt';
-$wpbf_woo_buttons_hover = '.woocommerce a.button:hover, .woocommerce button.button:hover, .woocommerce a.button.alt:hover, .woocommerce button.button.alt:hover';
+$wpbf_woo_buttons       = '.woocommerce a.button, .woocommerce button.button, .woocommerce input.button, .woocommerce #respond input#submit, .woocommerce a.button.alt, .woocommerce button.button.alt, .woocommerce input.button.alt';
+$wpbf_woo_buttons_hover = '.woocommerce a.button:hover, .woocommerce button.button:hover, .woocommerce input.button:hover, .woocommerce #respond input#submit:hover, .woocommerce a.button.alt:hover, .woocommerce button.button.alt:hover, .woocommerce input.button.alt:hover';
 
 wpbf_css(
 	$wpbf_woo_buttons,
@@ -119,14 +157,46 @@ wpbf_css(
 
 wpbf_css( $wpbf_woo_buttons_hover, array( 'border-color' => '{button_primary_border_color_alt}' ), array( 'when' => 'button_border_width' ) );
 
-// Theme buttons: shape and colors (disabled buttons keep them on hover).
-$wpbf_woo_buttons_all = $wpbf_woo_buttons . ', .woocommerce a.button.alt.disabled, .woocommerce a.button.alt:disabled, .woocommerce a.button.alt:disabled[disabled], .woocommerce a.button.alt.disabled:hover, .woocommerce a.button.alt:disabled:hover, .woocommerce a.button.alt:disabled[disabled]:hover, .woocommerce button.button.alt.disabled, .woocommerce button.button.alt:disabled, .woocommerce button.button.alt:disabled[disabled], .woocommerce button.button.alt.disabled:hover, .woocommerce button.button.alt:disabled:hover, .woocommerce button.button.alt:disabled[disabled]:hover';
+// Theme buttons: shape and colors. Disabled buttons (the stylesheet gives them the default colors, as specific as
+// these) keep them, also on hover.
+$wpbf_woo_buttons_disabled = array();
+
+foreach ( array( 'a.button', 'button.button', 'input.button', 'a.button.alt', 'button.button.alt', 'input.button.alt' ) as $wpbf_woo_button ) {
+	foreach ( array( '.disabled', ':disabled', ':disabled[disabled]' ) as $wpbf_woo_state ) {
+		$wpbf_woo_buttons_disabled[] = '.woocommerce ' . $wpbf_woo_button . $wpbf_woo_state;
+		$wpbf_woo_buttons_disabled[] = '.woocommerce ' . $wpbf_woo_button . $wpbf_woo_state . ':hover';
+	}
+}
+
+$wpbf_woo_buttons_all = $wpbf_woo_buttons . ', ' . implode( ', ', $wpbf_woo_buttons_disabled );
 
 wpbf_css( $wpbf_woo_buttons_all, array( 'border-radius' => '{button_border_radius}px' ), array( 'when' => 'button_border_radius' ) );
 wpbf_css( $wpbf_woo_buttons_all, array( 'background' => '{button_primary_bg_color}' ), array( 'when' => 'button_primary_bg_color' ) );
 wpbf_css( $wpbf_woo_buttons_all, array( 'color' => '{button_primary_text_color}' ), array( 'when' => 'button_primary_text_color' ) );
 wpbf_css( $wpbf_woo_buttons_hover, array( 'background' => '{button_primary_bg_color_alt}' ), array( 'when' => 'button_primary_bg_color_alt' ) );
 wpbf_css( $wpbf_woo_buttons_hover, array( 'color' => '{button_primary_text_color_alt}' ), array( 'when' => 'button_primary_text_color_alt' ) );
+
+// Theme buttons on the Cart and Checkout blocks' buttons (hover includes focus, as the block stylesheet does).
+$wpbf_woo_block_buttons       = $wpbf_woo_block( '.wc-block-components-button:not(.is-link)' );
+$wpbf_woo_block_buttons_hover = $wpbf_woo_block( '.wc-block-components-button:not(.is-link):hover' ) . ', ' . $wpbf_woo_block( '.wc-block-components-button:not(.is-link):focus' );
+$wpbf_woo_block_buttons_all   = $wpbf_woo_block_buttons . ', ' . $wpbf_woo_block( '.wc-block-components-button:not(.is-link):disabled' ) . ', ' . $wpbf_woo_block( '.wc-block-components-button:not(.is-link):disabled:hover' );
+
+wpbf_css(
+	$wpbf_woo_block_buttons,
+	array(
+		'border-width' => '{button_border_width}px',
+		'border-style' => 'solid',
+		'border-color' => '{button_primary_border_color}',
+	),
+	array( 'when' => 'button_border_width' )
+);
+
+wpbf_css( $wpbf_woo_block_buttons_hover, array( 'border-color' => '{button_primary_border_color_alt}' ), array( 'when' => 'button_border_width' ) );
+wpbf_css( $wpbf_woo_block_buttons_all, array( 'border-radius' => '{button_border_radius}px' ), array( 'when' => 'button_border_radius' ) );
+wpbf_css( $wpbf_woo_block_buttons_all, array( 'background-color' => '{button_primary_bg_color}' ), array( 'when' => 'button_primary_bg_color' ) );
+wpbf_css( $wpbf_woo_block_buttons_all, array( 'color' => '{button_primary_text_color}' ), array( 'when' => 'button_primary_text_color' ) );
+wpbf_css( $wpbf_woo_block_buttons_hover, array( 'background-color' => '{button_primary_bg_color_alt}' ), array( 'when' => 'button_primary_bg_color_alt' ) );
+wpbf_css( $wpbf_woo_block_buttons_hover, array( 'color' => '{button_primary_text_color_alt}' ), array( 'when' => 'button_primary_text_color_alt' ) );
 
 // Shop loop.
 

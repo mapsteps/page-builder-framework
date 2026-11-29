@@ -111,13 +111,16 @@ p.demo_store {
 			}
 		}
 
-		// Disabled buttons keep their color on hover.
+		// Disabled buttons keep their color on hover, and their size: Woo's disabled rule is more specific than the
+		// padding above and makes them smaller ("Update cart" next to "Apply coupon").
 		&.disabled,
 		&:disabled,
 		&:disabled[disabled],
 		&.alt.disabled,
 		&.alt:disabled,
 		&.alt:disabled[disabled] {
+			padding: 14px 16px;
+
 			&,
 			&:hover {
 				background-color: $accent-color;
