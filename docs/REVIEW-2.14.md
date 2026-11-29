@@ -149,4 +149,11 @@ copied. Rules that only repeat WooCommerce's own (out-of-stock color, `--wc-form
 - Sample content on pbfredo for checking the blog pagination: 30 posts "Sample post 01–30" in the category "Sample
   Posts" and a "Sample Posts" item in the main menu. Delete when no longer needed.
 - Release: bump the version to 2.14 (asset URLs still say `?ver=2.13`), release note from `UPGRADE-NOTES.md` when the
-  user asks, theme first, then Premium.
+  user asks, theme first, then Premium. **Not yet: the user decides when.**
+- Release checks, done November 29, 2026: Premium's "Remove WooCommerce scripts & styles from non-shop pages" (Woo's
+  styles and our layer gone off shop pages, kept on shop pages, header cart unchanged; Woo's own scripts were never
+  part of it); new Premium on theme 2.13 (works, no errors, 2.13's look); Customizer live preview (Theme Buttons reach
+  Woo buttons and the Filter button, sale badge color, footer Headline Color on block widget headings). Found and fixed
+  on the way: the sale badge's Customizer default was still blue.
+- Decided with the user: release 2.14 without the older problems in section 2; do them afterwards, the bigger ones
+  first.
