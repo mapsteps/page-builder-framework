@@ -1,5 +1,7 @@
 # Page Builder Framework: Customizer settings audit (November 19, 2026)
 
+> **Record of past work.** Its open items were moved to the theme's `docs/TODO.md` (November 29, 2026), the one to-do list; how we work is in `docs/PLAYBOOK.md`. Kept for the details and reasons.
+
 Does each theme setting do what its label says? Checked on pbf.local with Premium 2.11 active, theme branch `redo`
 (= `master`). Nothing fixed, nothing committed.
 

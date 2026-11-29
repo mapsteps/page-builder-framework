@@ -1,5 +1,7 @@
 # Easy Digital Downloads: review
 
+> **Record of past work.** Its open items were moved to the theme's `docs/TODO.md` (November 29, 2026), the one to-do list; how we work is in `docs/PLAYBOOK.md`. Kept for the details and reasons.
+
 November 28, 2026. Theme 2.13 and Premium 2.11 with EDD Pro 3.3.5 on pbfredo.local (a test copy, not the live site).
 Checked: the Downloads archive, single downloads (one price, several prices, free), the purchase buttons, EDD's block
 checkout (fields, notices, discount, remove, empty cart, a test purchase), receipt, confirmation and order history, the

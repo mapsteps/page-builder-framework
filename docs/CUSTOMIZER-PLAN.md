@@ -1,5 +1,7 @@
 # Customizer rebuild plan
 
+> **Record of past work.** Its open items were moved to the theme's `docs/TODO.md` (November 29, 2026), the one to-do list; how we work is in `docs/PLAYBOOK.md`. Kept for the details and reasons.
+
 Goal: rebuild the Customizer engine and its controls once, properly, so it never needs another pass. Based on a full read of the engine core, all controls and the Kirki layer (November 18, 2026); every point below was checked in the code.
 
 **Status: done** (steps 1–9, November 18–19, 2026). Summary at the end of step 9; everything left open is collected under "For later" at the end.

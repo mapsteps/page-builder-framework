@@ -1,5 +1,7 @@
 # WooCommerce: new styling approach
 
+> **Record of past work.** Its open items were moved to the theme's `docs/TODO.md` (November 29, 2026), the one to-do list; how we work is in `docs/PLAYBOOK.md`. Kept for the details and reasons.
+
 Started November 28, 2026. Block editor is a separate integration and stays out of this.
 
 ## Today
