@@ -114,7 +114,8 @@ the rest when a release touches that area or a user reports something.
 6. **Accessibility** (**first**): see "Accessibility baseline" above.
 7. **Interactions**: add to cart (shop, product, Quick View, EDD), remove, quantity, coupon, shipping / payment change,
    spinners and "added" states alike in Woo and EDD, off canvas filter, infinite scroll, image flip, sale badges.
-8. **Without things**: a site without Premium (**first**), Woo only, EDD only, both, no JavaScript, our Woo styles
+8. **Without things**: a site without Premium (**first**; the free theme as such. Not: Premium switched off with its
+   settings saved, decided not to handle), Woo only, EDD only, both, no JavaScript, our Woo styles
    switched off (`wpbf_woocommerce_scripts` filter).
 9. **Other environments**: right-to-left, long translations, other currencies and price formats, taxes on/off, logged
    in vs. out.
