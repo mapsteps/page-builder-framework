@@ -27,11 +27,14 @@ How to use it:
   buttons, borders, light backgrounds, notices. Three lines that had their own fixed gray `#d9d9e0` now use the border
   color too: the product page's summary separator, the top line of the Modern tabs, and the grid divider on
   right-to-left sites.
-  - Keep the old look: accent and accent hover in the Customizer (Accent Color); base and brand colors only with
-    Premium's global color palette; the status and EDD orange colors have no setting (custom CSS only).
+  - Keep the old look: links and the theme's own primary buttons with the Customizer's Accent Color (Typography →
+    Text); shop buttons with Theme Buttons (Primary); the accent everywhere else (notices, borders, shop details) and
+    the base and brand colors only with Premium's Theme Colors; the status and EDD orange colors have no setting
+    (custom CSS only).
   - Sites that saved a color exactly at the old default (e.g. by picking it in the Customizer) keep that old value
-    while everything else gets the new colors: links and primary buttons can stay the old blue while borders, notices
-    and other accents turn the new blue. Check the color settings on such sites.
+    while everything else gets the new colors: links and the theme's own primary buttons can stay the old blue while
+    borders, notices and other accents turn the new blue (shop buttons too, unless Theme Buttons (Primary) colors are
+    set). Check the color settings on such sites.
   - With Premium's global color palette changed, a color saved exactly at the old default (e.g. a footer background
     `#f5f5f7`) now prints that old value instead of following the palette. The reverse too: a color saved as the new
     default now follows the palette.
@@ -41,11 +44,12 @@ How to use it:
   received, widgets, price filter); the rest is WooCommerce's own look, so shops still look a little different
   (spacing, small details). Required checkout fields show the red asterisk again, and WooCommerce's "(optional)" on the
   others. The checkout's "Additional information" heading is now as small as "Billing details". Changed on purpose:
-  notices, sale badge, quantity box (44px high). The Cart and Checkout blocks now get the theme's look and follow
+  notices, quantity box (44px high). The Cart and Checkout blocks now get the theme's look and follow
   the Customizer's Theme Buttons (primary) and WooCommerce notice colors; other Woo blocks (product grids, mini cart
   block) keep WooCommerce's own look. Customizer Woo settings still apply. All Woo buttons, including the review form's
   Submit and disabled ones like "Update cart", follow the Theme Buttons (primary) settings.
-- **WooCommerce sale badge**: the accent color (blue by default) instead of green, and it follows the Accent Color. A
+- **WooCommerce sale badge**: still green, a darker green (`#15803d`, was `#4fe190`) so its white text is readable,
+  and the text is bold. Only the sale badge's own color settings change it (no accent color reaches it, as before). A
   sale badge color saved in the Customizer still applies.
 - **Contact Form 7**: error and "sent" messages use the new red and green.
 - **EDD**: the Downloads archive shows each download's price and Purchase button instead of author, date and Read more;

@@ -717,8 +717,8 @@ p.demo_store {
 }
 
 /**
- * Sale badge: as the Customizer's defaults (round, outside the picture, top left, accent color).
- * The Customizer's sale badge settings change it from there. Its side is written as start/end of the reading direction,
+ * Sale badge: as the Customizer's defaults (round, outside the picture, top left), green as in 2.13 (the theme's
+ * readable green). No accent color reaches it: only the Customizer's sale badge settings change it. Its side is written as start/end of the reading direction,
  * so right-to-left sites get it top right without an extra rule (as WooCommerce's own right-to-left styles do).
  */
 .woocommerce span.onsale,
@@ -737,7 +737,7 @@ p.demo_store {
 	font-weight: 700;
 	line-height: 50px;
 	text-align: center;
-	background-color: $accent-color;
+	background-color: $green;
 	color: #fff;
 	overflow: hidden;
 	z-index: 9;

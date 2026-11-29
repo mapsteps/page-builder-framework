@@ -54,13 +54,10 @@ combinations, inline and file, old/new Premium). All pushed (theme 2d442fb0, Pre
 
 ## 1. Decisions for the user (ask one at a time)
 
-1. **Accent Color and the shop**: the sale badge, WooCommerce buttons, price filter, notices and everything else on
-   `var(--accent-color)` follow Premium's global accent color, not the theme's Customizer "Accent Color"
-   (`page_accent_color` only prints rules for `a`, `.bypostauthor`, `.wpbf-button-primary`). Option: the Accent Color
-   also sets `--accent-color` (then everything follows it; bigger change), or keep it and correct the notes.
-   **The upgrade notes are wrong on this until decided**: "WooCommerce sale badge … follows the Accent Color" (true
-   only for Premium's global accent) and "links and primary buttons can stay the old blue" (only the theme's own
-   buttons, not Woo/EDD's).
+1. ~~**Accent Color and the shop**~~ **Decided**: kept as in 2.13, on purpose. The theme's Accent Color (Typography →
+   Text) is for text (links, the theme's own primary buttons); everything on `var(--accent-color)` follows Premium's
+   global Theme Colors (a Premium feature); shop buttons follow the free Theme Buttons (Primary). The sale badge went
+   back to green (the theme's readable `$green`), changed only by its own settings. Upgrade notes corrected.
 2. **WooCommerce's own CSS on every page** (~+10 KB gzipped on non-shop pages; 2.13 loaded the theme's copies). Accept
    (Woo's default; Premium's "Remove WooCommerce scripts & styles" option removes it outside shop pages) and say so in
    the notes, or load it only on shop pages.
