@@ -19,7 +19,10 @@ WooCommerce plan and the EDD review (their open parts now live here only).
 
 - **Right-to-left** (full pass November 30, 2026: every Test Index entry with `rtl` at 1400/768/375, menus, cart
   drop-downs, Quick View, Filter, off-canvas opened, Theme Settings and Customizer; screenshots and method in the
-  session notes). Ready to plan fixes. The theme's `rtl.scss` is unchanged since 2.13 and Premium 2.11 had no RTL
+  session notes). **Kept, fixed later** (the user's decision, November 30, 2026: not now, more important work first).
+  Plan when it's time: one batch (the grid mirror rules, the gaps on the wrong side, Premium's first RTL stylesheet,
+  the one-offs), the three decisions below first; long term, start/end CSS and the grid redo remove most causes.
+  The theme's `rtl.scss` is unchanged since 2.13 and Premium 2.11 had no RTL
   file either, so all of this is old unless marked *new*. Root cause of most: left/right CSS with no mirror.
   - *Broken for every RTL site (default look):*
     1. Sideways scrolling on nearly every page at tablet and phone (138 of 141 pages): the grid's gutters are
@@ -180,7 +183,8 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
 - Front-end scripts and stylesheets, speed (only needed files per page, size, layout jumps).
 - **Block editor**: its own project (`inc/integration/gutenberg/`, `css/block-editor-styles.css`), incl. its hard-coded
   fallbacks for Premium's typography options and the block editor buttons vs the Accent Color. Untouched until its turn.
-- **Grid system redo** (after the cleanup; the user's plan): the theme's grid classes (`.wpbf-grid`, `wpbf-1-*`,
+- **Grid system redo** (after the cleanup; the user's plan; build it with start/end so right-to-left needs no mirror
+  rules, see the Right-to-left item): the theme's grid classes (`.wpbf-grid`, `wpbf-1-*`,
   gutters, divider) rebuilt on flexbox properly (floats and negative margins today). Child themes and site content use
   these classes, so existing sites first. Fold in: the divider grid makes phones 5px too wide (`.wpbf-grid-divider`
   pulls 25px, phone side space 20px).
@@ -226,6 +230,9 @@ upgrade note, and theme and Premium then require each other's 3.0. Before removi
 ## Decided (don't reopen)
 
 Rules decided for good (Accent Color, Premium switched off) are in `PLAYBOOK.md` section 2. Single items:
+
+- Right-to-left stays supported (not dropped): removing it would make existing right-to-left sites worse, since
+  WordPress flips the direction anyway. Fixes are on the list (section 2), not urgent.
 
 - The sale badge is green (`$green`) and only its own settings change it.
 - WooCommerce's own styles load on every page (as 2.13's copies did); Premium's option removes them off shop pages.
