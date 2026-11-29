@@ -74,7 +74,8 @@ How to use it:
   with a Headline Color set see a change.
 - **Premium social icons**: in the "Brand" style Dribbble is pink again and Tumblr gets its dark blue (Dribbble showed
   Tumblr's color, Tumblr the accent). In the "Filled" style the Email icon gets the accent color as its background,
-  lighter on hover (it was white on light grey, nearly invisible).
+  lighter on hover (it was white on light grey, nearly invisible). Every shape now fades on hover like "Boxed" did
+  (0.2s): the "Rounded" shape with the "Filled" style switched its background instantly.
 - **Premium's Filter button** (shop, Off Canvas Sidebar): looks like the other shop buttons (bold, 44px high, lighter on
   hover) and follows the Theme Buttons settings (colors, hover colors, corner radius, border). The button's own Font
   and Background Color still win, also on hover (no hover change, as before). It has WooCommerce's `button` class now.
