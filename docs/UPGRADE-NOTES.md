@@ -33,6 +33,13 @@ How to use it:
 - **Spinners**: adding to cart (Woo, EDD) and Premium's infinite scroll show the theme's spinner (infinite scroll had
   an animated GIF).
 - **LifterLMS**: notices get their light accent background again.
+- **Form fields and buttons** (theme): "button" and "reset" form buttons look like the theme's buttons (were the
+  browser's gray boxes) and follow the Customizer's Theme Buttons settings; disabled ones are faded. Submit buttons show
+  the keyboard focus ring like the theme's buttons. Date, time, month and week fields, the color picker, the file field
+  and fieldsets get the theme's field look. Checkboxes, radio buttons, sliders and progress bars use the accent color
+  (only noticeable with a custom accent color). A list-style select (multiple choice) has no dropdown arrow anymore.
+  The loading spinner on a regular (gray) theme button is visible now (it was white on gray).
+- **WooCommerce category tiles**: the product count "(14)" is plain text instead of highlighted yellow.
 - **Premium**: Hamburger Icon Size `16px` and the sticky Logo Area Background `#f5f5f7` now apply when set to exactly
   those values (they were skipped); the mini cart's Checkout button keeps the primary button colors when a Theme Button
   color is set.

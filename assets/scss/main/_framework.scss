@@ -104,14 +104,14 @@
 }
 
 /* Buttons */
-.wpbf-button, input[type="submit"] {
+// Form buttons (submit, button, reset) look like the theme's buttons.
+.wpbf-button, input[type="submit"], input[type="button"], input[type="reset"] {
 	position: relative;
 	-webkit-appearance: none;
 	text-align: center;
 	padding: 14px 16px;
 	background: $base-color;
 	color: $brand-color-alt;
-	outline: 0;
 	border: none;
 	display: inline-block; // For fallback.
 	display: inline-flex;
@@ -123,9 +123,15 @@
 	font-weight: 700;
 }
 
-.wpbf-button:hover, input[type="submit"]:hover {
+.wpbf-button:hover, input[type="submit"]:hover, input[type="button"]:hover, input[type="reset"]:hover {
 	background: $base-color;
 	color: $brand-color-alt;
+}
+
+// Disabled form buttons: faded, not clickable.
+.wpbf-button:disabled, input[type="submit"]:disabled, input[type="button"]:disabled, input[type="reset"]:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
 }
 
 // Button modifier (primary)
@@ -154,9 +160,14 @@
 	width: 100%;
 }
 
+// Loading: the text and icon hide, the spinner takes the button's text color (so it shows on every button).
 .wpbf-button.is-loading {
-	color: transparent !important;
+	-webkit-text-fill-color: transparent;
 	pointer-events: none;
+}
+
+.wpbf-button.is-loading > * {
+	visibility: hidden;
 }
 
 .wpbf-button.is-loading::after {
@@ -165,10 +176,8 @@
 	width: 1em;
 	display: block;
 	height: 1em;
-	border: 2px solid #dbdbdb;
-	/* border: 2px solid $accent-color; */
-	border-color: transparent transparent #fff #fff !important;
-	/* border-color: transparent transparent $accent-color $accent-color !important; */
+	border: 2px solid;
+	border-color: transparent transparent currentColor currentColor !important;
 	border-radius: 290486px;
 	-webkit-animation: loadingSpinAround 0.5s infinite linear;
 	animation: loadingSpinAround 0.5s infinite linear;
@@ -180,6 +189,14 @@ input[type="radio"] {
 	cursor: pointer;
 }
 
+// Checkboxes, radio buttons, sliders and progress bars in the accent color.
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"],
+progress {
+	accent-color: $accent-color;
+}
+
 textarea,
 select,
 input[type="text"],
@@ -189,7 +206,12 @@ input[type="url"],
 input[type="search"],
 input[type="tel"],
 input[type="number"],
-input[type="datetime"] {
+input[type="datetime"],
+input[type="datetime-local"],
+input[type="date"],
+input[type="time"],
+input[type="month"],
+input[type="week"] {
 	-webkit-appearance: none;
 	width: 100%;
 	background: #fff;
@@ -228,6 +250,66 @@ select {
 	background-position: right 20px center;
 	background-repeat: no-repeat;
 	background-size: 10px auto;
+}
+
+// Date and time fields: no extra inner space, so they're as tall as the other fields.
+input::-webkit-datetime-edit,
+input::-webkit-datetime-edit-fields-wrapper {
+	padding: 0;
+	line-height: 1;
+}
+
+input::-webkit-calendar-picker-indicator {
+	margin: 0;
+	padding: 0;
+	cursor: pointer;
+}
+
+// A list (multiple select) has no dropdown arrow.
+select[multiple],
+select[size]:not([size="1"]) {
+	background-image: none;
+	line-height: $base-lineheight;
+}
+
+// Color picker and file field: the same frame as the other fields.
+input[type="color"] {
+	-webkit-appearance: none;
+	width: 60px;
+	height: 44px;
+	padding: 4px;
+	background: #fff;
+	border: 1px solid $base-color;
+	cursor: pointer;
+}
+
+input[type="file"] {
+	max-width: 100%;
+	font-size: $small-fontsize;
+}
+
+input[type="file"]::file-selector-button {
+	margin-right: $margin-small;
+	padding: 10px 12px;
+	background: $base-color;
+	color: $brand-color-alt;
+	border: none;
+	font-weight: 700;
+	cursor: pointer;
+	@include transition(all 0.2s);
+}
+
+// Fieldset: a frame in the fields' border color.
+fieldset {
+	margin: 0 0 $margin;
+	padding: $padding;
+	border: 1px solid $base-color;
+}
+
+legend {
+	padding: 0 $padding-small;
+	font-weight: 700;
+	color: $brand-color;
 }
 
 /* Notices */

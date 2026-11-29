@@ -569,6 +569,12 @@ p.demo_store {
 	}
 }
 
+// Category tiles: the product count "(14)" is plain text, not highlighted yellow (the browser's look for <mark>).
+.woocommerce-loop-category__title mark.count {
+	background: none;
+	color: inherit;
+}
+
 // Product loop: picture, "Out of stock" label, category line.
 .woocommerce ul.products li.product {
 	.wpbf-woo-loop-thumbnail-wrapper {
