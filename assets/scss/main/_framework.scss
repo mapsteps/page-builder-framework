@@ -105,7 +105,10 @@
 
 /* Buttons */
 // Form buttons (submit, button, reset) look like the theme's buttons.
-.wpbf-button, input[type="submit"], input[type="button"], input[type="reset"] {
+.wpbf-button,
+input[type="submit"],
+input[type="button"],
+input[type="reset"] {
 	position: relative;
 	-webkit-appearance: none;
 	text-align: center;
@@ -123,13 +126,19 @@
 	font-weight: 700;
 }
 
-.wpbf-button:hover, input[type="submit"]:hover, input[type="button"]:hover, input[type="reset"]:hover {
+.wpbf-button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover,
+input[type="reset"]:hover {
 	background: $base-color;
 	color: $brand-color-alt;
 }
 
 // Disabled form buttons: faded, not clickable.
-.wpbf-button:disabled, input[type="submit"]:disabled, input[type="button"]:disabled, input[type="reset"]:disabled {
+.wpbf-button:disabled,
+input[type="submit"]:disabled,
+input[type="button"]:disabled,
+input[type="reset"]:disabled {
 	opacity: 0.5;
 	cursor: not-allowed;
 }
@@ -272,20 +281,21 @@ select[size]:not([size="1"]) {
 	line-height: $base-lineheight;
 }
 
-// Color picker and file field: the same frame as the other fields.
+// Color picker: the same frame and height as the other fields (their 13px inner space and 1px border around one
+// line of text), so it grows with the field font size like they do.
 input[type="color"] {
 	-webkit-appearance: none;
-	width: 60px;
-	height: 44px;
+	width: calc(2em + 28px);
+	height: calc(1em + 28px);
 	padding: 4px;
 	background: #fff;
 	border: 1px solid $base-color;
 	cursor: pointer;
 }
 
+// File field: its button looks like a small theme button (the Customizer's Theme Buttons settings apply too).
 input[type="file"] {
 	max-width: 100%;
-	font-size: $small-fontsize;
 }
 
 input[type="file"]::file-selector-button {
@@ -304,6 +314,11 @@ fieldset {
 	margin: 0 0 $margin;
 	padding: $padding;
 	border: 1px solid $base-color;
+}
+
+// The last item's own space below would add to the padding: even space at top and bottom.
+fieldset > :last-child {
+	margin-bottom: 0;
 }
 
 legend {

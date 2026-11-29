@@ -258,6 +258,37 @@ wpbf_css(
 	)
 );
 
+// Theme buttons: the file field's button. Its own blocks: a browser that doesn't know ::file-selector-button would
+// skip a whole block, so it isn't added to the lists above.
+wpbf_css(
+	'input[type="file"]::file-selector-button',
+	array(
+		'border-width' => '{button_border_width}px',
+		'border-style' => 'solid',
+		'border-color' => '{button_border_color}',
+	),
+	array( 'when' => 'button_border_width' )
+);
+
+wpbf_css( 'input[type="file"]::file-selector-button:hover', array( 'border-color' => '{button_border_color_alt}' ), array( 'when' => 'button_border_width' ) );
+
+wpbf_css(
+	'input[type="file"]::file-selector-button',
+	array(
+		'border-radius' => '{button_border_radius}px',
+		'background'    => '{button_bg_color}',
+		'color'         => '{button_text_color}',
+	)
+);
+
+wpbf_css(
+	'input[type="file"]::file-selector-button:hover',
+	array(
+		'background' => '{button_bg_color_alt}',
+		'color'      => '{button_text_color_alt}',
+	)
+);
+
 // Block editor buttons. Gutenberg sets the hover text color to white, so a custom color is repeated for hover.
 wpbf_css( '.wp-block-button__link:not(.has-text-color)', array( 'color' => '{button_primary_text_color}' ) );
 wpbf_css( '.wp-block-button__link:not(.has-text-color):hover', array( 'color' => '{button_primary_text_color}' ) );

@@ -35,9 +35,11 @@ How to use it:
 - **LifterLMS**: notices get their light accent background again.
 - **Form fields and buttons** (theme): "button" and "reset" form buttons look like the theme's buttons (were the
   browser's gray boxes) and follow the Customizer's Theme Buttons settings; disabled ones are faded. Submit buttons show
-  the keyboard focus ring like the theme's buttons. Date, time, month and week fields, the color picker, the file field
-  and fieldsets get the theme's field look. Checkboxes, radio buttons, sliders and progress bars use the accent color
-  (only noticeable with a custom accent color). A list-style select (multiple choice) has no dropdown arrow anymore.
+  the keyboard focus ring like the theme's buttons. Date, time, month and week fields, the color picker and fieldsets
+  get the theme's field look; the file field's button looks like a small theme button (Theme Buttons settings apply).
+  Checkboxes, radio buttons, sliders and progress bars use the theme's accent color instead of the browser's blue (a
+  slightly different blue on every site; Premium's global accent color when set, not the Customizer's link "Accent
+  Color"). A list-style select (multiple choice) has no dropdown arrow anymore.
   The loading spinner on a regular (gray) theme button is visible now (it was white on gray).
 - **WooCommerce category tiles**: the product count "(14)" is plain text instead of highlighted yellow.
 - **Premium**: Hamburger Icon Size `16px` and the sticky Logo Area Background `#f5f5f7` now apply when set to exactly
