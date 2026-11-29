@@ -56,6 +56,8 @@ Everything is marked with `_pbf_test` (post meta) so the script finds and update
   footer, sidebar left / right, transparent header, comments, split into pages), a page three levels deep, Premium
   shortcodes, Premium Custom Sections (with its own child page for the header and footer replacements).
 - Premium Custom Sections: five in hooks and two replacing header and footer, each shown on its test page only.
+- The main menu ("Main Menu", the one in the main menu location) is rebuilt every run: Blog, Pages, Shop, EDD and
+  Test Index, every test page sorted under them. The menu itself stays, so its location doesn't change.
 - Menus: "Test menu (all features)" (4 levels, descriptions, a long label, a 4-column mega menu with an image) and
   "Test small menu" (pre-header and footer). Not assigned: the `menus` and `test-menu` switches put them in place.
 - Widgets in every widget area that was empty (shop, product, Filter sidebar, EDD, LifterLMS, footer columns 2–5).

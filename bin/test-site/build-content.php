@@ -879,5 +879,293 @@ pbf_post(
 );
 pbf_log( 'Test Index: ' . home_url( '/test-index/' ) );
 
+/*
+ * 12. The main menu ("Main Menu", in the main menu location): every part of the test site, sorted by area.
+ *     Rebuilt on every run; the menu itself (and so its location) stays the same.
+ */
+
+/**
+ * Add a menu tree: array( title, url, children? ).
+ *
+ * @param int   $menu      The menu.
+ * @param array $tree      The items.
+ * @param int   $parent_id The parent item.
+ */
+function pbf_menu_tree( $menu, $tree, $parent_id = 0 ) {
+
+	foreach ( $tree as $node ) {
+		$id = pbf_menu_item( $menu, $node[0], $node[1], $parent_id );
+		if ( ! empty( $node[2] ) ) {
+			pbf_menu_tree( $menu, $node[2], $id );
+		}
+	}
+
+}
+
+/**
+ * The URL of marked test content.
+ *
+ * @param string $key The marker.
+ *
+ * @return string The URL.
+ */
+function pbf_url( $key ) {
+
+	$id = pbf_find( $key, array_values( get_post_types() ) );
+
+	return $id ? get_permalink( $id ) : home_url( '/' );
+
+}
+
+/**
+ * The URL of a product or download by its slug.
+ *
+ * @param string $slug      The slug.
+ * @param string $post_type The post type.
+ *
+ * @return string The URL.
+ */
+function pbf_slug_url( $slug, $post_type ) {
+
+	$post = get_page_by_path( $slug, OBJECT, $post_type );
+
+	return $post ? get_permalink( $post ) : home_url( '/' );
+
+}
+
+$order     = function_exists( 'wc_get_orders' ) ? wc_get_orders(
+	array(
+		'type'  => 'shop_order',
+		'limit' => 1,
+	)
+) : array();
+$shop_cats = array();
+foreach ( get_terms(
+	array(
+		'taxonomy'   => 'product_cat',
+		'parent'     => 0,
+		'hide_empty' => true,
+	)
+) as $term ) {
+	$children = array();
+	foreach ( get_terms(
+		array(
+			'taxonomy'   => 'product_cat',
+			'parent'     => $term->term_id,
+			'hide_empty' => true,
+		)
+	) as $child ) {
+		$children[] = array( $child->name, get_term_link( $child ) );
+	}
+	$shop_cats[] = array( $term->name, get_term_link( $term ), $children );
+}
+$edd_cats = array();
+foreach ( array( 'graphics', 'guides', 'plugins', 'themes' ) as $slug ) {
+	$term = get_term_by( 'slug', $slug, 'download_category' );
+	if ( $term ) {
+		$edd_cats[] = array( $term->name, get_term_link( $term ) );
+	}
+}
+
+$main_menu = pbf_menu( 'main-menu', 'Main Menu' );
+
+pbf_menu_tree(
+	$main_menu,
+	array(
+		array(
+			'Blog',
+			$home . 'blog/',
+			array(
+				array(
+					'Archives',
+					'#',
+					array(
+						array( 'Category (with description)', get_category_link( $cat_sample ) ),
+						array( 'Nested category', get_category_link( $cat_child ) ),
+						array( 'Tag', get_tag_link( get_term_by( 'slug', 'design', 'post_tag' ) ) ),
+						array( 'Author (with bio)', get_author_posts_url( $author_id ) ),
+						array( 'Month', get_month_link( (int) gmdate( 'Y' ), (int) gmdate( 'm' ) ) ),
+						array( 'Search results', $home . '?s=sample' ),
+						array( 'Search: no results', $home . '?s=nothingfoundhere' ),
+						array( '404 page', $home . 'this-page-does-not-exist/' ),
+					),
+				),
+				array(
+					'Posts',
+					'#',
+					array(
+						array( 'Sticky', pbf_url( 'post-sticky' ) ),
+						array( 'Password-protected (test)', pbf_url( 'post-password' ) ),
+						array( 'Split into pages', pbf_url( 'post-paged' ) ),
+						array( 'Very long title', pbf_url( 'post-long' ) ),
+						array( 'By the second author', pbf_url( 'post-author' ) ),
+						array( 'Hand-written excerpt', pbf_url( 'post-excerpt' ) ),
+						array( 'Without image', pbf_url( 'post-no-image' ) ),
+						array( 'Long discussion', pbf_url( 'post-comments' ) ),
+						array( 'Comments closed', pbf_url( 'post-closed' ) ),
+					),
+				),
+			),
+		),
+		array(
+			'Pages',
+			get_permalink( $parent_page ),
+			array(
+				array( 'Elements (front page)', $home ),
+				array(
+					'Page options',
+					'#',
+					array(
+						array( 'Full width', pbf_url( 'page-full-width' ) ),
+						array( 'Contained', pbf_url( 'page-contained' ) ),
+						array( 'Custom width', pbf_url( 'page-custom-width' ) ),
+						array( 'Without title', pbf_url( 'page-no-title' ) ),
+						array( 'Without header and footer', pbf_url( 'page-no-header' ) ),
+						array( 'Sidebar left', pbf_url( 'page-sidebar-left' ) ),
+						array( 'Sidebar right', pbf_url( 'page-sidebar-right' ) ),
+						array( 'With comments', pbf_url( 'page-comments' ) ),
+						array( 'Split into pages', pbf_url( 'page-paged' ) ),
+						array( 'Three levels deep', pbf_url( 'page-grandchild' ) ),
+					),
+				),
+				array(
+					'Premium',
+					'#',
+					array(
+						array( 'Transparent header', pbf_url( 'page-transparent' ) ),
+						array( 'Shortcodes', pbf_url( 'page-shortcodes' ) ),
+						array( 'Custom Sections', pbf_url( 'page-sections' ) ),
+						array( 'Custom header and footer', pbf_url( 'page-section-header' ) ),
+					),
+				),
+				array(
+					'LifterLMS',
+					'#',
+					array(
+						array( 'Course catalog', $home . 'courses/' ),
+						array( 'Course', pbf_url( 'llms-course' ) ),
+						array( 'Lesson', pbf_url( 'llms-lesson-1' ) ),
+						array( 'Lesson with quiz', pbf_url( 'llms-lesson-2' ) ),
+						array( 'Membership', pbf_url( 'llms-membership' ) ),
+					),
+				),
+			),
+		),
+		array(
+			'Shop',
+			$home . 'shop/',
+			array(
+				array( 'Categories', '#', $shop_cats ),
+				array(
+					'Shop pages',
+					'#',
+					array(
+						array( 'Page 2', $home . 'shop/page/2/' ),
+						array( 'Sorted by price', $home . 'shop/?orderby=price' ),
+						array( 'Filtered by price ($10–$20)', $home . 'shop/?min_price=10&max_price=20' ),
+						array( 'Tag: Gift Ideas', $home . 'product-tag/gift-ideas/' ),
+						array( 'Search: hoodie', $home . '?s=hoodie&post_type=product' ),
+						array( 'Search: no results', $home . '?s=zzzz&post_type=product' ),
+					),
+				),
+				array(
+					'Products',
+					'#',
+					array(
+						array( 'Simple (Cap)', pbf_slug_url( 'cap', 'product' ) ),
+						array( 'On sale (Belt)', pbf_slug_url( 'belt', 'product' ) ),
+						array( 'Out of stock (Beanie with Logo)', pbf_slug_url( 'beanie-with-logo', 'product' ) ),
+						array( 'Downloadable, with reviews (Album)', pbf_slug_url( 'album', 'product' ) ),
+						array( 'Variable (V-Neck T-Shirt)', pbf_slug_url( 'v-neck-t-shirt', 'product' ) ),
+						array( 'Variable, out of stock, upsells (Hoodie)', pbf_slug_url( 'hoodie', 'product' ) ),
+						array( 'Grouped (Logo Collection)', pbf_slug_url( 'logo-collection', 'product' ) ),
+						array( 'External (WordPress Pennant)', pbf_slug_url( 'wordpress-pennant', 'product' ) ),
+					),
+				),
+				array(
+					'Cart and checkout',
+					'#',
+					array_filter(
+						array(
+							array( 'Cart (blocks)', $home . 'cart/' ),
+							array( 'Cart (classic)', $home . 'classic-cart/' ),
+							array( 'Checkout (blocks)', $home . 'checkout/' ),
+							array( 'Checkout (classic)', $home . 'classic-checkout/' ),
+							$order ? array( 'Order received', $order[0]->get_checkout_order_received_url() ) : null,
+							array( 'Woo blocks', $home . 'woo-blocks/' ),
+						)
+					),
+				),
+				array(
+					'My Account',
+					$home . 'my-account/',
+					array_filter(
+						array(
+							array( 'Dashboard', $home . 'my-account/' ),
+							array( 'Orders', $home . 'my-account/orders/' ),
+							$order ? array( 'View order', $order[0]->get_view_order_url() ) : null,
+							array( 'Downloads', $home . 'my-account/downloads/' ),
+							array( 'Addresses', $home . 'my-account/edit-address/' ),
+							array( 'Billing address', $home . 'my-account/edit-address/billing/' ),
+							array( 'Account details', $home . 'my-account/edit-account/' ),
+							array( 'Lost password (logged out)', $home . 'my-account/lost-password/' ),
+						)
+					),
+				),
+			),
+		),
+		array(
+			'EDD',
+			$home . 'downloads/',
+			array(
+				array( 'Categories', '#', $edd_cats ),
+				array(
+					'Downloads',
+					'#',
+					array(
+						array( 'Several prices (Plugin License)', pbf_slug_url( 'plugin-license', 'download' ) ),
+						array( 'Icon Pack', pbf_slug_url( 'icon-pack', 'download' ) ),
+						array( 'Starter Theme Kit', pbf_slug_url( 'starter-theme-kit', 'download' ) ),
+						array( 'Free (Free Checklist)', pbf_slug_url( 'free-checklist', 'download' ) ),
+					),
+				),
+				array(
+					'Checkout',
+					$home . 'checkout-2/',
+					array(
+						array( 'Checkout', $home . 'checkout-2/' ),
+						array( 'Confirmation', $home . 'checkout-2/confirmation/' ),
+						array( 'Receipt', $home . 'checkout-2/receipt/' ),
+						array( 'Transaction failed', $home . 'checkout-2/transaction-failed/' ),
+					),
+				),
+				array(
+					'Account',
+					'#',
+					array(
+						array( 'Login', $home . 'login/' ),
+						array( 'Register', $home . 'register/' ),
+						array( 'Profile', $home . 'profile/' ),
+						array( 'Order history', $home . 'checkout-2/order-history/' ),
+						array( 'Download history', $home . 'download-history/' ),
+					),
+				),
+				array(
+					'Blocks and shortcodes',
+					'#',
+					array(
+						array( 'Downloads grid (block)', $home . 'downloads-grid/' ),
+						array( 'Downloads grid (shortcode)', $home . 'downloads-list/' ),
+						array( 'Buy buttons', $home . 'buy-buttons/' ),
+						array( 'Cart widgets', $home . 'cart-widgets/' ),
+					),
+				),
+			),
+		),
+		array( 'Test Index', pbf_url( 'page-test-index' ) ),
+	)
+);
+pbf_log( 'Main menu: rebuilt (Blog, Pages, Shop, EDD, Test Index).' );
+
 flush_rewrite_rules();
 pbf_log( 'Done.' );

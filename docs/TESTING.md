@@ -44,8 +44,11 @@ Go through the list, check what the change can reach, and say what was and wasn'
     Check payments and Cash on delivery on.
   - EDD: 4 downloads, test mode, `/downloads/`, `/buy-buttons/` (shortcodes), its own login page.
   - LifterLMS: a course, two lessons, a quiz, a membership.
-  - Main menu (saved): Shop (with sub menus), Downloads, Sample Posts. No menu in the mobile, pre-header and footer
-    locations: the `menus` switch fills them, `test-menu` puts the full test menu (with mega menu) in place.
+  - Main menu ("Main Menu", rebuilt by the content script): Blog (archives, special posts), Pages (Elements, page
+    options, Premium, LifterLMS), Shop (categories, shop pages, product types, cart and checkout, My Account), EDD
+    (categories, downloads, checkout, account, blocks), Test Index. No menu in the mobile, pre-header and footer
+    locations: the `menus` switch fills them (phone = the main menu), `test-menu` puts the feature test menu (4
+    levels, descriptions, mega menu) in place.
 - **To make the content again** (e.g. on a fresh site): `bin/test-site/README.md`.
 - Adding to the cart for a check is fine; empty it again afterwards (the remove links on `/classic-cart/`).
 - The admin isn't logged in in the browser pane. For the Customizer, ask the user to log in there (never type

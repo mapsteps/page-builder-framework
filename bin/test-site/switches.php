@@ -161,9 +161,9 @@ function pbf_test_switches() {
 
 		'Menu' => array(
 			'menus' => array(
-				'label' => 'Every menu place filled: phone, pre-header and footer menus',
+				'label' => 'Every menu place filled: phone (the main menu), pre-header and footer menus',
 				'menus' => array(
-					'mobile_menu'           => 'test-menu',
+					'mobile_menu'           => 'main-menu',
 					'pre_header_menu'       => 'test-small-menu',
 					'pre_header_menu_right' => 'test-small-menu',
 					'footer_menu'           => 'test-small-menu',
