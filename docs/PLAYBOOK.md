@@ -40,6 +40,10 @@ Ask these in order before changing anything:
 4. **Who notices the change?** Sites that never set anything, sites with saved values, sites without Premium,
    right-to-left sites, translated sites. Name them in the plan.
 5. **Is it worth the complexity?** Prefer leaving a carefully built part alone over a fix that adds a special case.
+6. **Has the whole area been looked at lately?** For an area nobody has checked in a long time (right-to-left, a
+   plugin integration, a page type), a to-do line is only a hint: do the full pass first (every page, width and
+   state, `TESTING.md`), show the whole list, and only then plan fixes. Don't fix the three known items and leave the
+   rest unseen.
 
 Decided for good (don't bring back):
 
@@ -155,3 +159,4 @@ without Premium, right-to-left, …): go through it for every change and name wh
 - Premium's frozen copy for old themes was edited with new behavior → read the file's header first (section 3).
 - A version number was written into a comment → version numbers are the user's, everywhere.
 - Rules and to-dos were spread over five files and went stale → one playbook, one to-do list.
+- Right-to-left fixes were planned from three old to-do notes without looking at the rest → section 2, question 6.
