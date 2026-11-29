@@ -44,6 +44,10 @@ old themes stays out of it. Order:
 
 ## 1. Release 2.14 (when the user says)
 
+- Before the release (agreed November 30, 2026): a regression pass, every Test Index entry with 2.14 and a 2.13 copy
+  side by side (`TESTING.md`, older theme release), each difference either in `UPGRADE-NOTES.md` or fixed; and the
+  user's own look at the WooCommerce and EDD redo (the biggest change in 2.14, so far only checked by sessions).
+  Then release, then "Start here: the CSS foundation" (not mixed into 2.14).
 - Version bump (asset URLs still say `?ver=2.13`; Premium warns until the theme says 2.14), release note from
   `UPGRADE-NOTES.md` when the user asks, then `RELEASE.md` step by step. Theme first, then Premium.
 - Release checks done November 29, 2026 (not needed again unless code changes): Premium's "Remove WooCommerce scripts
