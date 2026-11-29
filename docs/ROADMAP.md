@@ -32,8 +32,8 @@ everything still open, in order:
 1. ~~**Your decisions**~~ All done: Accent Color and the shop (kept as in 2.13; sale badge green again); WooCommerce's
    CSS on every page (accepted, noted); cart menu items (stay as in 2.11); EDD notices (kept as in 2.13); Premium's
    Filter button (now like the other shop buttons).
-2. **Older problems** found by the browser pass (already in 2.13), most important first: Premium
-   footer widgets, Related Posts, and more (see `REVIEW-2.14.md`).
+2. **Older problems** found by the browser pass (already in 2.13), most important first: Related
+   Posts, the divider grid on phones, right-to-left details, and more (see `REVIEW-2.14.md`).
 3. **Accessibility baseline** (below) and **typed-in / copied sizes** with the spacing and type system (below).
 
 Done: code review of everything after 2.13 and its fixes; browser pass of every area (7 sessions); 2.13's WooCommerce

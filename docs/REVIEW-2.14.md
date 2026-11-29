@@ -87,9 +87,8 @@ Most important first.
   Width (Mobile)" (free) and Premium's cart text/amount options cover it.
 - ~~**Blog pagination**~~ **Decided: works as designed.** A light Font Color without the Active colors leaves the
   current page light on light grey; the Active colors (current page) change it, as with the sticky header.
-- **Premium widget footer**: ~~headings ignore "Headline Color" for block widgets~~ (fixed: also headings in
-  `.widget_block`; an editor color still wins); social icons:
-  Email invisible in "Filled", Dribbble shows Tumblr's color (duplicate rule) (`_content.scss` ~222/230).
+- ~~**Premium widget footer**~~ **Fixed**: Headline Color reaches block widget headings (an editor color still wins);
+  social icons: filled Email on the accent color, Brand style's Tumblr rule was misnamed Dribbble.
 - **Related Posts** (Premium): no row gap (date seems to belong to the wrong post), empty link without featured image,
   empty `<h4>` with empty headline.
 - **Divider grid on phones**: page 5px too wide (`.wpbf-grid-divider` pulls 25px, phone padding 20px).

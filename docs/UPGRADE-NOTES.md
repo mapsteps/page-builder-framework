@@ -72,6 +72,9 @@ How to use it:
 - **Premium widget footer, Headline Color**: now also colors headings in block widgets (Heading blocks, which have no
   widget title), not only classic widget titles. A heading with its own color from the editor keeps it. Only sites
   with a Headline Color set see a change.
+- **Premium social icons**: in the "Brand" style Dribbble is pink again and Tumblr gets its dark blue (Dribbble showed
+  Tumblr's color, Tumblr the accent). In the "Filled" style the Email icon gets the accent color as its background,
+  lighter on hover (it was white on light grey, nearly invisible).
 - **Premium's Filter button** (shop, Off Canvas Sidebar): looks like the other shop buttons (bold, 44px high, lighter on
   hover) and follows the Theme Buttons settings (colors, hover colors, corner radius, border). The button's own Font
   and Background Color still win, also on hover (no hover change, as before). It has WooCommerce's `button` class now.
