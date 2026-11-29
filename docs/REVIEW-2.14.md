@@ -85,7 +85,8 @@ Most important first.
   menu toggles named "%s sub menu" after their item.
 - ~~**Phone header**~~ **Decided: site setup.** "Cart $0.00" can push the hamburger to a new line; "Logo Container
   Width (Mobile)" (free) and Premium's cart text/amount options cover it.
-- **Blog pagination**: with Customizer "Font Color" set, the current page is unreadable (`inc/customizer/styles/blog.php` ~22).
+- ~~**Blog pagination**~~ **Decided: works as designed.** A light Font Color without the Active colors leaves the
+  current page light on light grey; the Active colors (current page) change it, as with the sticky header.
 - **Premium widget footer**: headings ignore "Headline Color" for block widgets (`h2.wp-block-heading`); social icons:
   Email invisible in "Filled", Dribbble shows Tumblr's color (duplicate rule) (`_content.scss` ~222/230).
 - **Related Posts** (Premium): no row gap (date seems to belong to the wrong post), empty link without featured image,
