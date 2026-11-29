@@ -106,6 +106,9 @@ How to use it:
 - **Cart menu item tooltip** (WooCommerce, EDD): no "Shopping Cart" tooltip on hover. The `wpbf_woo_menu_item_title`
   and `wpbf_edd_menu_item_title` filters now set the link's name for screen readers, before the count (an empty value
   leaves only the count). The count reads "1 item in cart" / "2 items in cart": new texts, English until translated.
+- **Mobile menu, screen readers** (no visible change): the hamburger points to the mobile menu it opens (it pointed to
+  the desktop menu), and each sub menu arrow is named after its menu item ("Shop sub menu" instead of "Menu Toggle",
+  also in the off-canvas desktop menus): a new text, English until translated.
 - **Texts changed with filters** now pass through `wp_kses_post()`: SVG icons, form fields and scripts in them are
   removed (plain text, links, `<span>`, `<i>`, `<strong>` still work). Filters: `wpbf_mobile_menu_text`,
   `wpbf_article_meta_separator`, `wpbf_404_headline`, `wpbf_404_text`, `wpbf_no_post_headline`,

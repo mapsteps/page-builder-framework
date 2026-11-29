@@ -1501,17 +1501,21 @@ function wpbf_mobile_sub_menu_indicators( $item_output, $item, $depth, $args ) {
 
 		if ( isset( $item->classes ) && in_array( 'menu-item-has-children', $item->classes, true ) ) {
 
+			// Named after its menu item, so each toggle says which sub menu it opens.
+			/* translators: %s: Menu item title. */
+			$toggle_label = esc_html( sprintf( __( '%s sub menu', 'page-builder-framework' ), wp_strip_all_tags( $item->title ) ) );
+
 			if ( wpbf_svg_enabled() ) {
 
 				$item_output .=
 				'<button class="wpbf-submenu-toggle" aria-expanded="false">
-					<span class="screen-reader-text">' . __( 'Menu Toggle', 'page-builder-framework' ) . '</span>
+					<span class="screen-reader-text">' . $toggle_label . '</span>
 					' . wpbf_svg( 'arrow-down' ) . wpbf_svg( 'arrow-up' ) . '
 				</button>';
 
 			} else {
 
-				$item_output .= '<button class="wpbf-submenu-toggle" aria-expanded="false"><span class="screen-reader-text">' . __( 'Menu Toggle', 'page-builder-framework' ) . '</span><i class="wpbff wpbff-arrow-down" aria-hidden="true"></i></button>';
+				$item_output .= '<button class="wpbf-submenu-toggle" aria-expanded="false"><span class="screen-reader-text">' . $toggle_label . '</span><i class="wpbff wpbff-arrow-down" aria-hidden="true"></i></button>';
 
 			}
 

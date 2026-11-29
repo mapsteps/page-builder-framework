@@ -81,8 +81,8 @@ Most important first.
   alone. Checked: external (goes to the other shop), simple, grouped, variable (request and error notice).
 - ~~**Search form button without a name**~~ **Fixed**: the icon-font button has the hidden "Search" text the SVG
   version has (no visible change).
-- **Mobile menu toggles**: `aria-controls="navigation"` should be `mobile-navigation` (three mobile menu templates);
-  every sub-menu toggle is called "Menu Toggle".
+- ~~**Mobile menu toggles**~~ **Fixed**: `aria-controls="mobile-navigation"` in the three mobile menu templates; sub
+  menu toggles named "%s sub menu" after their item.
 - **Phone header**: WooCommerce cart item with "Cart $0.00" pushes the hamburger to a third line (Premium shows text
   and amount also in the mobile header).
 - **Blog pagination**: with Customizer "Font Color" set, the current page is unreadable (`inc/customizer/styles/blog.php` ~22).
