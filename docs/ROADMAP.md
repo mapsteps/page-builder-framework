@@ -18,6 +18,25 @@ Last updated: November 29, 2026.
 - **Foundation** (November 29, 2026): one coding standard for theme and Premium (`composer lint`, must pass before
   committing), PHP 7.4+ for both, one build command each (`pnpm build`), setup notes (`readme.md`, Premium
   `README.md`), release checklist (`RELEASE.md`). WooCommerce redone on Woo's own styles (`WOOCOMMERCE-PLAN.md`).
+- **Review of everything after 2.13** (November 29, 2026, theme and Premium, read only, then fixed one by one): five
+  things that could break sites fixed at the root (WooCommerce price sizes, the theme's Woo stylesheet loading as in
+  2.13, Premium on an older theme only warns and keeps the theme's colors, Premium's "remove WooCommerce styles" option,
+  Premium's breakpoint hints), small leftovers cleaned up, `UPGRADE-NOTES.md` complete. Rules for stylesheet changes:
+  `STYLING-RULES.md` (ask first, show before committing).
+
+## Next: before releasing 2.14
+
+1. **Browser pass, one area per session**: shop, product page, cart and checkout, EDD, header and menus, blog. Findings
+   listed first, nothing changed without your yes; accessibility points go with their area (Quick View's link acts as
+   a button but Space doesn't open it, no focus trap in Quick View and the Filter sidebar, the infinite scroll
+   "Loading" announcement). Also click through the rebuilt scripts once: mobile menu, sub-menus by keyboard, search
+   item, quick edit, notices.
+2. **Your decisions**: should the EDD Downloads archive keep its own layout settings (it now always shows price and
+   Purchase button)? Should plain notices after a failed Ajax add to cart stop looking like errors?
+3. **Typed-in and copied sizes** (WooCommerce 44px and paddings, the disabled-button padding, EDD block paddings, EDD's
+   orange, the info blue as a copy of the accent, the sub-menu separator gray, LifterLMS' typed default): fixed with the
+   spacing and type system below, not one by one.
+4. **Optional**: the same calm read-only look at what's already in 2.13 (the Customizer rebuild and settings fixes).
 
 ## 1. Customizer control styling (done)
 
