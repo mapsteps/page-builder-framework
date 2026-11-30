@@ -8,6 +8,30 @@ have been fixed since.
 Collected November 29, 2026 from the 2.14 review, the roadmap, the Customizer plan, both settings audits, the
 WooCommerce plan and the EDD review (their open parts now live here only).
 
+## Direction: the framework Claude builds WordPress sites on (the user's decision, November 30, 2026)
+
+The new main selling point: PBF as the solid, repeatable base for building WordPress sites with Claude, with a
+carefully made skill so Claude knows exactly how to code on it. Everything below is measured against it, the CSS
+foundation first.
+
+- **Order:** release 2.14 → the CSS foundation (designed with "Claude builds on this" as the yardstick) → the skill
+  (written against the new foundation) → the website story.
+- **The skill:** the theme's building blocks (hooks, template parts, grid and helper classes, CSS variables, per-page
+  options), recipes (child theme, custom header/footer via hooks, WooCommerce/EDD shops, Premium when present), the
+  rules (never edit the parent theme, use the variables and grid, no new sizes) and how to verify (Test Index style:
+  every page type, phone, right-to-left). Make the skill the product, not just the theme. Open: free vs Premium parts,
+  how it reaches users.
+- **Code, not the block editor:** child theme, hooks, CSS variables; no `theme.json` (the user's decision). The theme
+  keeps styling post content written in the editor.
+- **Premium:** shifts from "settings" to "pro building blocks plus the skill" (mega menu, off-canvas, Quick View, shop
+  features, Custom Sections: tested parts Claude builds on instead of reinventing).
+- **Marketing:** keep "page builder friendly" (true, and existing customers stay) next to "built for AI", e.g. "the
+  fast, lean base for your WordPress sites: by hand, with a page builder, or with AI". Market: freelancers and agencies
+  building with Claude; edge = speed, depth (skill and verification), showing it.
+- **Website (its own project, `D:\MapSteps\Claude\PBF-SITE-PLAYBOOK.md`; once foundation and skill exist):** show,
+  don't tell: an uncut video of Claude building a site on PBF, before/after with the few lines Claude wrote, real
+  example sites with their prompts, a clear "Get the skill" button, and why it's reliable (the checks) in plain words.
+
 ## Start here: the CSS foundation (the user's decision, November 30, 2026)
 
 The starting point for everything that follows: improve the theme's CSS framework first, so later fixes disappear
