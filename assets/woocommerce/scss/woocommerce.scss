@@ -131,6 +131,12 @@ p.demo_store {
 	width: 50%;
 }
 
+// Room between the quantity and the "Add to cart" button (Woo: 4px). At the end, so right-to-left sites (Woo's RTL
+// stylesheet puts its 4px on the left) get it on the right side too. As strong as Woo's own rule, which it replaces.
+.woocommerce div.product form.cart div.quantity {
+	margin-inline-end: $margin-small;
+}
+
 // Price filter widget: accent handles and range on a light grey track (Woo's track is dark purple).
 .woocommerce .widget_price_filter .ui-slider .ui-slider-handle,
 .woocommerce .widget_price_filter .ui-slider .ui-slider-range {

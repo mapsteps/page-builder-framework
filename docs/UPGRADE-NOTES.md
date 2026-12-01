@@ -57,6 +57,8 @@ How to use it:
   middle of the card, it has 10px to the part below (was 20px).
 - **WooCommerce variable products**: the option labels ("Color", "Size") sit on white instead of a light grey box.
   Selects, label position and row height are as in 2.13.
+- **WooCommerce "Add to cart" on product pages and Quick View**: 10px from the quantity box (WooCommerce: 4px; 2.13
+  looked like about 13px because its +/- box was nudged sideways).
 - **WooCommerce sale badge**: still green, a darker green (`#15803d`, was `#4fe190`) so its white text is readable,
   and the text is bold. Only the sale badge's own color settings change it (no accent color reaches it, as before). A
   sale badge color saved in the Customizer still applies; the Customizer's default for it is that green too.
