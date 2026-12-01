@@ -80,6 +80,20 @@ old themes stays out of it. Order:
   - *Seen on the way, not a regression:* with Premium's new EDD "cart amount" on (saved on this test site), the
     header shows "$0.00 -": at 768 and 375 the header grows to two or three lines, and at desktop the opened menu
     search drops under the header over the logo. Only sites that switch it on.
+- **Update order checked (December 2, 2026):** theme 2.14 with Premium 2.11, 2.10.5 and 2.10 (theme first); themes
+  2.13.1, 2.12.2 and 2.12.1 with Premium master (Premium first); Woo, EDD, both, LifterLMS, none. No PHP errors from
+  the mix, saved settings win everywhere, with theme 2.14 the Customizer CSS prints once and last, Premium's "please
+  update the theme" warning shows on the older themes. Nothing broken; to decide (notes: "update-order-2.14.md"):
+  - Theme first: the site keeps the **old colors** until Premium is updated (Premium 2.11 and older print their own
+    copy of the color settings with the old defaults), then switches to the new ones. Not in `UPGRADE-NOTES.md`.
+  - Theme first: hovering an **out-of-stock product** shows old Premium's Quick View bar on top of the "Out of
+    stock" label, which 2.14 moved to the bottom of the picture (texts overlap). Until Premium is updated.
+  - Premium first with a **custom breakpoint**: the shop's phone layout (cart table etc.) switches at 768px instead
+    of the custom one on 2.12.1 and 2.12.2 too, not only 2.13 as the upgrade note says; on 2.12.1 that also
+    contradicts the warning's "Your site keeps its current design". Looks fine, just a different width.
+  - Premium's frozen copy for old themes (`inc/customizer/legacy/styles.php`) isn't frozen: its "skip the default"
+    colors were changed to the new defaults. Almost no visible effect (only a color saved exactly at the new default
+    stops printing on themes before 2.12.2).
 - Version bump (asset URLs still say `?ver=2.13`; Premium warns until the theme says 2.14), release note from
   `UPGRADE-NOTES.md` when the user asks, then `RELEASE.md` step by step. Theme first, then Premium.
 - Release checks done November 29, 2026 (not needed again unless code changes): Premium's "Remove WooCommerce scripts
