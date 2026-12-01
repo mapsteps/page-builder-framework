@@ -46,8 +46,10 @@ How to use it:
   others. The checkout's "Additional information" heading is now as small as "Billing details". Changed on purpose:
   notices, quantity box (44px high). The login form (My Account, checkout) uses WooCommerce's own layout inside the box:
   "Log in" beside "Remember me" (2.13: "Remember me" above the button), and a show-password eye in the password field.
-  The Cart and Checkout blocks now get the theme's look and follow
-  the Customizer's Theme Buttons (primary) and WooCommerce notice colors; other Woo blocks (product grids, mini cart
+  The shop's "Out of stock" label sits at the bottom of the picture (2.13: top left, half under the sale badge). The
+  Cart and Checkout blocks now get the theme's look and follow the Customizer's Theme Buttons (primary) and WooCommerce
+  notice colors, and on pages without sidebar they're as wide as the content (they reached 75px past it on each side);
+  other Woo blocks (product grids, mini cart
   block) keep WooCommerce's own look. Customizer Woo settings still apply. All Woo buttons, including the review form's
   Submit and disabled ones like "Update cart", follow the Theme Buttons (primary) settings, and show a dotted keyboard
   focus ring (2.13: none). Like 2.13's copies,

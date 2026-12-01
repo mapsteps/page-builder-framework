@@ -75,11 +75,8 @@ old themes stays out of it. Order:
 - **Regression pass done (December 1, 2026):** all 128 Test Index entries at 1400, 768 and 375, 2.13.1 + Premium 2.11
   vs master, plus opened menus, cart drop-downs, Quick View, Filter, off-canvas, phone menus, cart and checkout with
   items, focus rings (visitors' view, logged out). Method and screenshots: session notes ("regression-pass-2.14.md").
-  Everything else that differs is in `UPGRADE-NOTES.md`. Left to decide or fix:
-  - *Changed on purpose, missing from the upgrade notes:*
-    4. Shop "Out of stock" label: moved from the top left of the picture (half under the sale badge) to the bottom.
-    5. Cart and Checkout blocks on pages without sidebar: no longer 75px wider than the content on each side
-       (`woocommerce-blocks.scss`, "keep them in line with the page").
+  Everything that differs is fixed or in `UPGRADE-NOTES.md` (fixed December 1, 2026: shop excerpt spacing, variations
+  table, product tabs, sub-category indent; quantity gap 10px; notes for the rest).
   - *Seen on the way, not a regression:* with Premium's new EDD "cart amount" on (saved on this test site), the
     header shows "$0.00 -": at 768 and 375 the header grows to two or three lines, and at desktop the opened menu
     search drops under the header over the logo. Only sites that switch it on.
