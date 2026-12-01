@@ -77,9 +77,6 @@ old themes stays out of it. Order:
   items, focus rings (visitors' view, logged out). Method and screenshots: session notes ("regression-pass-2.14.md").
   Everything else that differs is in `UPGRADE-NOTES.md`. Left to decide or fix:
   - *Regressions (worse than 2.13):*
-    2. Variable product (`/product/hoodie/`): the variations table's last row is about 33px taller with empty space,
-       the labels sit at the top and their grey cell hangs below the select. Cause: WooCommerce's own rules (cells
-       `vertical-align: top`, full-width select, so the hidden "Clear" link wraps to its own line); 2.13 had `middle`.
     3. Product tabs: 5px white gaps between the tabs (2.13: touching), inactive tab text in Woo's grey `#515151`. The
        upgrade note says tabs keep 2.13's look. Cause: Woo's `ul.tabs li` (inline-block, margin) not reset by the layer.
   - *Changed on purpose, missing from the upgrade notes:*

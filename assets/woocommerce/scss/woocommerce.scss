@@ -118,6 +118,19 @@ p.demo_store {
 	color: var(--wc-red);
 }
 
+// Variations (a variable product's options): labels in the middle of their row and on white (the theme's table rule
+// would make them grey). The selects as wide as in 2.13, so Woo's hidden "Clear" link fits beside the last one instead
+// of making its row taller. As strong as WooCommerce's own rules, which they replace.
+.woocommerce div.product form.cart .variations td,
+.woocommerce div.product form.cart .variations th {
+	vertical-align: middle;
+	background: transparent;
+}
+
+.woocommerce div.product form.cart .variations select {
+	width: 50%;
+}
+
 // Price filter widget: accent handles and range on a light grey track (Woo's track is dark purple).
 .woocommerce .widget_price_filter .ui-slider .ui-slider-handle,
 .woocommerce .widget_price_filter .ui-slider .ui-slider-range {

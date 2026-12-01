@@ -55,6 +55,8 @@ How to use it:
   at the end of the card. Below the button it looks as in 2.13; at the end of the card it no longer adds 20px, so a
   card with an excerpt sits as close to the next product as one without (mostly noticed on phones). Placed in the
   middle of the card, it has 10px to the part below (was 20px).
+- **WooCommerce variable products**: the option labels ("Color", "Size") sit on white instead of a light grey box.
+  Selects, label position and row height are as in 2.13.
 - **WooCommerce sale badge**: still green, a darker green (`#15803d`, was `#4fe190`) so its white text is readable,
   and the text is bold. Only the sale badge's own color settings change it (no accent color reaches it, as before). A
   sale badge color saved in the Customizer still applies; the Customizer's default for it is that green too.
