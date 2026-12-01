@@ -77,9 +77,6 @@ old themes stays out of it. Order:
   items, focus rings (visitors' view, logged out). Method and screenshots: session notes ("regression-pass-2.14.md").
   Everything else that differs is in `UPGRADE-NOTES.md`. Left to decide or fix:
   - *Regressions (worse than 2.13):*
-    1. Shop with the excerpt shown (`shop-all-parts`): the excerpt touches the "Add to cart" button (2.13: 10px
-       between). Cause: 2.13's `.woocommerce ul.products li.product .button { margin: 10px 0 }` was dropped in the redo;
-       Woo only sets a top margin.
     2. Variable product (`/product/hoodie/`): the variations table's last row is about 33px taller with empty space,
        the labels sit at the top and their grey cell hangs below the select. Cause: WooCommerce's own rules (cells
        `vertical-align: top`, full-width select, so the hidden "Clear" link wraps to its own line); 2.13 had `middle`.

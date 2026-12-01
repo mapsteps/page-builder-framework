@@ -922,4 +922,14 @@ p.demo_store {
 		color: $brand-color;
 		opacity: 0.5;
 	}
+
+	// The excerpt can sit anywhere in the card (the Customizer sets the order): space on both sides, none at the end.
+	.wpbf-woo-loop-excerpt {
+		margin: $margin-small 0;
+
+		&:last-child,
+		p:last-child {
+			margin-bottom: 0;
+		}
+	}
 }

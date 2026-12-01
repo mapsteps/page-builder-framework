@@ -51,6 +51,10 @@ How to use it:
   WooCommerce's styles load on every page (WooCommerce's default, so product blocks and shortcodes work anywhere); they
   are about 9 KB (compressed) bigger than 2.13's trimmed copies. Premium's performance setting "Remove WooCommerce
   scripts & styles from non-shop pages" now removes WooCommerce's own stylesheets there too.
+- **WooCommerce shop excerpt** (only shops that show it, Customizer "Shop" content): 10px above and below it, none
+  at the end of the card. Below the button it looks as in 2.13; at the end of the card it no longer adds 20px, so a
+  card with an excerpt sits as close to the next product as one without (mostly noticed on phones). Placed in the
+  middle of the card, it has 10px to the part below (was 20px).
 - **WooCommerce sale badge**: still green, a darker green (`#15803d`, was `#4fe190`) so its white text is readable,
   and the text is bold. Only the sale badge's own color settings change it (no accent color reaches it, as before). A
   sale badge color saved in the Customizer still applies; the Customizer's default for it is that green too.
