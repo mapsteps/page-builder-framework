@@ -96,7 +96,8 @@ How to use it:
   hover) and follows the Theme Buttons settings (colors, hover colors, corner radius, border). The button's own Font
   and Background Color still win, also on hover (no hover change, as before). It has WooCommerce's `button` class now.
 - **Premium EDD mini cart**: each item gets a remove link (×) and shows its price option ("Plugin — 5 sites"), a
-  Subtotal row is added, the heading says "Products". "Subtotal" is a new text: translated sites show it in English
+  Subtotal row is added, the heading says "Products", and it has the same lines as the WooCommerce mini cart (under
+  the heading and above the Subtotal, which were missing). "Subtotal" is a new text: translated sites show it in English
   until Premium's translations have it.
 
 ### Works differently
