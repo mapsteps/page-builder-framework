@@ -49,7 +49,8 @@ How to use it:
   The Cart and Checkout blocks now get the theme's look and follow
   the Customizer's Theme Buttons (primary) and WooCommerce notice colors; other Woo blocks (product grids, mini cart
   block) keep WooCommerce's own look. Customizer Woo settings still apply. All Woo buttons, including the review form's
-  Submit and disabled ones like "Update cart", follow the Theme Buttons (primary) settings. Like 2.13's copies,
+  Submit and disabled ones like "Update cart", follow the Theme Buttons (primary) settings, and show a dotted keyboard
+  focus ring (2.13: none). Like 2.13's copies,
   WooCommerce's styles load on every page (WooCommerce's default, so product blocks and shortcodes work anywhere); they
   are about 9 KB (compressed) bigger than 2.13's trimmed copies. Premium's performance setting "Remove WooCommerce
   scripts & styles from non-shop pages" now removes WooCommerce's own stylesheets there too.

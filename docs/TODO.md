@@ -80,11 +80,6 @@ old themes stays out of it. Order:
     4. Shop "Out of stock" label: moved from the top left of the picture (half under the sale badge) to the bottom.
     5. Cart and Checkout blocks on pages without sidebar: no longer 75px wider than the content on each side
        (`woocommerce-blocks.scss`, "keep them in line with the page").
-    6. Product Categories block (shop sidebar, Filter sidebar): sub-categories are no longer indented, so the list
-       looks flat (2.13's `.wc-block-product-categories.is-list ul ul { margin-left: 20px }` dropped with "other Woo
-       blocks keep Woo's look"). Worth a second look: it reads as broken.
-    7. WooCommerce buttons (shop "Add to cart", notice buttons) now show a dotted keyboard focus ring (2.13: none); the
-       note says so only for EDD.
   - *Seen on the way, not a regression:* with Premium's new EDD "cart amount" on (saved on this test site), the
     header shows "$0.00 -": at 768 and 375 the header grows to two or three lines, and at desktop the opened menu
     search drops under the header over the logo. Only sites that switch it on.

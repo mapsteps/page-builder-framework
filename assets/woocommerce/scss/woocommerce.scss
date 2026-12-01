@@ -147,6 +147,12 @@ p.demo_store {
 	background-color: $base-color;
 }
 
+// Product Categories block (list): sub-categories indented, as in 2.13 (the theme's widget lists have no indent). 2.13's
+// rule, at the start side so right-to-left indents from the right.
+.wc-block-product-categories.is-list ul ul {
+	margin-inline-start: $margin;
+}
+
 // Product lists in widgets (and the cart widget): 64px pictures on the left, as in 2.13 (Woo: 32px on the right).
 .woocommerce ul.cart_list li img,
 .woocommerce ul.product_list_widget li img {
