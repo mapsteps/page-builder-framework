@@ -431,6 +431,9 @@ p.demo_store {
  */
 .woocommerce div.product .woocommerce-tabs {
 	ul.tabs {
+		// In a row without the gaps Woo's inline tabs leave between them (as in 2.13).
+		display: flex;
+		flex-wrap: wrap;
 		margin: 0 0 -1px;
 		padding: 0;
 
@@ -440,10 +443,14 @@ p.demo_store {
 		}
 
 		li {
-			// A small gap between tabs, so the active tab's border shows on both sides
-			// (next to a grey tab, a shared border would blend into the grey).
-			margin: 0 5px 0 0;
+			// Touching, as in 2.13: neighbours share one border (the active tab is drawn on top of it).
+			margin: 0;
 			padding: 0;
+
+			// :where() keeps it as weak as "li", so the Customizer's Modern tabs (their own margins) still win.
+			&:where(li + li) {
+				margin-inline-start: -1px;
+			}
 			background-color: $base-color;
 			border: 1px solid $base-color;
 			border-radius: 0;

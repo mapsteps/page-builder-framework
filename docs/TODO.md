@@ -76,9 +76,6 @@ old themes stays out of it. Order:
   vs master, plus opened menus, cart drop-downs, Quick View, Filter, off-canvas, phone menus, cart and checkout with
   items, focus rings (visitors' view, logged out). Method and screenshots: session notes ("regression-pass-2.14.md").
   Everything else that differs is in `UPGRADE-NOTES.md`. Left to decide or fix:
-  - *Regressions (worse than 2.13):*
-    3. Product tabs: 5px white gaps between the tabs (2.13: touching), inactive tab text in Woo's grey `#515151`. The
-       upgrade note says tabs keep 2.13's look. Cause: Woo's `ul.tabs li` (inline-block, margin) not reset by the layer.
   - *Changed on purpose, missing from the upgrade notes:*
     4. Shop "Out of stock" label: moved from the top left of the picture (half under the sale badge) to the bottom.
     5. Cart and Checkout blocks on pages without sidebar: no longer 75px wider than the content on each side
