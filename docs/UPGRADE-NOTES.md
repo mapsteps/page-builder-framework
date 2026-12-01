@@ -122,9 +122,12 @@ How to use it:
 - **Premium + custom breakpoints**: WooCommerce's own small-screen layout follows Premium's medium breakpoint (Premium's
   copy of Woo's old small-screen styles is gone).
 - **Premium needs theme 2.14**: with an older theme (from 2.12.2) Premium keeps working but shows its "please update
-  the theme" warning; on theme 2.13 the shop's small-screen layout uses 768px instead of a custom breakpoint until the
-  theme is updated. Release the theme first. Premium no longer carries its own copy of the theme's color variables, so
-  updating Premium alone doesn't change a site's colors.
+  the theme" warning; on themes 2.12.1 to 2.13 the shop's small-screen layout uses 768px instead of a custom breakpoint
+  until the theme is updated. Release the theme first. Premium no longer carries its own copy of the theme's color
+  variables, so updating Premium alone doesn't change a site's colors.
+- **Theme 2.14 with Premium 2.11 or older** (theme updated first): nothing breaks, but until Premium is updated the site
+  keeps the old default colors (old Premium prints its own copy with the old defaults; the new ones show once Premium is
+  updated), and on out-of-stock products old Premium's Quick View bar shows on hover over the "Out of stock" label.
 - **Cart menu item** (theme and Premium): WooCommerce's stored copy of the cart menu item gets a new name when its
   settings change, so visitors see the new look right away (their stored copy is replaced once).
 - **Cart menu item tooltip** (WooCommerce, EDD): no "Shopping Cart" tooltip on hover. The `wpbf_woo_menu_item_title`
