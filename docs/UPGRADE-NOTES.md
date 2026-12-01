@@ -44,7 +44,9 @@ How to use it:
   received, widgets, price filter); the rest is WooCommerce's own look, so shops still look a little different
   (spacing, small details). Required checkout fields show the red asterisk again, and WooCommerce's "(optional)" on the
   others. The checkout's "Additional information" heading is now as small as "Billing details". Changed on purpose:
-  notices, quantity box (44px high). The Cart and Checkout blocks now get the theme's look and follow
+  notices, quantity box (44px high). The login form (My Account, checkout) uses WooCommerce's own layout inside the box:
+  "Log in" beside "Remember me" (2.13: "Remember me" above the button), and a show-password eye in the password field.
+  The Cart and Checkout blocks now get the theme's look and follow
   the Customizer's Theme Buttons (primary) and WooCommerce notice colors; other Woo blocks (product grids, mini cart
   block) keep WooCommerce's own look. Customizer Woo settings still apply. All Woo buttons, including the review form's
   Submit and disabled ones like "Update cart", follow the Theme Buttons (primary) settings. Like 2.13's copies,

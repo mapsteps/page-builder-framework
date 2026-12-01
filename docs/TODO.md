@@ -85,8 +85,6 @@ old themes stays out of it. Order:
        blocks keep Woo's look"). Worth a second look: it reads as broken.
     7. WooCommerce buttons (shop "Add to cart", notice buttons) now show a dotted keyboard focus ring (2.13: none); the
        note says so only for EDD.
-    8. My Account login box: "Log in" now sits beside "Remember me" and the password field has Woo's show-password
-       eye (Woo's own layout); the note says login boxes keep 2.13's look.
   - *Seen on the way, not a regression:* with Premium's new EDD "cart amount" on (saved on this test site), the
     header shows "$0.00 -": at 768 and 375 the header grows to two or three lines, and at desktop the opened menu
     search drops under the header over the logo. Only sites that switch it on.
