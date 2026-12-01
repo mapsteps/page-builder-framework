@@ -72,6 +72,33 @@ old themes stays out of it. Order:
   side by side (`TESTING.md`, older theme release), each difference either in `UPGRADE-NOTES.md` or fixed; and the
   user's own look at the WooCommerce and EDD redo (the biggest change in 2.14, so far only checked by sessions).
   Then release, then "Start here: the CSS foundation" (not mixed into 2.14).
+- **Regression pass done (December 1, 2026):** all 128 Test Index entries at 1400, 768 and 375, 2.13.1 + Premium 2.11
+  vs master, plus opened menus, cart drop-downs, Quick View, Filter, off-canvas, phone menus, cart and checkout with
+  items, focus rings (visitors' view, logged out). Method and screenshots: session notes ("regression-pass-2.14.md").
+  Everything else that differs is in `UPGRADE-NOTES.md`. Left to decide or fix:
+  - *Regressions (worse than 2.13):*
+    1. Shop with the excerpt shown (`shop-all-parts`): the excerpt touches the "Add to cart" button (2.13: 10px
+       between). Cause: 2.13's `.woocommerce ul.products li.product .button { margin: 10px 0 }` was dropped in the redo;
+       Woo only sets a top margin.
+    2. Variable product (`/product/hoodie/`): the variations table's last row is about 33px taller with empty space,
+       the labels sit at the top and their grey cell hangs below the select. Cause: WooCommerce's own rules (cells
+       `vertical-align: top`, full-width select, so the hidden "Clear" link wraps to its own line); 2.13 had `middle`.
+    3. Product tabs: 5px white gaps between the tabs (2.13: touching), inactive tab text in Woo's grey `#515151`. The
+       upgrade note says tabs keep 2.13's look. Cause: Woo's `ul.tabs li` (inline-block, margin) not reset by the layer.
+  - *Changed on purpose, missing from the upgrade notes:*
+    4. Shop "Out of stock" label: moved from the top left of the picture (half under the sale badge) to the bottom.
+    5. Cart and Checkout blocks on pages without sidebar: no longer 75px wider than the content on each side
+       (`woocommerce-blocks.scss`, "keep them in line with the page").
+    6. Product Categories block (shop sidebar, Filter sidebar): sub-categories are no longer indented, so the list
+       looks flat (2.13's `.wc-block-product-categories.is-list ul ul { margin-left: 20px }` dropped with "other Woo
+       blocks keep Woo's look"). Worth a second look: it reads as broken.
+    7. WooCommerce buttons (shop "Add to cart", notice buttons) now show a dotted keyboard focus ring (2.13: none); the
+       note says so only for EDD.
+    8. My Account login box: "Log in" now sits beside "Remember me" and the password field has Woo's show-password
+       eye (Woo's own layout); the note says login boxes keep 2.13's look.
+  - *Seen on the way, not a regression:* with Premium's new EDD "cart amount" on (saved on this test site), the
+    header shows "$0.00 -": at 768 and 375 the header grows to two or three lines, and at desktop the opened menu
+    search drops under the header over the logo. Only sites that switch it on.
 - Version bump (asset URLs still say `?ver=2.13`; Premium warns until the theme says 2.14), release note from
   `UPGRADE-NOTES.md` when the user asks, then `RELEASE.md` step by step. Theme first, then Premium.
 - Release checks done November 29, 2026 (not needed again unless code changes): Premium's "Remove WooCommerce scripts
