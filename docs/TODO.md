@@ -66,41 +66,11 @@ old themes stays out of it. Order:
 6. **Old browser prefixes out:** the mixins in `_config.scss` still print `-moz-`, `-o-`, `-ms-`, `-webkit-` (about 80
    lines; also `@include flex()`); plain properties are enough today. Small, low risk, any time.
 
-## 1. Release 2.14 (when the user says)
-
-- Before the release (agreed November 30, 2026): a regression pass, every Test Index entry with 2.14 and a 2.13 copy
-  side by side (`TESTING.md`, older theme release), each difference either in `UPGRADE-NOTES.md` or fixed; and the
-  user's own look at the WooCommerce and EDD redo (the biggest change in 2.14, so far only checked by sessions).
-  Then release, then "Start here: the CSS foundation" (not mixed into 2.14).
-- **Regression pass done (December 1, 2026):** all 128 Test Index entries at 1400, 768 and 375, 2.13.1 + Premium 2.11
-  vs master, plus opened menus, cart drop-downs, Quick View, Filter, off-canvas, phone menus, cart and checkout with
-  items, focus rings (visitors' view, logged out). Method and screenshots: session notes ("regression-pass-2.14.md").
-  Everything that differs is fixed or in `UPGRADE-NOTES.md` (fixed December 1, 2026: shop excerpt spacing, variations
-  table, product tabs, sub-category indent; quantity gap 10px; notes for the rest).
-  - *Seen on the way, not a regression:* with Premium's new EDD "cart amount" on (saved on this test site), the
-    header shows "$0.00 -": at 768 and 375 the header grows to two or three lines, and at desktop the opened menu
-    search drops under the header over the logo. Only sites that switch it on.
-- **Update order checked (December 2, 2026):** theme 2.14 with Premium 2.11, 2.10.5 and 2.10 (theme first); themes
-  2.13.1, 2.12.2 and 2.12.1 with Premium master (Premium first); Woo, EDD, both, LifterLMS, none. No PHP errors from
-  the mix, saved settings win everywhere, with theme 2.14 the Customizer CSS prints once and last, Premium's "please
-  update the theme" warning shows on the older themes. Nothing broken; to decide (notes: "update-order-2.14.md"):
-  - Theme first: the site keeps the **old colors** until Premium is updated (Premium 2.11 and older print their own
-    copy of the color settings with the old defaults), then switches to the new ones. Not in `UPGRADE-NOTES.md`.
-  - Theme first: hovering an **out-of-stock product** shows old Premium's Quick View bar on top of the "Out of
-    stock" label, which 2.14 moved to the bottom of the picture (texts overlap). Until Premium is updated.
-  - Premium first with a **custom breakpoint**: the shop's phone layout (cart table etc.) switches at 768px instead
-    of the custom one on 2.12.1 and 2.12.2 too, not only 2.13 as the upgrade note says; on 2.12.1 that also
-    contradicts the warning's "Your site keeps its current design". Looks fine, just a different width.
-  - Premium's frozen copy for old themes (`inc/customizer/legacy/styles.php`) isn't frozen: its "skip the default"
-    colors were changed to the new defaults. Almost no visible effect (only a color saved exactly at the new default
-    stops printing on themes before 2.12.2).
-- Version bump (asset URLs still say `?ver=2.13`; Premium warns until the theme says 2.14), release note from
-  `UPGRADE-NOTES.md` when the user asks, then `RELEASE.md` step by step. Theme first, then Premium.
-- Release checks done November 29, 2026 (not needed again unless code changes): Premium's "Remove WooCommerce scripts
-  & styles from non-shop pages", new Premium on theme 2.13, the Customizer live preview.
-
 ## 2. Older problems (already in 2.13 / Premium 2.11): after the release, bigger ones first
 
+- **Premium EDD "cart amount"** (new in Premium 2.12, seen in the 2.14 regression pass): when it's on, the header
+  shows "$0.00 -": at 768 and 375 the header grows to two or three lines, and at desktop the opened menu
+  search drops under the header over the logo. Only sites that switch it on.
 - **Right-to-left** (full pass November 30, 2026: every Test Index entry with `rtl` at 1400/768/375, menus, cart
   drop-downs, Quick View, Filter, off-canvas opened, Theme Settings and Customizer; screenshots and method in the
   session notes). **Kept, fixed later** (the user's decision, November 30, 2026: not now, more important work first).
@@ -332,4 +302,5 @@ Customizer rebuilt (`CUSTOMIZER-PLAN.md`); every theme setting (`SETTINGS-AUDIT.
 (Premium `docs/SETTINGS-AUDIT.md`) checked and fixed; Theme Settings page on heatbox; leaner Google Fonts; one coding
 standard, PHP 7.4+, one build command each; WooCommerce redone on Woo's own styles (`WOOCOMMERCE-PLAN.md`); EDD review
 (`EDD-REVIEW.md`); review of everything after 2.13 with browser pass, 2.13's WooCommerce look restored, five
-decisions, and the first older problems fixed (November 29, 2026); playbook, testing guide and this list.
+decisions, and the first older problems fixed (November 29, 2026); playbook, testing guide and this list; theme 2.14 and
+Premium 2.12 released December 2, 2026 (after a full regression pass and an update-order check).

@@ -9,15 +9,23 @@ How to use it:
 - Add a line the moment such a change is made (who is affected, what they'll see, what they can do).
 - At release: these lines become the release note's heads-up (the user decides how loud), then move under "Released".
 
-## Not released yet (since theme 2.13.1 and Premium 2.11)
+## Not released yet (since theme 2.14 and Premium 2.12)
 
-### Requirements
+(Nothing yet.)
+
+## Released
+
+(Moved here at each release, with the version.)
+
+### Theme 2.14 and Premium 2.12 (December 2, 2026)
+
+#### Requirements
 
 - **PHP 7.4 or newer** for the theme and Premium (the theme said 5.6, Premium said nothing). WordPress 6.6 or newer for
   both (Premium now says so in its header). Sites on older PHP won't get the update offered by WordPress.
   Premium's updates come from the store, so for Premium this depends on the PHP version set for the download there.
 
-### Looks different
+#### Looks different
 
 - **New default colors** (theme and Premium): accent blue `#2563eb` (was `#3ba9d2`), hover `#3b82f6` (was `#79c4e0`),
   brand colors `#1e293b` / `#475569` (were `#3e4349` / `#6d7680`), base grays `#e2e8f0` / `#f1f5f9` (were `#dedee5` /
@@ -100,7 +108,7 @@ How to use it:
   the heading and above the Subtotal, which were missing). "Subtotal" is a new text: translated sites show it in English
   until Premium's translations have it.
 
-### Works differently
+#### Works differently
 
 - **Premium Related Posts**: with no categories typed in, shows posts from the same categories as the post (it showed
   the latest posts). Sites that want the old behavior: type the categories in, or use the `related_posts_query_args`
@@ -157,7 +165,7 @@ How to use it:
 - **Premium WooCommerce mini cart**: removing an item fades only that row and updates the cart right away (the whole
   dropdown faded and waited before).
 
-### Removed (could matter to child themes, custom code or other plugins)
+#### Removed (could matter to child themes, custom code or other plugins)
 
 - Style handles `wpbf-woocommerce-layout` and `wpbf-woocommerce-smallscreen` and their files
   (`css/min/woocommerce-layout-min.css`, `css/min/woocommerce-smallscreen-min.css`). Code that dequeues them does
@@ -175,10 +183,6 @@ How to use it:
   `wpbf_lifterlms_get_luminance()` were deleted with the unused LifterLMS color settings, then restored as deprecated
   functions, since custom code might call them. The deleted files `lifterlms-customizer-settings.php` and
   `lifterlms-styles-backup.php` were never loaded.)
-
-## Released
-
-(Moved here at each release, with the version.)
 
 ### Theme 2.13.1 (November 30, 2026; hotfix from 2.13, not tagged)
 
