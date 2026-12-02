@@ -31,6 +31,10 @@ How to use it:
   the content, uneven footer columns). The divider grid's line is on the reading side too (on phones it no longer
   shows on stacked columns). Premium's masonry layout still fills its columns from the left. Left-to-right sites:
   no change (checked on every Test Index page at 1400, 768 and 375px: every element in the same place).
+- **Divider grid** (`wpbf-grid-divider`, also the Customizer's sidebar Gap "Divider"): 20px on each side of the line
+  (was 25px), so text sits 5px closer to it. It now fits the page's 20px side space: the grid no longer sticks out
+  5px past the screen edge on screens narrower than about 1210px (the page could be swiped sideways). A gap size class
+  now changes it too (`wpbf-grid-divider wpbf-grid-large`: 35px; before, the divider ignored them).
 
 ### Works differently
 

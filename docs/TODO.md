@@ -49,8 +49,8 @@ old themes stays out of it. Order:
    width math and break Premium's masonry, which measures the columns): the same padding gutter, written start/end,
    sized by `--wpbf-grid-gap` (the WooCommerce shop grid uses the variable instead of its copied sizes); floats and
    clearfix out. Left to right unchanged on every Test Index page (element positions measured before/after);
-   right to left mirrors. Left: the divider grid makes phones and tablets 5px too wide (`.wpbf-grid-divider` pulls
-   25px, the page's side space is 20px; left to right too), the user's call.
+   right to left mirrors. The divider grid is 20px (fits the page's side space, no sideways scroll) and follows the
+   gap size classes.
 3. **Start/end instead of left/right** in all of the theme's CSS (about 120 left/right margins and paddings, 30
    floats, `text-align: left/right`), together with step 2: each converted rule works right to left by itself, so
    `rtl.scss` shrinks and most of the Right-to-left list (section 2) goes away without separate fixes. Physical
@@ -58,7 +58,9 @@ old themes stays out of it. Order:
 4. **Spacing and type as CSS variables** (section 4 has the list of typed-in values): about 290 typed-in px values and
    SCSS variables that never reach the browser (the CSS-variable version is already sitting commented out in
    `assets/scss/config/_config.scss`). One set like the colors (`--wpbf-…`); later spacing options in the Customizer
-   become simple.
+   become simple. Same step: Premium's copy of that file (`assets/scss/fragments/_config.scss`) holds most of the
+   theme's variables but uses only a few (none of the grid, divider, breakpoint or font ones): trim it to what Premium
+   uses, or have Premium use the theme's CSS variables instead of a copy.
 5. **Who wins, as a rule:** the theme's default styles stay weak on purpose (`:where()`, as in the Theme Buttons fix),
    so saved Customizer settings and a site's own CSS win without special cases, and WooCommerce/EDD are beaten only as
    much as needed. Written into the playbook's stylesheet rules once agreed; applied as files are touched.
@@ -137,8 +139,7 @@ old themes stays out of it. Order:
   - From the first pass, not re-checked: Customizer "Sub Menu Indent" (phone) indents from the left (only shows
     with a value set). Not checked: scroll-to-top position (needs a scrolled page), sticky header while scrolling,
     the Customizer preview in RTL (switches don't reach it), LifterLMS quiz.
-  - Seen on the way, left-to-right too: home page 5px sideways scroll at 768/375 (divider grid, already listed under
-    the grid redo); `/downloads-grid/` 12px sideways scroll at 768 (EDD blocks grid); LifterLMS lesson page
+  - Seen on the way, left-to-right too: `/downloads-grid/` 12px sideways scroll at 768 (EDD blocks grid); LifterLMS lesson page
     `/lesson/first-lesson/` featured image 1600px wide on phones; phone header 8px too wide with items in the cart;
     a PHP warning from EDD Stripe on the EDD checkout (EDD's own).
 - **Phone menu "Default"** ("Menu" button): no search icon and no Woo/EDD cart icon (only the hamburger and off-canvas

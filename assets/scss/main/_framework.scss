@@ -352,6 +352,12 @@ table thead th,
 	margin-top: $grid;
 }
 
+// Divider: its own default size, set before the size classes below so one of them can change it
+// (wpbf-grid-divider wpbf-grid-large).
+.wpbf-grid-divider {
+	--wpbf-grid-gap: #{$divider};
+}
+
 // xLarge gutter
 .wpbf-grid-xlarge {
 	--wpbf-grid-gap: #{$grid-xlarge};
@@ -398,13 +404,14 @@ table thead th,
 	margin-top: 0;
 }
 
-// Divider gutter: the gap on both sides of every column, a line between them.
+// Divider gutter: the gap on both sides of every column, a line between them. 20px by default: the page's own side
+// space, so the grid never sticks out past the screen edge.
 .wpbf-grid-divider:not(:empty) {
-	margin-inline: -$divider;
+	margin-inline: calc(-1 * var(--wpbf-grid-gap));
 }
 
 .wpbf-grid-divider > * {
-	padding-inline: $divider;
+	padding-inline: var(--wpbf-grid-gap);
 }
 
 .wpbf-grid-divider > [class*='wpbf-1-']:not(.wpbf-1-1):nth-child(n+2),
