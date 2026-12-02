@@ -164,7 +164,11 @@ The sizes are CSS variables now (step 4 of the CSS foundation). Open:
   Let the blog's settings style them too?
 - **Theme Buttons hover**: setting only the regular color leaves hover at the theme's default color. Idea: an empty
   Hover keeps the button's own color.
-- **LifterLMS integration**: the user considers removing it (kept for now; a removal needs an upgrade note).
+- **LifterLMS integration: kept, bring up to date next** (the user's decision, December 2, 2026). Test pages for every
+  LifterLMS page (catalogs, course, lesson, quiz, membership, checkout, student dashboard, certificates) on the Test
+  Index, then a full review like WooCommerce/EDD. Removing it was tried: without the theme's wrapper templates the
+  course/membership catalogs lose the page layout (full width, sidebar underneath, sideways scroll), so it's all or
+  nothing, and nothing was chosen.
 - **Design pass (phones)**: product tabs wrap onto separate lines; a header with both an EDD and a Woo cart wraps.
   The old smaller checkout headings and the cart totals title bar were not brought back.
 - **EDD cart icon**: no icon choice (cart, basket, bag) like WooCommerce's.
