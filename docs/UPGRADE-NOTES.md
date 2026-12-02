@@ -29,7 +29,8 @@ How to use it:
   left-to-right layout exactly. Before, it stayed on the left: the grid stuck out on the left (sideways scrolling
   on tablets and phones, on desktop with Premium's full-width pages) and columns sat one gap off (sidebar closer to
   the content, uneven footer columns). The divider grid's line is on the reading side too (on phones it no longer
-  shows on stacked columns). Premium's masonry layout still fills its columns from the left. Left-to-right sites:
+  shows on stacked columns). Premium's masonry layout fills its columns from the right (the first post on the right,
+  as the other grids). Left-to-right sites:
   no change (checked on every Test Index page at 1400, 768 and 375px: every element in the same place).
 - **Divider grid** (`wpbf-grid-divider`, also the Customizer's sidebar Gap "Divider"): 20px on each side of the line
   (was 25px), so text sits 5px closer to it. It now fits the page's 20px side space: the grid no longer sticks out

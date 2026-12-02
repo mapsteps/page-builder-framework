@@ -127,8 +127,6 @@ old themes stays out of it. Order:
     24. Quick View: the product picture is pushed out of the popup on the right (cut off, "Sa…").
     25. Shop: the Filter button's 20px gap is on the wrong side, it touches "Showing 1–16 …" (`_woocommerce.scss:200`);
         the Filter panel's × touches its heading.
-    26. Premium's masonry blog layout fills its columns from the left (the gutters were fixed with the grid redo,
-        December 2, 2026; Isotope's `originLeft`, `assets/js/site.js`).
   - *Decisions for the user:*
     - Physical "left/right" settings: in RTL, does "left" mean the start side (mirror) or stay left? Today it's mixed:
       sidebars, menu layouts, logo, scroll-to-top, helper classes (`wpbf-text-left`, `wpbf-float-left`,
@@ -231,6 +229,9 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
 - Integrations: LifterLMS, Elementor / Elementor Pro, Beaver Builder / Beaver Themer, Divi, Header Footer Elementor,
   Premium's GenerateBlocks and Customizer import/export.
 - Front-end scripts and stylesheets, speed (only needed files per page, size, layout jumps).
+- Premium's masonry blog layout without Isotope (the user's idea, December 2, 2026): pure CSS once browsers have it
+  (CSS masonry layout, not in every browser yet); CSS columns would change the reading order (1, 2, 3 down each
+  column, not across). Infinite scroll appends to it too (`assets/js/infinite-scroll.js`).
 - **Block editor**: its own project (`inc/integration/gutenberg/`, `css/block-editor-styles.css`), incl. its hard-coded
   fallbacks for Premium's typography options and the block editor buttons vs the Accent Color. Untouched until its turn.
 - Build: `inc/customizer/{js,css}/customizer.*` could join the control bundle.
