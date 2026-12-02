@@ -124,6 +124,12 @@ add_filter( 'theme_mod_button_primary_bg_color', function () { return '#dc2626';
   leave with the browser's "leave anyway", and check no draft was stored
   (`get_posts( array( 'post_type' => 'customize_changeset', 'post_status' => 'any' ) )` is empty).
 
+## Measuring before/after
+
+For CSS changes that should move nothing (or only what's meant): `bin/measure/` measures every element of every Test
+Index page at 1400/768/375, left to right and right to left (box and computed spacing/type values), and compares two
+runs. How: its `README.md`. It doesn't reach opened menus, popups, hover or focus: check those by hand.
+
 ## Commands
 
 - PHP with WordPress loaded (MySQL on port 10047): `php -d memory_limit=512M -d extension=mysqli
