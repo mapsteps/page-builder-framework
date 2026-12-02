@@ -66,7 +66,7 @@ p.demo_store {
 .woocommerce ul.products li.product .woocommerce-loop-product__title,
 .woocommerce ul.products li.product .woocommerce-loop-category__title,
 .woocommerce ul.products li.product .price {
-	font-size: $base-fontsize;
+	font-size: var(--wpbf-font-size);
 }
 
 .woocommerce div.product p.price,
@@ -78,7 +78,7 @@ p.demo_store {
 .woocommerce ul.products li.product h3,
 .woocommerce ul.products li.product .woocommerce-loop-product__title,
 .woocommerce ul.products li.product .woocommerce-loop-category__title {
-	margin: 0 0 ($margin-small - 5);
+	margin: 0 0 var(--wpbf-margin-tiny);
 	padding: 0;
 	font-weight: 400;
 }
@@ -86,8 +86,8 @@ p.demo_store {
 // Breadcrumbs (Woo's): small, in the theme's text and link colors, not Woo's grey. The Customizer's Accent Color
 // reaches the links through inc/customizer/styles/woocommerce.php.
 .woocommerce .woocommerce-breadcrumb {
-	margin-bottom: $margin;
-	font-size: $small-fontsize;
+	margin-bottom: var(--wpbf-margin);
+	font-size: var(--wpbf-font-size-small);
 	color: inherit;
 
 	a {
@@ -102,7 +102,7 @@ p.demo_store {
 // Product meta (SKU, categories, tags): small, one per line. As light as in 2.13 (WooCommerce has no rule for it), so a
 // site's own CSS still wins.
 .product_meta {
-	font-size: $small-fontsize;
+	font-size: var(--wpbf-font-size-small);
 
 	> span {
 		display: block;
@@ -134,7 +134,7 @@ p.demo_store {
 // Room between the quantity and the "Add to cart" button (Woo: 4px). At the end, so right-to-left sites (Woo's RTL
 // stylesheet puts its 4px on the left) get it on the right side too. As strong as Woo's own rule, which it replaces.
 .woocommerce div.product form.cart div.quantity {
-	margin-inline-end: $margin-small;
+	margin-inline-end: var(--wpbf-margin-small);
 }
 
 // Price filter widget: accent handles and range on a light grey track (Woo's track is dark purple).
@@ -150,7 +150,7 @@ p.demo_store {
 // Product Categories block (list): sub-categories indented, as in 2.13 (the theme's widget lists have no indent). 2.13's
 // rule, at the start side so right-to-left indents from the right.
 .wc-block-product-categories.is-list ul ul {
-	margin-inline-start: $margin;
+	margin-inline-start: var(--wpbf-margin);
 }
 
 // Product lists in widgets (and the cart widget): 64px pictures on the left, as in 2.13 (Woo: 32px on the right).
@@ -160,7 +160,7 @@ p.demo_store {
 	float: inline-start;
 	width: 64px;
 	margin-block: 0;
-	margin-inline: 0 $margin-small;
+	margin-inline: 0 var(--wpbf-margin-small);
 }
 
 // Cart widget: the remove link top right, no double line above the total.
@@ -177,7 +177,7 @@ p.demo_store {
 
 .woocommerce .widget_shopping_cart .total,
 .woocommerce.widget_shopping_cart .total {
-	margin-top: $margin;
+	margin-top: var(--wpbf-margin);
 	padding-top: 0;
 	border-top: none;
 }
@@ -282,7 +282,7 @@ p.demo_store {
 
 	a.added_to_cart {
 		display: inline-block;
-		margin-inline-start: 10px;
+		margin-inline-start: var(--wpbf-margin-small);
 		padding-top: 0;
 		vertical-align: middle;
 	}
@@ -304,12 +304,12 @@ p.demo_store {
 	}
 
 	textarea.input-text {
-		line-height: $base-lineheight;
+		line-height: var(--wpbf-line-height);
 	}
 
 	// Labels small and bold, required fields marked with the red asterisk (Woo hides it and only marks optional ones).
 	label {
-		font-size: $small-fontsize;
+		font-size: var(--wpbf-font-size-small);
 		font-weight: 700;
 		line-height: 2.2;
 	}
@@ -362,7 +362,7 @@ p.demo_store {
 
 		a {
 			display: block;
-			padding: $padding-small $padding;
+			padding: var(--wpbf-padding-small) var(--wpbf-padding);
 			transition: all 0.2s;
 
 			&:hover {
@@ -428,7 +428,7 @@ p.demo_store {
 		.button {
 			order: 1;
 			float: none;
-			margin-top: $margin-small;
+			margin-top: var(--wpbf-margin-small);
 		}
 	}
 }
@@ -482,7 +482,7 @@ p.demo_store {
 
 			a {
 				display: block;
-				padding: $padding-small $padding;
+				padding: var(--wpbf-padding-small) var(--wpbf-padding);
 				font-weight: 700;
 			}
 
@@ -503,8 +503,8 @@ p.demo_store {
 	}
 
 	.panel {
-		margin: 0 0 $margin-medium;
-		padding: $padding;
+		margin: 0 0 var(--wpbf-margin-medium);
+		padding: var(--wpbf-padding);
 		border: 1px solid $base-color;
 
 		> :last-child {
@@ -548,7 +548,7 @@ p.demo_store {
 .woocommerce #content table.cart td.actions .coupon .input-text,
 .woocommerce table.cart td.actions .coupon .input-text {
 	height: 44px; // As the button next to it.
-	margin-inline-end: $margin-small;
+	margin-inline-end: var(--wpbf-margin-small);
 	padding: 0 15px;
 	line-height: 1;
 	border: 1px solid $base-color;
@@ -591,15 +591,15 @@ p.demo_store {
 	h2 {
 		margin-bottom: 0;
 		padding: 8px;
-		font-size: $base-fontsize;
-		line-height: $base-lineheight;
+		font-size: var(--wpbf-font-size);
+		line-height: var(--wpbf-line-height);
 		background: $base-color-alt;
 		border: 1px solid $base-color;
 		border-bottom: 0;
 	}
 
 	table {
-		padding: $padding;
+		padding: var(--wpbf-padding);
 
 		th {
 			width: 40%;
@@ -618,14 +618,14 @@ p.demo_store {
 .woocommerce-additional-fields h3,
 #ship-to-different-address,
 #order_review_heading {
-	padding-bottom: $padding;
-	font-size: $base-fontsize;
+	padding-bottom: var(--wpbf-padding);
+	font-size: var(--wpbf-font-size);
 	border-bottom: 1px solid $base-color-alt;
 }
 
 // Checkout: room above "Your order", payment box in the theme's greys.
 #order_review_heading {
-	margin-top: $margin-medium;
+	margin-top: var(--wpbf-margin-medium);
 }
 
 .woocommerce-checkout #payment,
@@ -663,8 +663,8 @@ p.demo_store {
 .woocommerce form.login,
 .woocommerce form.register,
 .woocommerce form.checkout_coupon {
-	margin: 0 0 $margin-medium;
-	padding: $padding;
+	margin: 0 0 var(--wpbf-margin-medium);
+	padding: var(--wpbf-padding);
 	border: 1px solid $base-color;
 	border-radius: 0;
 }
@@ -673,18 +673,18 @@ p.demo_store {
 // as light as in 2.13; spacing and list items exactly as strong as WooCommerce's own rules (ul.order_details), which they
 // replace (this file loads after WooCommerce's), so a site's own CSS still wins.
 .woocommerce .woocommerce-thankyou-order-details {
-	padding: $padding-medium;
+	padding: var(--wpbf-padding-medium);
 	background: $base-color-alt;
 }
 
 .woocommerce ul.woocommerce-thankyou-order-details {
-	margin: 0 0 $margin-medium;
+	margin: 0 0 var(--wpbf-margin-medium);
 
 	li {
-		margin-inline-end: $margin;
-		padding-inline-end: $padding;
-		font-size: $small-fontsize;
-		line-height: $base-lineheight;
+		margin-inline-end: var(--wpbf-margin);
+		padding-inline-end: var(--wpbf-padding);
+		font-size: var(--wpbf-font-size-small);
+		line-height: var(--wpbf-line-height);
 		border-inline-end-color: $base-color;
 
 		strong {
@@ -715,18 +715,18 @@ p.demo_store {
 		}
 
 		.meta {
-			font-size: $small-fontsize;
+			font-size: var(--wpbf-font-size-small);
 			color: inherit;
 		}
 
 		.comment-text {
 			margin-inline-start: 55px;
-			padding: $padding;
+			padding: var(--wpbf-padding);
 			border: 1px solid $base-color;
 			border-radius: 0;
 
 			p {
-				margin: 0 0 $margin-small;
+				margin: 0 0 var(--wpbf-margin-small);
 			}
 
 			p:last-child {
@@ -734,7 +734,7 @@ p.demo_store {
 			}
 
 			p.meta {
-				font-size: $small-fontsize;
+				font-size: var(--wpbf-font-size-small);
 			}
 		}
 	}
@@ -742,7 +742,7 @@ p.demo_store {
 
 // Additional information table: small text, labels on white, every other row light grey, the theme's light lines.
 .woocommerce table.shop_attributes {
-	font-size: $small-fontsize;
+	font-size: var(--wpbf-font-size-small);
 	border: 0;
 
 	th,
@@ -785,7 +785,7 @@ p.demo_store {
 	min-width: 0;
 	min-height: 0;
 	padding: 0;
-	font-size: $small-fontsize;
+	font-size: var(--wpbf-font-size-small);
 	font-weight: 700;
 	line-height: 50px;
 	text-align: center;
@@ -884,7 +884,7 @@ p.demo_store {
 	}
 
 	ul.products.wpbf-grid li.product {
-		margin: 0 0 $margin-medium;
+		margin: 0 0 var(--wpbf-margin-medium);
 	}
 }
 
@@ -908,7 +908,7 @@ p.demo_store {
 			span {
 				height: 50px;
 				min-width: 0;
-				padding: 0 $padding;
+				padding: 0 var(--wpbf-padding);
 				font-size: inherit;
 				line-height: 50px;
 				background: $base-color-alt;
@@ -932,7 +932,7 @@ p.demo_store {
 .woocommerce ul.products li.product {
 	.wpbf-woo-loop-thumbnail-wrapper {
 		position: relative;
-		margin-bottom: $margin;
+		margin-bottom: var(--wpbf-margin);
 
 		img {
 			margin-bottom: 0;
@@ -945,8 +945,8 @@ p.demo_store {
 		bottom: 10px;
 		inset-inline-start: 10px;
 		z-index: 9;
-		padding: $padding-small;
-		font-size: $small-fontsize;
+		padding: var(--wpbf-padding-small);
+		font-size: var(--wpbf-font-size-small);
 		line-height: 1;
 		text-align: center;
 		background: rgba(#000, 0.7);
@@ -955,15 +955,15 @@ p.demo_store {
 
 	.wpbf-woo-product-category {
 		display: block;
-		margin-bottom: $margin-small - 5;
-		font-size: $small-fontsize;
+		margin-bottom: var(--wpbf-margin-tiny);
+		font-size: var(--wpbf-font-size-small);
 		color: $brand-color;
 		opacity: 0.5;
 	}
 
 	// The excerpt can sit anywhere in the card (the Customizer sets the order): space on both sides, none at the end.
 	.wpbf-woo-loop-excerpt {
-		margin: $margin-small 0;
+		margin: var(--wpbf-margin-small) 0;
 
 		&:last-child,
 		p:last-child {

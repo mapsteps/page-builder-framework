@@ -24,7 +24,10 @@ Checks the theme against the full list in `bin/premium-deps.json` (about 200 ite
 8. **Constants**: `WPBF_VERSION`, `WPBF_THEME_URI`.
 9. **Scripts & styles**: Premium loads after the theme's handles (`wpbf-site`, `wpbf-responsive`, `wpbf-admin-page`, `wpbf-theme-settings`, `heatbox`). Keep the handles. (`wp-color-picker-alpha` is Premium's own script on its settings page; the theme's copy, loaded only for the repeater's color fields in the Customizer, is gone since Customizer step 7c.)
 10. **Files**: `img/page-builder-framework-logo.png`.
-11. **Markup and CSS classes**: Premium styles and scripts (mega menu, sticky/transparent header, off-canvas menus, WooCommerce) work on the theme's frontend markup. The check can't see this: don't change classes or structure of the header, menus, footer or WooCommerce templates without testing with Premium active.
+11. **CSS variables**: Premium's stylesheets use the theme's colors (`--base-color` …) and sizes (`--wpbf-margin`,
+    `--wpbf-margin-small`, `--wpbf-padding`, `--wpbf-padding-small`, `--wpbf-padding-medium`,
+    `--wpbf-font-size-small`; with fallbacks, so older themes look the same). Keep the names.
+12. **Markup and CSS classes**: Premium styles and scripts (mega menu, sticky/transparent header, off-canvas menus, WooCommerce) work on the theme's frontend markup. The check can't see this: don't change classes or structure of the header, menus, footer or WooCommerce templates without testing with Premium active.
 
 ## Allowed in the theme
 

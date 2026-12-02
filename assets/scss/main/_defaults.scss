@@ -34,7 +34,7 @@ body:focus {
 	clip-path: none;
 	color: #000;
 	display: block;
-	font-size: $base-fontsize;
+	font-size: var(--wpbf-font-size);
 	height: auto;
 	inset-inline-start: 10px;
 	line-height: normal;
@@ -63,7 +63,7 @@ figure {
 }
 
 button {
-	line-height: $base-lineheight;
+	line-height: var(--wpbf-line-height);
 	border: none;
 	background: transparent;
 	color: inherit;
@@ -72,9 +72,9 @@ button {
 /* Defaults */
 pre {
 	background: $base-color-alt;
-	padding: $padding;
-	margin-bottom: $margin;
-	line-height: $base-lineheight;
+	padding: var(--wpbf-padding);
+	margin-bottom: var(--wpbf-margin);
+	line-height: var(--wpbf-line-height);
 	overflow: auto;
 }
 
@@ -84,19 +84,19 @@ code {
 }
 
 p {
-	margin-bottom: $margin;
+	margin-bottom: var(--wpbf-margin);
 }
 
 figure {
-	margin-bottom: $margin;
+	margin-bottom: var(--wpbf-margin);
 }
 
 ul,
 ol {
-	margin: 0 0 $margin 0;
+	margin: 0 0 var(--wpbf-margin) 0;
 	ul,
 	ol {
-		margin: 5px 0;
+		margin: var(--wpbf-margin-tiny) 0;
 	}
 	ul li {
 		list-style: disc;

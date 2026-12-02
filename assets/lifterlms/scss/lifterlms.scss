@@ -413,7 +413,7 @@ background: $base-color-alt;
 	padding: 15px 20px;
 	font-weight: 700;
 	display: inline-block;
-	font-size: $base-fontsize; // LifterLMS sets default button size to 16. We make the large & small buttons match the regular buttons with this. Problem: adjusting the font size won't adjust the button size.
+	font-size: var(--wpbf-font-size); // LifterLMS sets default button size to 16. We make the large & small buttons match the regular buttons with this. Problem: adjusting the font size won't adjust the button size.
 	line-height: 1;
 }
 
@@ -427,7 +427,7 @@ background: $base-color-alt;
 
 // Notices.
 .entry-content .llms-notice {
-	margin-bottom: 20px;
+	margin-bottom: var(--wpbf-margin);
 	background: #fff;
 }
 
@@ -436,7 +436,7 @@ background: $base-color-alt;
 // Author.
 .llms-instructor-info .llms-instructors .llms-author .llms-author-info.name {
 	color: $brand-color;
-	font-size: $bigger-fontsize;
+	font-size: var(--wpbf-font-size-large);
 }
 
 // Pricing tables.
@@ -446,7 +446,7 @@ background: $base-color-alt;
 }
 
 .llms-access-plan-content .llms-access-plan-pricing {
-	padding-top: 20px;
+	padding-top: var(--wpbf-padding);
 }
 
 .llms-access-plan-price {
@@ -456,7 +456,7 @@ background: $base-color-alt;
 
 .llms-access-plan-footer {
 	border-bottom-width: 4px;
-	padding: 20px;
+	padding: var(--wpbf-padding);
 }
 
 // Lessons.
@@ -480,9 +480,9 @@ background: $base-color-alt;
 
 .llms-syllabus-wrapper .llms-section-title {
 	background: $base-color-alt;
-	padding: 20px;
+	padding: var(--wpbf-padding);
 	margin: 0;
-	margin-top: 40px;
+	margin-top: var(--wpbf-margin-medium);
 	border: 1px solid $base-color;
 }
 
@@ -490,10 +490,10 @@ background: $base-color-alt;
 	background: none;
 	border: 1px solid $base-color;
 	border-top: 0;
-	padding: 20px;
+	padding: var(--wpbf-padding);
 	@include transition(all 0.3s);
 	h5, aside {
-		font-size: $base-fontsize;
+		font-size: var(--wpbf-font-size);
 	}
 }
 
@@ -515,7 +515,7 @@ background: $base-color-alt;
 
 // Lesson navigation.
 .llms-course-navigation {
-	margin-top: 20px;
+	margin-top: var(--wpbf-margin);
 }
 
 .llms-course-navigation .llms-lesson-link {
@@ -523,7 +523,7 @@ background: $base-color-alt;
 	background: $base-color-alt;
 	h6 {
 		color: $brand-color-alt;
-		font-size: $small-fontsize;
+		font-size: var(--wpbf-font-size-small);
 	}
 }
 
@@ -534,7 +534,7 @@ background: $base-color-alt;
 /* Course & Membership Catalog */
 
 .llms-loop-item-content {
-	padding-bottom: 20px;
+	padding-bottom: var(--wpbf-padding);
 	&:hover {
 		background: $base-color-alt;
 	}
@@ -543,11 +543,11 @@ background: $base-color-alt;
 .llms-loop-item-content .llms-meta,
 .llms-loop-item-content .llms-author,
 .llms-loop-item-content .llms-loop-title {
-	padding: 0 20px;
+	padding: 0 var(--wpbf-padding);
 }
 
 .llms-loop-item-content .llms-loop-title {
-	margin-top: 20px;
+	margin-top: var(--wpbf-margin);
 	@include transition(all 0.2s);
 }
 
@@ -555,16 +555,16 @@ background: $base-color-alt;
 
 .llms-checkout-section,
 .llms-checkout-wrapper form.llms-login {
-	margin-bottom: 20px;
+	margin-bottom: var(--wpbf-margin);
 }
 
 .llms-checkout-section-content,
 .llms-checkout-wrapper form.llms-login .llms-form-fields {
-	padding: 20px;
+	padding: var(--wpbf-padding);
 }
 
 .llms-checkout-wrapper .llms-form-heading {
-	padding: 20px;
+	padding: var(--wpbf-padding);
 	color: $brand-color;
 }
 
@@ -576,7 +576,7 @@ background: $base-color-alt;
 }
 
 .progress__indicator {
-	margin-inline-start: 20px;
+	margin-inline-start: var(--wpbf-margin);
 	font-weight: 700;
 	font-size: 16px;
 	color: $brand-color;
@@ -584,15 +584,15 @@ background: $base-color-alt;
 
 // Syllabus.
 .llms-widget-syllabus ul li ul li {
-	margin-inline-start: 20px;
+	margin-inline-start: var(--wpbf-margin);
 }
 
 .llms-widget-syllabus .llms-section {
-	margin-bottom: 10px;
+	margin-bottom: var(--wpbf-margin-small);
 }
 
 .llms-widget-syllabus .llms-section .section-header {
-	margin-bottom: 10px;
+	margin-bottom: var(--wpbf-margin-small);
 	color: $brand-color;
 }
 
@@ -613,12 +613,12 @@ background: $base-color-alt;
 .single-llms_quiz ul.llms-quiz-meta-info {
 	background: $base-color-alt;
 	color: $brand-color;
-	margin-bottom: 20px;
-	padding: 20px;
+	margin-bottom: var(--wpbf-margin);
+	padding: var(--wpbf-padding);
 }
 
 .llms-question-wrapper ol.llms-question-choices li.llms-choice label {
-	padding: 10px 0;
+	padding: var(--wpbf-padding-small) 0;
 	display: block;
 	cursor: pointer;
 }
@@ -627,11 +627,11 @@ background: $base-color-alt;
 .single-llms_quiz .llms-quiz-results .llms-quiz-results-main,
 .single-llms_quiz .llms-quiz-results .llms-quiz-results-history {
 	width: calc( 100% - 240px );
-	margin-inline-start: 20px;
+	margin-inline-start: var(--wpbf-margin);
 }
 
 .llms-donut {
-	margin-bottom: 20px;
+	margin-bottom: var(--wpbf-margin);
 }
 
 /* Dashboard */
@@ -641,7 +641,7 @@ background: $base-color-alt;
 	.llms-student-dashboard .llms-sd-title,
 	.llms-sd-header + * {
 		width: 66.666%;
-		padding-inline-end: 20px;
+		padding-inline-end: var(--wpbf-padding);
 	}
 
 	.llms-sd-nav {
@@ -653,7 +653,7 @@ background: $base-color-alt;
 }
 
 .llms-sd-nav {
-	padding: 20px;
+	padding: var(--wpbf-padding);
 	background: $base-color-alt;
 }
 

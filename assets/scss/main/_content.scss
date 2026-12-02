@@ -1,31 +1,31 @@
 /* Pre header & footer */
 .wpbf-pre-header {
-	font-size: $small-fontsize;
+	font-size: var(--wpbf-font-size-small);
 	background: #fff;
 	.wpbf-menu {
-		font-size: $small-fontsize;
+		font-size: var(--wpbf-font-size-small);
 	}
 	.wpbf-menu .sub-menu a {
-		font-size: $small-fontsize;
+		font-size: var(--wpbf-font-size-small);
 	}
 }
 
 .wpbf-inner-pre-header {
-	padding-top: $padding-small;
-	padding-bottom: $padding-small;
+	padding-top: var(--wpbf-padding-small);
+	padding-bottom: var(--wpbf-padding-small);
 }
 
 .wpbf-page-footer {
-	font-size: $small-fontsize;
+	font-size: var(--wpbf-font-size-small);
 	background: $base-color-alt;
 	.wpbf-menu {
-		font-size: $small-fontsize;
+		font-size: var(--wpbf-font-size-small);
 	}
 }
 
 .wpbf-inner-footer {
-	padding-top: $padding;
-	padding-bottom: $padding;
+	padding-top: var(--wpbf-padding);
+	padding-bottom: var(--wpbf-padding);
 }
 
 .wpbf-footer-one-column,
@@ -54,8 +54,8 @@
 /* Breadcrumbs */
 .wpbf-breadcrumbs {
 	padding: 0;
-	font-size: $small-fontsize;
-	margin-bottom: $margin-small;
+	font-size: var(--wpbf-font-size-small);
+	margin-bottom: var(--wpbf-margin-small);
 	.wpbf-breadcrumb {
 		list-style: none;
 		display: inline-block;
@@ -88,7 +88,7 @@ body {
 
 // Responsive embeds
 .wpbf-responsive-embed {
-	margin-bottom: $margin;
+	margin-bottom: var(--wpbf-margin);
 	position: relative;
 	padding-bottom: 56.25%;
 	padding-top: 0px;
@@ -109,22 +109,22 @@ body {
 // Sticky post
 .wpbf-post.sticky {
 	border: 5px solid $base-color-alt !important;
-	padding: $padding $padding 0 $padding;
+	padding: var(--wpbf-padding) var(--wpbf-padding) 0 var(--wpbf-padding);
 }
 
 // Headlines
 .page-title {
-	margin-bottom: $margin-medium;
+	margin-bottom: var(--wpbf-margin-medium);
 }
 
 // Author box
 .wpbf-author-box {
 	h1 {
-		margin-bottom: $margin;
+		margin-bottom: var(--wpbf-margin);
 	}
 	background: $base-color-alt;
-	margin-bottom: $margin;
-	padding: $padding;
+	margin-bottom: var(--wpbf-margin);
+	padding: var(--wpbf-padding);
 	.avatar {
 		border-radius: 100%;
 		width: 60px;
@@ -134,7 +134,7 @@ body {
 // Article header
 .wpbf-post-image-wrapper,
 .wpbf-page-image-wrapper {
-	margin-bottom: $margin;
+	margin-bottom: var(--wpbf-margin);
 }
 
 .wpbf-post-image-link {
@@ -144,7 +144,7 @@ body {
 
 // Article meta
 .article-meta {
-	font-size: $small-fontsize;
+	font-size: var(--wpbf-font-size-small);
 	.article-time {
 		text-decoration: underline;
 	}
@@ -153,7 +153,7 @@ body {
 	}
 	.avatar {
 		border-radius: 100%;
-		margin-inline-end: 5px;
+		margin-inline-end: var(--wpbf-margin-tiny);
 		width: 32px;
 	}
 }
@@ -165,22 +165,22 @@ body {
 
 .footer-tags,
 .footer-categories {
-	font-size: $small-fontsize;
+	font-size: var(--wpbf-font-size-small);
 }
 
 .wpbf-read-more {
-	margin-bottom: $margin;
+	margin-bottom: var(--wpbf-margin);
 }
 
 .pagination {
-	margin-bottom: $margin;
+	margin-bottom: var(--wpbf-margin);
 	h2 {
 		display: none;
 	}
 	.page-numbers {
 		height: 50px;
 		line-height: 50px;
-		padding: 0 $padding;
+		padding: 0 var(--wpbf-padding);
 		background: $base-color-alt;
 		display: inline-block;
 		@include transition(all 0.2s);
@@ -194,8 +194,8 @@ body {
 
 // Default style
 .wpbf-archive-content .wpbf-post-style-plain {
-	margin-bottom: $margin;
-	padding-bottom: $padding;
+	margin-bottom: var(--wpbf-margin);
+	padding-bottom: var(--wpbf-padding);
 	border-bottom: 1px solid $base-color;
 	.article-footer > *:last-child {
 		margin-bottom: 0;
@@ -209,9 +209,9 @@ body {
 
 // Boxed style
 .wpbf-archive-content .wpbf-post-style-boxed {
-	padding: $padding;
+	padding: var(--wpbf-padding);
 	background: $base-color-alt;
-	margin-bottom: $margin;
+	margin-bottom: var(--wpbf-margin);
 	.article-footer > *:last-child {
 		margin-bottom: 0;
 	}
@@ -220,10 +220,10 @@ body {
 // Stretched image default
 .wpbf-archive-content .wpbf-post-style-boxed.stretched {
 	.wpbf-post-image-wrapper {
-		margin-inline: -20px;
+		margin-inline: calc(-1 * var(--wpbf-padding));
 	}
 	.article-header > .wpbf-post-image-wrapper:first-child {
-		margin-top: -20px;
+		margin-top: calc(-1 * var(--wpbf-padding));
 	}
 }
 
@@ -232,17 +232,17 @@ body {
 // Plain style
 .wpbf-single-content .wpbf-post-style-plain {
 	#comments-title {
-		margin-top: $margin-medium;
-		padding-top: $margin-medium;
+		margin-top: var(--wpbf-margin-medium);
+		padding-top: var(--wpbf-padding-medium);
 		border-top: 10px solid $base-color-alt;
 	}
 	#reply-title {
-		padding-top: $padding-medium;
-		margin-top: $margin-medium;
+		padding-top: var(--wpbf-padding-medium);
+		margin-top: var(--wpbf-margin-medium);
 		border-top: 10px solid $base-color-alt;
 		display: block;
 		small {
-			font-size: $small-fontsize;
+			font-size: var(--wpbf-font-size-small);
 		}
 	}
 }
@@ -250,21 +250,21 @@ body {
 // Boxed style
 .wpbf-single-content .wpbf-post-style-boxed {
 	.wpbf-article-wrapper {
-		padding: $padding;
+		padding: var(--wpbf-padding);
 		background: $base-color-alt;
-		margin-bottom: $margin;
+		margin-bottom: var(--wpbf-margin);
 		.article-footer > *:last-child {
 			margin-bottom: 0;
 		}
 	}
 	.commentlist {
-		margin-top: $margin-medium;
+		margin-top: var(--wpbf-margin-medium);
 	}
 	#respond {
-		padding: $padding;
+		padding: var(--wpbf-padding);
 		background: $base-color-alt;
-		margin-bottom: $margin;
-		margin-top: $margin-medium;
+		margin-bottom: var(--wpbf-margin);
+		margin-top: var(--wpbf-margin-medium);
 		#commentform > p:last-of-type {
 			margin-bottom: 0;
 		}
@@ -274,10 +274,10 @@ body {
 // Stretched image default
 .wpbf-single-content .wpbf-post-style-boxed.stretched {
 	.wpbf-post-image-wrapper {
-		margin-inline: -20px;
+		margin-inline: calc(-1 * var(--wpbf-padding));
 	}
 	.article-header > .wpbf-post-image-wrapper:first-child {
-		margin-top: -20px;
+		margin-top: calc(-1 * var(--wpbf-padding));
 	}
 }
 
@@ -291,10 +291,10 @@ body {
 		list-style: none;
 	}
 	.children {
-		margin-inline-start: $margin;
+		margin-inline-start: var(--wpbf-margin);
 	}
 	#cancel-comment-reply-link {
-		margin: 0 10px;
+		margin: 0 var(--wpbf-margin-small);
 	}
 }
 
@@ -303,19 +303,19 @@ body {
 	position: relative;
 	padding: 25px;
 	border: 3px solid $base-color;
-	margin-bottom: $margin;
+	margin-bottom: var(--wpbf-margin);
 	.comment-edit-link {
 		position: absolute;
 		inset-inline-end: 20px;
 		top: 20px;
 	}
 	.comment-meta {
-		font-size: $small-fontsize;
-		margin-bottom: $margin;
+		font-size: var(--wpbf-font-size-small);
+		margin-bottom: var(--wpbf-margin);
 	}
 	.comment-content ul {
-		margin-bottom: $margin;
-		padding-inline-start: $padding-medium;
+		margin-bottom: var(--wpbf-margin);
+		padding-inline-start: var(--wpbf-padding-medium);
 		li {
 			list-style: disc;
 		}
@@ -324,7 +324,7 @@ body {
 		width: 65px;
 		@include border-radius(100%);
 		height: auto;
-		margin-inline-end: $margin-small;
+		margin-inline-end: var(--wpbf-margin-small);
 		display: inline-block;
 	}
 	.comment-author-info {
@@ -336,7 +336,7 @@ body {
 	}
 	.comment-time {
 		color: $brand-color-alt;
-		margin-inline-start: 5px;
+		margin-inline-start: var(--wpbf-margin-tiny);
 		a {
 			color: $brand-color-alt;
 		}
@@ -350,7 +350,7 @@ body {
 	position: relative;
 	padding: 25px;
 	border: 3px solid $base-color;
-	margin-bottom: $margin;
+	margin-bottom: var(--wpbf-margin);
 	a {
 		display: block;
 	}
@@ -358,7 +358,7 @@ body {
 		position: absolute;
 		inset-inline-end: 20px;
 		top: 20px;
-		font-size: $small-fontsize;
+		font-size: var(--wpbf-font-size-small);
 	}
 }
 
@@ -369,7 +369,7 @@ body {
 
 // Comment navigation
 .wpbf-comment-nav {
-	font-size: $small-fontsize;
+	font-size: var(--wpbf-font-size-small);
 	padding: 0;
 	.previous {
 		float: left; // Before Chrome 118 (see .wpbf-float-left).
@@ -395,8 +395,8 @@ body {
 .wpbf-sidebar,
 .elementor-widget-sidebar {
 	.widget {
-		margin-bottom: $margin;
-		padding: $padding;
+		margin-bottom: var(--wpbf-margin);
+		padding: var(--wpbf-padding);
 		background: $base-color-alt;
 	}
 }
@@ -467,15 +467,15 @@ body {
 
 // Blockquote
 blockquote {
-	margin-block: $margin;
-	margin-inline: $margin 0;
+	margin-block: var(--wpbf-margin);
+	margin-inline: var(--wpbf-margin) 0;
 	padding-block: 0;
-	padding-inline: $padding 0;
+	padding-inline: var(--wpbf-padding) 0;
 	border-inline-start: 5px solid $base-color;
 	font-style: italic;
 	cite {
 		opacity: 0.75;
-		font-size: $small-fontsize;
+		font-size: var(--wpbf-font-size-small);
 	}
 }
 
@@ -485,8 +485,8 @@ figure.alignright,
 div.alignright {
 	float: right; // Before Chrome 118 (see .wpbf-float-left).
 	float: inline-end;
-	margin-block: 0 $margin;
-	margin-inline: $margin 0;
+	margin-block: 0 var(--wpbf-margin);
+	margin-inline: var(--wpbf-margin) 0;
 }
 
 img.alignleft,
@@ -494,8 +494,8 @@ figure.alignleft,
 div.alignleft {
 	float: left; // Before Chrome 118 (see .wpbf-float-left).
 	float: inline-start;
-	margin-block: 0 $margin;
-	margin-inline: 0 $margin;
+	margin-block: 0 var(--wpbf-margin);
+	margin-inline: 0 var(--wpbf-margin);
 }
 
 img.aligncenter,
@@ -512,8 +512,8 @@ div.aligncenter {
 }
 
 .wp-caption-text {
-	font-size: $small-fontsize;
-	padding: $padding-small;
+	font-size: var(--wpbf-font-size-small);
+	padding: var(--wpbf-padding-small);
 }
 
 // Gallery
@@ -529,7 +529,7 @@ div.aligncenter {
 }
 
 .gallery {
-	margin-bottom: $margin;
+	margin-bottom: var(--wpbf-margin);
 }
 
 .gallery .gallery-item {
@@ -537,7 +537,7 @@ div.aligncenter {
 	float: inline-start;
 	margin-top: 0;
 	text-align: center;
-	padding: $padding-small;
+	padding: var(--wpbf-padding-small);
 }
 
 .gallery-columns-1 .gallery-item {
@@ -587,11 +587,11 @@ div.aligncenter {
 }
 
 .gallery .gallery-caption {
-	font-size: $tiny-fontsize;
+	font-size: var(--wpbf-font-size-tiny);
 }
 
 // Page links
 .page-links {
-	margin-bottom: $margin;
+	margin-bottom: var(--wpbf-margin);
 	clear: both;
 }

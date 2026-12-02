@@ -7,8 +7,8 @@
 }
 
 .wpbf-nav-wrapper {
-	padding-top: $padding;
-	padding-bottom: $padding;
+	padding-top: var(--wpbf-padding);
+	padding-bottom: var(--wpbf-padding);
 	position: relative;
 }
 
@@ -259,7 +259,7 @@
 .wpbf-page-footer {
 	.wpbf-menu {
 		a {
-			padding: $padding-small $padding;
+			padding: var(--wpbf-padding-small) var(--wpbf-padding);
 		}
 		> .menu-item {
 			float: left; // Before Chrome 118 (see .wpbf-float-left).
@@ -292,7 +292,7 @@
 	.logo-container {
 		display: none;
 		text-align: center;
-		padding: 0 $padding;
+		padding: 0 var(--wpbf-padding);
 		a {
 			padding: 0;
 		}
@@ -368,8 +368,8 @@
 }
 
 .wpbf-mobile-nav-wrapper {
-	padding-top: $padding;
-	padding-bottom: $padding;
+	padding-top: var(--wpbf-padding);
+	padding-bottom: var(--wpbf-padding);
 }
 
 // Hamburger & off-canvas toggle
@@ -390,7 +390,7 @@
 		text-align: center;
 	}
 	.wpbf-menu-toggle-container {
-		margin-top: $margin;
+		margin-top: var(--wpbf-margin);
 	}
 }
 
@@ -421,7 +421,7 @@
 	z-index: 111;
 	a {
 		display: block;
-		padding: $padding-small $padding;
+		padding: var(--wpbf-padding-small) var(--wpbf-padding);
 	}
 	.menu-item {
 		border-top: 1px solid $base-color;
@@ -450,7 +450,7 @@
 		cursor: pointer;
 		top: 0;
 		inset-inline-end: 0;
-		padding: $padding-small $padding;
+		padding: var(--wpbf-padding-small) var(--wpbf-padding);
 	}
 }
 
@@ -544,7 +544,7 @@
 
 /* Post navigation */
 .post-links {
-	margin-bottom: $margin;
+	margin-bottom: var(--wpbf-margin);
 }
 
 .next-post-link {
@@ -571,7 +571,7 @@
 		text-align: center;
 		background: $accent-color;
 		color: #fff;
-		font-size: $tiny-fontsize;
+		font-size: var(--wpbf-font-size-tiny);
 		position: relative;
 	}
 }

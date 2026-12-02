@@ -5,13 +5,13 @@ span.wpcf7-not-valid-tip {
 	inset-inline-start: 5px;
 	height: auto;
 	background: #fff;
-	font-size: $small-fontsize;
+	font-size: var(--wpbf-font-size-small);
 	color: $red;
 }
 
 div.wpcf7-response-output {
-	font-size: $small-fontsize;
-	padding: $padding-small;
+	font-size: var(--wpbf-font-size-small);
+	padding: var(--wpbf-padding-small);
 	margin: 0;
 	@include border-radius(2px);
 }
@@ -61,6 +61,6 @@ h1.elementor-heading-title, h2.elementor-heading-title, h3.elementor-heading-tit
 
 /* Yoast */
 #breadcrumbs {
-	font-size: $small-fontsize;
-	margin-bottom: $margin-small;
+	font-size: var(--wpbf-font-size-small);
+	margin-bottom: var(--wpbf-margin-small);
 }

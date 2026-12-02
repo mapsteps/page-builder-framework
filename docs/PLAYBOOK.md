@@ -105,7 +105,9 @@ For every change to the theme's or Premium's stylesheets (SCSS in `assets/`, Cus
 1. **Ask first.** Fix without asking only what's clearly missing or broken: the browser's default look, invisible,
    touching, cut off. Anything else, even "obvious" spacing, is asked first, one question at a time.
 2. **Extend, don't redo.** Keep how the existing CSS is laid out (rule order, selector lists, file and section). Use
-   the theme's variables (spacing, colors, font sizes). No new typed-in sizes: build them from what's already there.
+   the theme's CSS variables (`--wpbf-margin-*`, `--wpbf-padding-*`, `--wpbf-font-size-*`, colors; list in
+   `README.md`), not the SCSS ones and not typed-in sizes. Premium writes them with the old value as a fallback
+   (`var(--wpbf-padding, 20px)`, for older themes). A size the set doesn't have is the user's call.
 3. **Customizer reach.** For anything newly styled: if a Customizer setting styles its siblings (Theme Buttons, fields,
    colors), it must follow that setting too. Test with temporary values (`TESTING.md`), never by changing the user's
    settings.

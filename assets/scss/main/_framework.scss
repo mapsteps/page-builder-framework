@@ -10,20 +10,43 @@
 	--accent-color: #{$accent-color-val};
 	--accent-color-alt: #{$accent-color-alt-val};
 
-	// Margins
-	// --margin: 20px;
-	// --margin-xlarge: 120px;
-	// --margin-large: 80px;
-	// --margin-medium: 40px;
-	// --margin-small: 10px;
-	// --paragraph: 20px;
+	// Spacing: the sizes of the margin and padding helper classes (wpbf-margin-large ↔ --wpbf-margin-large), used by
+	// the theme's own CSS too. Margins and paddings start out the same and can be set apart.
+	--wpbf-margin-tiny: #{$margin-small * 0.5};
+	--wpbf-margin-small: #{$margin-small};
+	--wpbf-margin: #{$margin};
+	--wpbf-margin-medium: #{$margin-medium};
+	--wpbf-margin-large: #{$margin-large};
+	--wpbf-margin-xlarge: #{$margin-xlarge};
 
-	// // Paddings
-	// --padding: var(--margin);
-	// --padding-xlarge: var(--margin-xlarge);
-	// --padding-large: var(--margin-large);
-	// --padding-medium: var(--margin-medium);
-	// --padding-small: var(--margin-small);
+	--wpbf-padding-tiny: #{$padding-small * 0.5};
+	--wpbf-padding-small: #{$padding-small};
+	--wpbf-padding: #{$padding};
+	--wpbf-padding-medium: #{$padding-medium};
+	--wpbf-padding-large: #{$padding-large};
+	--wpbf-padding-xlarge: #{$padding-xlarge};
+
+	// Grid gaps: the sizes of the grid classes (wpbf-grid-small ↔ --wpbf-grid-gap-small). Each grid sets its own
+	// --wpbf-grid-gap from these (see Grid below).
+	--wpbf-grid-gap-default: #{$grid};
+	--wpbf-grid-gap-small: #{$grid-small};
+	--wpbf-grid-gap-medium: #{$grid-medium};
+	--wpbf-grid-gap-large: #{$grid-large};
+	--wpbf-grid-gap-xlarge: #{$grid-xlarge};
+
+	// Type.
+	--wpbf-font-size: #{$base-fontsize};
+	--wpbf-font-size-small: #{$small-fontsize};
+	--wpbf-font-size-tiny: #{$tiny-fontsize};
+	--wpbf-font-size-large: #{$bigger-fontsize};
+	--wpbf-font-size-h1: 32px;
+	--wpbf-font-size-h2: 28px;
+	--wpbf-font-size-h3: 24px;
+	--wpbf-font-size-h4: 20px;
+	--wpbf-font-size-h5: 18px;
+	--wpbf-font-size-h6: 16px;
+	--wpbf-line-height: #{$base-lineheight};
+	--wpbf-line-height-heading: #{$head-lineheight};
 }
 
 // Animation keyframes
@@ -59,7 +82,7 @@
 /* Container */
 .wpbf-container {
 	max-width: $large-screen-breakpoint;
-	padding: 0 $padding;
+	padding: 0 var(--wpbf-padding);
 }
 
 // Container modifier (center)
@@ -238,9 +261,9 @@ select {
 .wpbf-notice {
 	background: $base-color-alt;
 	border: 2px solid $base-color;
-	padding: 5px $padding-small;
+	padding: var(--wpbf-padding-tiny) var(--wpbf-padding-small);
 	border-radius: 4px;
-	margin-bottom: $margin;
+	margin-bottom: var(--wpbf-margin);
 	font-weight: 700;
 }
 
@@ -279,7 +302,7 @@ table,
 	border-spacing: 0;
 	width: 100%;
 	border: 1px solid $base-color;
-	margin-bottom: $margin;
+	margin-bottom: var(--wpbf-margin);
 }
 
 table th,
@@ -337,7 +360,7 @@ table thead th,
 
 // Basic gutter
 .wpbf-grid {
-	--wpbf-grid-gap: #{$grid};
+	--wpbf-grid-gap: var(--wpbf-grid-gap-default);
 	margin-inline-start: calc(-1 * var(--wpbf-grid-gap));
 	@include flex();
 	flex-wrap: wrap;
@@ -353,49 +376,49 @@ table thead th,
 }
 
 .wpbf-grid + .wpbf-grid {
-	margin-top: $grid;
+	margin-top: var(--wpbf-grid-gap-default);
 }
 
 // Divider: its own default size, set before the size classes below so one of them can change it
 // (wpbf-grid-divider wpbf-grid-large).
 .wpbf-grid-divider {
-	--wpbf-grid-gap: #{$divider};
+	--wpbf-grid-gap: var(--wpbf-padding); // The page's side space (.wpbf-container), so a divider grid never scrolls sideways.
 }
 
 // xLarge gutter
 .wpbf-grid-xlarge {
-	--wpbf-grid-gap: #{$grid-xlarge};
+	--wpbf-grid-gap: var(--wpbf-grid-gap-xlarge);
 }
 
 .wpbf-grid-xlarge + .wpbf-grid-xlarge {
-	margin-top: $grid-xlarge;
+	margin-top: var(--wpbf-grid-gap-xlarge);
 }
 
 // Large gutter
 .wpbf-grid-large {
-	--wpbf-grid-gap: #{$grid-large};
+	--wpbf-grid-gap: var(--wpbf-grid-gap-large);
 }
 
 .wpbf-grid-large + .wpbf-grid-large {
-	margin-top: $grid-large;
+	margin-top: var(--wpbf-grid-gap-large);
 }
 
 // Medium gutter
 .wpbf-grid-medium {
-	--wpbf-grid-gap: #{$grid-medium};
+	--wpbf-grid-gap: var(--wpbf-grid-gap-medium);
 }
 
 .wpbf-grid-medium + .wpbf-grid-medium {
-	margin-top: $grid-medium;
+	margin-top: var(--wpbf-grid-gap-medium);
 }
 
 // Small gutter
 .wpbf-grid-small {
-	--wpbf-grid-gap: #{$grid-small};
+	--wpbf-grid-gap: var(--wpbf-grid-gap-small);
 }
 
 .wpbf-grid-small + .wpbf-grid-small {
-	margin-top: $grid-small;
+	margin-top: var(--wpbf-grid-gap-small);
 }
 
 // Collapse gutter
@@ -569,182 +592,182 @@ table thead th,
 
 // Xl
 .wpbf-margin-xlarge {
-	margin-top: $margin-xlarge;
-	margin-bottom: $margin-xlarge;
+	margin-top: var(--wpbf-margin-xlarge);
+	margin-bottom: var(--wpbf-margin-xlarge);
 }
 .wpbf-margin-xlarge-top {
-	margin-top: $margin-xlarge;
+	margin-top: var(--wpbf-margin-xlarge);
 }
 .wpbf-margin-xlarge-bottom {
-	margin-bottom: $margin-xlarge;
+	margin-bottom: var(--wpbf-margin-xlarge);
 }
 .wpbf-margin-xlarge-left {
-	margin-inline-start: $margin-xlarge;
+	margin-inline-start: var(--wpbf-margin-xlarge);
 }
 .wpbf-margin-xlarge-right {
-	margin-inline-end: $margin-xlarge;
+	margin-inline-end: var(--wpbf-margin-xlarge);
 }
 
 // Large
 .wpbf-margin-large {
-	margin-top: $margin-large;
-	margin-bottom: $margin-large;
+	margin-top: var(--wpbf-margin-large);
+	margin-bottom: var(--wpbf-margin-large);
 }
 .wpbf-margin-large-top {
-	margin-top: $margin-large;
+	margin-top: var(--wpbf-margin-large);
 }
 .wpbf-margin-large-bottom {
-	margin-bottom: $margin-large;
+	margin-bottom: var(--wpbf-margin-large);
 }
 .wpbf-margin-large-left {
-	margin-inline-start: $margin-large;
+	margin-inline-start: var(--wpbf-margin-large);
 }
 .wpbf-margin-large-right {
-	margin-inline-end: $margin-large;
+	margin-inline-end: var(--wpbf-margin-large);
 }
 
 // Medium
 .wpbf-margin-medium {
-	margin-top: $margin-medium;
-	margin-bottom: $margin-medium;
+	margin-top: var(--wpbf-margin-medium);
+	margin-bottom: var(--wpbf-margin-medium);
 }
 .wpbf-margin-medium-top {
-	margin-top: $margin-medium;
+	margin-top: var(--wpbf-margin-medium);
 }
 .wpbf-margin-medium-bottom {
-	margin-bottom: $margin-medium;
+	margin-bottom: var(--wpbf-margin-medium);
 }
 .wpbf-margin-medium-left {
-	margin-inline-start: $margin-medium;
+	margin-inline-start: var(--wpbf-margin-medium);
 }
 .wpbf-margin-medium-right {
-	margin-inline-end: $margin-medium;
+	margin-inline-end: var(--wpbf-margin-medium);
 }
 
 // Regular
 .wpbf-margin {
-	margin-top: $margin;
-	margin-bottom: $margin;
+	margin-top: var(--wpbf-margin);
+	margin-bottom: var(--wpbf-margin);
 }
 .wpbf-margin-top {
-	margin-top: $margin;
+	margin-top: var(--wpbf-margin);
 }
 .wpbf-margin-bottom {
-	margin-bottom: $margin;
+	margin-bottom: var(--wpbf-margin);
 }
 .wpbf-margin-left {
-	margin-inline-start: $margin;
+	margin-inline-start: var(--wpbf-margin);
 }
 .wpbf-margin-right {
-	margin-inline-end: $margin;
+	margin-inline-end: var(--wpbf-margin);
 }
 
 // Small
 .wpbf-margin-small {
-	margin-top: $margin-small;
-	margin-bottom: $margin-small;
+	margin-top: var(--wpbf-margin-small);
+	margin-bottom: var(--wpbf-margin-small);
 }
 .wpbf-margin-small-top {
-	margin-top: $margin-small;
+	margin-top: var(--wpbf-margin-small);
 }
 .wpbf-margin-small-bottom {
-	margin-bottom: $margin-small;
+	margin-bottom: var(--wpbf-margin-small);
 }
 .wpbf-margin-small-left {
-	margin-inline-start: $margin-small;
+	margin-inline-start: var(--wpbf-margin-small);
 }
 .wpbf-margin-small-right {
-	margin-inline-end: $margin-small;
+	margin-inline-end: var(--wpbf-margin-small);
 }
 
 /* Paddings */
 
 // Xl
 .wpbf-padding-xlarge {
-	padding-top: $padding-xlarge;
-	padding-bottom: $padding-xlarge;
+	padding-top: var(--wpbf-padding-xlarge);
+	padding-bottom: var(--wpbf-padding-xlarge);
 }
 .wpbf-padding-xlarge-top {
-	padding-top: $padding-xlarge;
+	padding-top: var(--wpbf-padding-xlarge);
 }
 .wpbf-padding-xlarge-bottom {
-	padding-bottom: $padding-xlarge;
+	padding-bottom: var(--wpbf-padding-xlarge);
 }
 .wpbf-padding-xlarge-left {
-	padding-inline-start: $padding-xlarge;
+	padding-inline-start: var(--wpbf-padding-xlarge);
 }
 .wpbf-padding-xlarge-right {
-	padding-inline-end: $padding-xlarge;
+	padding-inline-end: var(--wpbf-padding-xlarge);
 }
 
 // Large
 .wpbf-padding-large {
-	padding-top: $padding-large;
-	padding-bottom: $padding-large;
+	padding-top: var(--wpbf-padding-large);
+	padding-bottom: var(--wpbf-padding-large);
 }
 .wpbf-padding-large-top {
-	padding-top: $padding-large;
+	padding-top: var(--wpbf-padding-large);
 }
 .wpbf-padding-large-bottom {
-	padding-bottom: $padding-large;
+	padding-bottom: var(--wpbf-padding-large);
 }
 .wpbf-padding-large-left {
-	padding-inline-start: $padding-large;
+	padding-inline-start: var(--wpbf-padding-large);
 }
 .wpbf-padding-large-right {
-	padding-inline-end: $padding-large;
+	padding-inline-end: var(--wpbf-padding-large);
 }
 
 // Medium
 .wpbf-padding-medium {
-	padding-top: $padding-medium;
-	padding-bottom: $padding-medium;
+	padding-top: var(--wpbf-padding-medium);
+	padding-bottom: var(--wpbf-padding-medium);
 }
 .wpbf-padding-medium-top {
-	padding-top: $padding-medium;
+	padding-top: var(--wpbf-padding-medium);
 }
 .wpbf-padding-medium-bottom {
-	padding-bottom: $padding-medium;
+	padding-bottom: var(--wpbf-padding-medium);
 }
 .wpbf-padding-medium-left {
-	padding-inline-start: $padding-medium;
+	padding-inline-start: var(--wpbf-padding-medium);
 }
 .wpbf-padding-medium-right {
-	padding-inline-end: $padding-medium;
+	padding-inline-end: var(--wpbf-padding-medium);
 }
 
 // Regular
 .wpbf-padding {
-	padding-top: $padding;
-	padding-bottom: $padding;
+	padding-top: var(--wpbf-padding);
+	padding-bottom: var(--wpbf-padding);
 }
 .wpbf-padding-top {
-	padding-top: $padding;
+	padding-top: var(--wpbf-padding);
 }
 .wpbf-padding-bottom {
-	padding-bottom: $padding;
+	padding-bottom: var(--wpbf-padding);
 }
 .wpbf-padding-left {
-	padding-inline-start: $padding;
+	padding-inline-start: var(--wpbf-padding);
 }
 .wpbf-padding-right {
-	padding-inline-end: $padding;
+	padding-inline-end: var(--wpbf-padding);
 }
 
 // Small
 .wpbf-padding-small {
-	padding-top: $padding-small;
-	padding-bottom: $padding-small;
+	padding-top: var(--wpbf-padding-small);
+	padding-bottom: var(--wpbf-padding-small);
 }
 .wpbf-padding-small-top {
-	padding-top: $padding-small;
+	padding-top: var(--wpbf-padding-small);
 }
 .wpbf-padding-small-bottom {
-	padding-bottom: $padding-small;
+	padding-bottom: var(--wpbf-padding-small);
 }
 .wpbf-padding-small-left {
-	padding-inline-start: $padding-small;
+	padding-inline-start: var(--wpbf-padding-small);
 }
 .wpbf-padding-small-right {
-	padding-inline-end: $padding-small;
+	padding-inline-end: var(--wpbf-padding-small);
 }

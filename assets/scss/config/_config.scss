@@ -65,19 +65,10 @@ $grid-medium: 25px;
 $grid-small: 15px;
 $divider: 20px;
 
-// Variables
-// $margin:					var(--margin);
-// $margin-xlarge:				var(--margin-xlarge);
-// $margin-large:				var(--margin-large);
-// $margin-medium:				var(--margin-medium);
-// $margin-small:				var(--margin-small);
-// $paragraph:					var(--paragraph);
-
-// $padding:					var(--padding);
-// $padding-xlarge:			var(--padding-xlarge);
-// $padding-large:				var(--padding-large);
-// $padding-medium:			var(--padding-medium);
-// $padding-small:				var(--padding-small);
+// The spacing, grid and type values above (and the heading sizes) reach the browser as CSS variables (--wpbf-margin,
+// --wpbf-padding-small, --wpbf-grid-gap-large, --wpbf-font-size-small …, set in main/_framework.scss): write those
+// in the stylesheets. These SCSS variables stay as plain values for the :root block and for child themes that
+// compile against this file.
 
 /* Breakpoints */
 

@@ -75,6 +75,16 @@ How to use it:
   CSS that sets the old `margin-left` / `padding-left` on grids still wins as before (same selectors, checked);
   `.my-grid { --wpbf-grid-gap: 20px; }` is the simpler way now. A gap class only works together with `wpbf-grid`
   (as the theme and Premium always use it): on its own it sets the variable, no margin or padding.
+- **Spacing and type sizes as CSS variables** (theme and Premium): `--wpbf-margin-tiny` … `-xlarge` and
+  `--wpbf-padding-tiny` … `-xlarge` (5, 10, 20, 40, 80, 120px), `--wpbf-grid-gap-default` / `-small` / `-medium` /
+  `-large` / `-xlarge`, `--wpbf-font-size` / `-small` / `-tiny` / `-large` / `-h1` … `-h6`, `--wpbf-line-height` /
+  `-heading`, set on `:root` (list: `README.md`). The theme's CSS uses them where it used the same sizes before.
+  Nothing looks different (checked: every built rule resolves to the same values, and every Test Index page measured
+  before/after). Same selectors, so Customizer settings and custom CSS win as before. New: a site's or child theme's
+  CSS can change these variables (on `:root` or on a section) and the theme's sizes follow; the names are kept from
+  now on. Premium uses them with the old values as a fallback, so it looks the same on older themes. The SCSS
+  variables (`$margin`, `$small-fontsize` …) stay as they were, for child themes that compile against them;
+  Premium's unused copy of them is gone (only its own build used it).
 
 ### Removed (could matter to child themes, custom code or other plugins)
 

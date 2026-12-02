@@ -57,12 +57,13 @@ old themes stays out of it. Order:
    toggle dot, `section-types.scss`: the sliding panes). Left on purpose: centering (`left: 50%`),
    full-width boxes, spinners, WordPress's "Align text right" (stays right, as in WordPress), the tooltip pointer
    (placed by script from the left).
-4. **Spacing and type as CSS variables** (section 4 has the list of typed-in values): about 290 typed-in px values and
-   SCSS variables that never reach the browser (the CSS-variable version is already sitting commented out in
-   `assets/scss/config/_config.scss`). One set like the colors (`--wpbf-…`); later spacing options in the Customizer
-   become simple. Same step: Premium's copy of that file (`assets/scss/fragments/_config.scss`) holds most of the
-   theme's variables but uses only a few (none of the grid, divider, breakpoint or font ones): trim it to what Premium
-   uses, or have Premium use the theme's CSS variables instead of a copy.
+4. **Spacing and type as CSS variables:** done (December 2, 2026). `--wpbf-margin-*` and `--wpbf-padding-*` (tiny 5
+   … xlarge 120px, named as the helper classes; two sets, the user's decision), `--wpbf-grid-gap-*`, `--wpbf-font-size*`
+   (incl. h1–h6), `--wpbf-line-height*` on `:root`, used by the theme's CSS (WooCommerce, EDD, LifterLMS too) and by
+   Premium (with fallbacks for older themes; its copied config trimmed). The SCSS variables stay as plain values (child
+   themes). Same look: every built rule resolves to the same values, every Test Index page measured before/after
+   (`bin/measure/`). Kept typed on purpose: positions, component sizes (fields, buttons, tables, badges, icons),
+   `em` values, in-between sizes (section 4).
 5. **Who wins, as a rule:** the theme's default styles stay weak on purpose (`:where()`, as in the Theme Buttons fix),
    so saved Customizer settings and a site's own CSS win without special cases, and WooCommerce/EDD are beaten only as
    much as needed. Written into the playbook's stylesheet rules once agreed; applied as files are touched.
@@ -138,18 +139,21 @@ errors tied to their fields, reduced motion respected, zoom to 200%.
 
 ## 4. Spacing and type system
 
-Part of "Start here: the CSS foundation" (step 4); the list below is what it has to replace.
+The sizes are CSS variables now (step 4 of the CSS foundation). Open:
 
-Colors have one set of variables; spacing and font sizes don't (values scattered across the SCSS and the Customizer
-CSS). One small set of sizes, like the colors. Then replace the typed-in and copied values:
-
-WooCommerce layer: 44px several times, button/field paddings repeated (also the disabled-button padding), badge
-sizes, 2.13's restored sizes (64px pictures, 50px page numbers, 200px comment field, 45px avatar, 9px 12px address,
-`$margin-small - 5`), `'40px'` in the Customizer
-PHP. EDD blocks: 13px 15px and 14px 16px copied, show-password `top/right: 3px` (physical side), block checkout button
-56px. EDD orange `#c2410c` typed twice; info blue `$blue` a typed copy of the accent; sub-menu separator `#f1f5f9`
-typed (`header.php`); LifterLMS compares against typed `#2563eb`; Caps Lock warning paddings; EDD focus ring style
-copied. Rules that only repeat WooCommerce's own (out-of-stock color, `--wc-form-border-width`, onsale radius).
+- **In-between sizes** (the user's decision: kept for now, December 2, 2026): round to the scale or keep? 8px table cells
+  and paddings (10), 12px (small button sides), 13px 15px field paddings (copied from WooCommerce/EDD), 15px (breadcrumbs,
+  large table cells, LifterLMS buttons), 18px 20px (large button), 25px (two content boxes, LifterLMS plan
+  description), 30/32px. Rounding moves things by a few pixels on every site: a design change with an upgrade note.
+- **Customizer CSS** still prints a few fixed sizes that are steps of the scale (Woo quantity 10px, add-to-cart form
+  20px, tabs 40px): could use the variables, so a later spacing option reaches them too.
+- **Component variables** for copied values, e.g. `--wpbf-field-padding` (13px 15px in three files).
+- Copied values and colors (from the WooCommerce redo). WooCommerce layer: 44px several times, button/field paddings
+  repeated (also the disabled-button padding), badge sizes, 2.13's restored sizes (64px pictures, 50px page numbers,
+  200px comment field, 45px avatar, 9px 12px address), `'40px'` in the Customizer PHP. EDD blocks: 13px 15px and 14px 16px copied, show-password `top/right: 3px` (physical side), block checkout button
+  56px. EDD orange `#c2410c` typed twice; info blue `$blue` a typed copy of the accent; sub-menu separator `#f1f5f9`
+  typed (`header.php`); LifterLMS compares against typed `#2563eb`; Caps Lock warning paddings; EDD focus ring style
+  copied. Rules that only repeat WooCommerce's own (out-of-stock color, `--wc-form-border-width`, onsale radius).
 
 ## 5. Features and design (the user's decisions)
 

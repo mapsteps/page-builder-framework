@@ -14,7 +14,7 @@
 // Separator
 .wp-block-separator {
 	max-width: 280px;
-	margin: $margin-medium auto;
+	margin: var(--wpbf-margin-medium) auto;
 	border: none;
 	background: $base-color;
 	height: 2px;
@@ -36,24 +36,24 @@
 // Blockquote
 .wp-block-quote.is-large,
 .wp-block-quote.is-style-large {
-	margin-block: $margin;
-	margin-inline: $margin 0;
+	margin-block: var(--wpbf-margin);
+	margin-inline: var(--wpbf-margin) 0;
 	padding-block: 0;
-	padding-inline: $padding 0;
+	padding-inline: var(--wpbf-padding) 0;
 }
 
 // "Align text left" / "Align text right" stay left / right, also in right-to-left (WordPress keeps these settings
 // physical): the line and indent follow the text to its side.
 .wp-block-quote.has-text-align-left {
-	margin: $margin 0 $margin $margin;
-	padding: 0 0 0 $padding;
+	margin: var(--wpbf-margin) 0 var(--wpbf-margin) var(--wpbf-margin);
+	padding: 0 0 0 var(--wpbf-padding);
 	border: none;
 	border-left: 5px solid $base-color;
 }
 
 .wp-block-quote.has-text-align-right {
-	margin: $margin $margin $margin 0;
-	padding: 0 $padding 0 0;
+	margin: var(--wpbf-margin) var(--wpbf-margin) var(--wpbf-margin) 0;
+	padding: 0 var(--wpbf-padding) 0 0;
 	border: none;
 	border-right: 5px solid $base-color;
 }
@@ -67,15 +67,15 @@
 // Pullquote
 .wp-block-pullquote {
 	blockquote {
-		padding: 0 $padding;
+		padding: 0 var(--wpbf-padding);
 		margin: 0;
 		border-inline-start: none;
 	}
 }
 
 .wp-block-pullquote {
-	margin: $margin-medium 0;
-	padding: $padding 0;
+	margin: var(--wpbf-margin-medium) 0;
+	padding: var(--wpbf-padding) 0;
 	border-top: 5px solid $base-color;
 	border-bottom: 5px solid $base-color;
 }
@@ -83,29 +83,29 @@
 // Captions
 .wp-block-image figcaption,
 .wp-block-table figcaption {
-	margin-top: $margin-small;
-	margin-bottom: $margin;
+	margin-top: var(--wpbf-margin-small);
+	margin-bottom: var(--wpbf-margin);
 	text-align: center;
-	font-size: $small-fontsize;
+	font-size: var(--wpbf-font-size-small);
 }
 
 .blocks-gallery-caption {
 	margin-top: 0;
-	margin-bottom: $margin;
+	margin-bottom: var(--wpbf-margin);
 	text-align: center;
 	width: 100%;
-	font-size: $small-fontsize;
+	font-size: var(--wpbf-font-size-small);
 }
 
 // Image
 .wp-block-image {
-	margin-bottom: $margin;
+	margin-bottom: var(--wpbf-margin);
 }
 
 // Buttons
 .wp-block-button,
 .wp-block-buttons {
-	margin-bottom: $margin;
+	margin-bottom: var(--wpbf-margin);
 }
 
 .wp-block-button__link {
@@ -120,13 +120,13 @@
 
 // Media & text
 .wp-block-media-text {
-	margin-bottom: $margin;
+	margin-bottom: var(--wpbf-margin);
 }
 
 // Cover
 .wp-block-cover {
-	margin-bottom: $margin;
-	padding: $padding;
+	margin-bottom: var(--wpbf-margin);
+	padding: var(--wpbf-padding);
 	// We need to set the inner container width because WordPress sets it to 100%.
 	// This is needed to keep the content of wide & full-width blocks contained.
 	.wp-block-cover__inner-container {
@@ -150,16 +150,16 @@
 	.wp-block-group__inner-container {
 		max-width: 1200px;
 		margin: 0 auto;
-		padding-inline: $padding;
+		padding-inline: var(--wpbf-padding);
 	}
 }
 
 // Let's apply some margin & padding if we have a background color.
 .wp-block-group.has-background {
 	.wp-block-group__inner-container {
-		margin-bottom: $margin;
-		padding-top: $padding;
-		padding-bottom: $padding;
+		margin-bottom: var(--wpbf-margin);
+		padding-top: var(--wpbf-padding);
+		padding-bottom: var(--wpbf-padding);
 	}
 }
 
