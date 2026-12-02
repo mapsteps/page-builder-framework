@@ -304,7 +304,7 @@ Rules decided for good (Accent Color, Premium switched off) are in `PLAYBOOK.md`
   only switch on, a page can't opt out; on multisite, subsites take the CSS-file setting from the main site. The
   "Compile inline CSS" label stays. Parked (the user knows): "Remove Featured Image" exists in Premium and in the
   theme's post layout; the Blog Layouts tab only unlocks Customizer sections.
-- Rename to **Pure Base Framework** ("formerly Page Builder Framework"), decided November 19, 2026; domains
+- Rename to **Pure Base Framework** ("formerly Page Builder Framework"), decided November 19, 2026, confirmed December 2, 2026; domains
   purebaseframework.com, purebase.io, purebase.dev, purebase.ai. Never change the WordPress.org slug, the `wpbf`
   prefix or option names; keep "Page Builder Framework" in the readme for search; wp-pagebuilderframework.com stays
   (redirects later). Premium's license checks use the old domain: ship the new domain in a Premium update well before
