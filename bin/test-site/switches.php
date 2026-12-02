@@ -536,6 +536,15 @@ function pbf_test_switches() {
 				'premium'  => true,
 				'settings' => array( 'wpbf_clean_head' => array( 'remove_woo_scripts' ) ),
 			),
+			'breakpoints' => array(
+				'label'    => 'Custom breakpoints: phone 600px, medium 900px, desktop 1100px',
+				'premium'  => true,
+				'settings' => array(
+					'wpbf_breakpoint_mobile'  => '600',
+					'wpbf_breakpoint_medium'  => '900',
+					'wpbf_breakpoint_desktop' => '1100',
+				),
+			),
 			'full-width-pages' => array(
 				'label'    => 'Every page full width, without title',
 				'premium'  => true,

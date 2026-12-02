@@ -11,7 +11,15 @@ How to use it:
 
 ## Not released yet (since theme 2.14 and Premium 2.12)
 
-(Nothing yet.)
+### Looks different
+
+- **Premium with custom breakpoints** (Theme Settings → Breakpoints): the phone/tablet CSS is now the theme's own
+  (`css/min/responsive-min.css`, with the site's widths), not Premium's copy from 2021. Sites with custom breakpoints
+  get what the theme changed since then, as sites without them already have: wide blocks on pages without sidebar
+  as wide as on other sites (`width: auto` was missing), the grid divider in the theme's border color
+  (was a fixed gray `#d9d9e0`), and on phones the pre-header's menus centered and wrapping with their sub menus hidden,
+  the footer's menus wrapping. With an older theme (before 2.12.2), or if the theme's file is missing or written with
+  other widths, Premium prints its old copy as before (now frozen in `inc/customizer/legacy/responsive.php`).
 
 ## Released
 

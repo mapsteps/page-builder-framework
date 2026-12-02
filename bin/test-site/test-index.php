@@ -179,6 +179,7 @@ function pbf_test_index_entries() {
 			array( 'Customizer CSS as a file (Premium)', '', 'css-file' ),
 			array( 'No WooCommerce files outside the shop (Premium)', 'blog/', 'no-woo-elsewhere' ),
 			array( 'Every page full width without title (Premium Theme Settings)', 'post:page-sidebar-right', 'full-width-pages' ),
+			array( 'Custom breakpoints 600 / 900 / 1100 (Premium Theme Settings)', '', 'breakpoints', 'Resize the window: the menu, grids and footer switch at these widths.' ),
 		),
 	);
 

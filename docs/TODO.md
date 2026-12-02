@@ -40,12 +40,11 @@ for existing sites** at the defaults (same look, existing class names keep worki
 untouched); before/after on the Test Index for each step, left to right and right to left. Premium's frozen copy for
 old themes stays out of it. Order:
 
-1. **One source for the responsive CSS.** The theme's `assets/scss/responsive/_responsive.scss` (772 lines) and
-   Premium's `inc/customizer/responsive.php` (763 lines, printed when custom breakpoints are set) are near copies: every
-   responsive change has to be made twice, or sites with custom breakpoints silently miss it. Instead Premium takes the
-   theme's built `responsive-min.css` and only swaps the breakpoint numbers. Same step: media queries in one style (a
-   mix of variables and typed-in `768px` / `769px` today; also the WooCommerce layer's `@media (min-width: 769px)`,
-   which ignores Premium's breakpoints).
+1. **One source for the responsive CSS:** done for the main file (Premium reads the theme's `responsive-min.css` and
+   swaps the widths; its old copy is frozen in `inc/customizer/legacy/responsive.php`). Left (step 1b): four
+   stylesheets with typed-in widths that ignore Premium's custom breakpoints: EDD `@media (min-width: 768px)` (768
+   where 769 is meant), LifterLMS and the WooCommerce layer `(min-width: 769px)` (Woo also `(max-width: 480px)`), the
+   post list `(max-width: 768px)`. Plan: move those rules where the custom widths reach them.
 2. **Grid redo on flexbox with gaps, written start/end** (was in section 6). The grid classes (`.wpbf-grid`,
    `wpbf-1-*`, `wpbf-small-*` …, gutters, divider) keep their names and look, only the inside changes (floats and
    negative `margin-left` / `padding-left` today). Fixes on the way: the right-to-left sideways scroll on nearly every
@@ -271,6 +270,9 @@ upgrade note, and theme and Premium then require each other's 3.0. Before removi
 - Premium's frozen CSS for themes before 2.12.2 (`inc/customizer/legacy/styles.php` and the
   `wpbf_premium_theme_ready()` fallback): Premium needs a recent theme; on an older one it only shows "please update
   the theme".
+- Premium's frozen responsive CSS for custom breakpoints (`inc/customizer/legacy/responsive.php`, the user's decision,
+  December 2, 2026): used on themes before 2.12.2 or when the theme's `responsive-min.css` can't be read; in 3.0
+  Premium always uses the theme's file.
 - The theme's Kirki safety net for Premium 2.9 and older (`Customizer/Compatibility/kirki-compatibility.php`) and
   Premium's Kirki branch in `inc/customizer/controls/settings-compatibility.php`.
 - Old-settings conversions: theme and Premium `inc/backwards-compatibility.php` (incl. the commented-out conversion).
