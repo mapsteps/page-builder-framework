@@ -103,8 +103,7 @@
 
 	// Wide aligned images
 	.wpbf-no-sidebar .alignwide {
-		margin-left: -50px;
-		margin-right: -50px;
+		margin-inline: -50px;
 		max-width: unset;
 		width: auto;
 	}
@@ -216,8 +215,7 @@
 
 	// Wide aligned images
 	.wpbf-no-sidebar .alignwide {
-		margin-left: -75px;
-		margin-right: -75px;
+		margin-inline: -75px;
 	}
 
 	/* Sidebar */
@@ -433,10 +431,10 @@
 		margin-bottom: $margin-large;
 	}
 	.wpbf-margin-xlarge-left {
-		margin-left: $margin-large;
+		margin-inline-start: $margin-large;
 	}
 	.wpbf-margin-xlarge-right {
-		margin-right: $margin-large;
+		margin-inline-end: $margin-large;
 	}
 
 	/* Padding */
@@ -451,10 +449,10 @@
 		padding-bottom: $padding-large;
 	}
 	.wpbf-padding-xlarge-left {
-		padding-left: $padding-large;
+		padding-inline-start: $padding-large;
 	}
 	.wpbf-padding-xlarge-right {
-		padding-right: $padding-large;
+		padding-inline-end: $padding-large;
 	}
 
 }
@@ -474,10 +472,10 @@
 		margin-bottom: $margin-medium;
 	}
 	.wpbf-margin-large-left {
-		margin-left: $margin-medium;
+		margin-inline-start: $margin-medium;
 	}
 	.wpbf-margin-large-right {
-		margin-right: $margin-medium;
+		margin-inline-end: $margin-medium;
 	}
 	.wpbf-margin-xlarge-top {
 		margin-top: $margin-medium;
@@ -486,10 +484,10 @@
 		margin-bottom: $margin-medium;
 	}
 	.wpbf-margin-xlarge-left {
-		margin-left: $margin-medium;
+		margin-inline-start: $margin-medium;
 	}
 	.wpbf-margin-xlarge-right {
-		margin-right: $margin-medium;
+		margin-inline-end: $margin-medium;
 	}
 
 	/* Padding */
@@ -504,10 +502,10 @@
 		padding-bottom: $padding-medium;
 	}
 	.wpbf-padding-large-left {
-		padding-left: $padding-medium;
+		padding-inline-start: $padding-medium;
 	}
 	.wpbf-padding-large-right {
-		padding-right: $padding-medium;
+		padding-inline-end: $padding-medium;
 	}
 	.wpbf-padding-xlarge-top {
 		padding-top: $padding-medium;
@@ -516,10 +514,10 @@
 		padding-bottom: $padding-medium;
 	}
 	.wpbf-padding-xlarge-left {
-		padding-left: $padding-medium;
+		padding-inline-start: $padding-medium;
 	}
 	.wpbf-padding-xlarge-right {
-		padding-right: $padding-medium;
+		padding-inline-end: $padding-medium;
 	}
 
 }
@@ -623,10 +621,10 @@
 		margin-bottom: $margin;
 	}
 	.wpbf-margin-large-left {
-		margin-left: $margin;
+		margin-inline-start: $margin;
 	}
 	.wpbf-margin-large-right {
-		margin-right: $margin;
+		margin-inline-end: $margin;
 	}
 	.wpbf-margin-medium-top {
 		margin-top: $margin;
@@ -635,10 +633,10 @@
 		margin-bottom: $margin;
 	}
 	.wpbf-margin-medium-left {
-		margin-left: $margin;
+		margin-inline-start: $margin;
 	}
 	.wpbf-margin-medium-right {
-		margin-right: $margin;
+		margin-inline-end: $margin;
 	}
 	.wpbf-margin-xlarge-top {
 		margin-top: $margin;
@@ -647,10 +645,10 @@
 		margin-bottom: $margin;
 	}
 	.wpbf-margin-xlarge-left {
-		margin-left: $margin;
+		margin-inline-start: $margin;
 	}
 	.wpbf-margin-xlarge-right {
-		margin-right: $margin;
+		margin-inline-end: $margin;
 	}
 
 	/* Padding */
@@ -665,10 +663,10 @@
 		padding-bottom: $padding;
 	}
 	.wpbf-padding-large-left {
-		padding-left: $padding;
+		padding-inline-start: $padding;
 	}
 	.wpbf-padding-large-right {
-		padding-right: $padding;
+		padding-inline-end: $padding;
 	}
 	.wpbf-padding-medium-top {
 		padding-top: $padding;
@@ -677,10 +675,10 @@
 		padding-bottom: $padding;
 	}
 	.wpbf-padding-medium-left {
-		padding-left: $padding;
+		padding-inline-start: $padding;
 	}
 	.wpbf-padding-medium-right {
-		padding-right: $padding;
+		padding-inline-end: $padding;
 	}
 	.wpbf-padding-xlarge-top {
 		padding-top: $padding;
@@ -689,10 +687,10 @@
 		padding-bottom: $padding;
 	}
 	.wpbf-padding-xlarge-left {
-		padding-left: $padding;
+		padding-inline-start: $padding;
 	}
 	.wpbf-padding-xlarge-right {
-		padding-right: $padding;
+		padding-inline-end: $padding;
 	}
 
 }

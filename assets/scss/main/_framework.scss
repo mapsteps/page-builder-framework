@@ -64,8 +64,7 @@
 
 // Container modifier (center)
 .wpbf-container-center {
-	margin-left: auto;
-	margin-right: auto;
+	margin-inline: auto;
 }
 
 // Clearfix
@@ -92,11 +91,11 @@
 
 /* Floats */
 .wpbf-float-left {
-	float: left;
+	float: inline-start;
 }
 
 .wpbf-float-right {
-	float: right;
+	float: inline-end;
 }
 
 [class*='wpbf-float-'] {
@@ -289,7 +288,7 @@ table td,
 // Alignments
 table th,
 .wpbf-table th {
-	text-align: left;
+	text-align: start;
 	background: $base-color-alt;
 }
 
@@ -522,10 +521,10 @@ table thead th,
 
 /* Text modifier */
 .wpbf-text-left {
-	text-align: left;
+	text-align: start;
 }
 .wpbf-text-right {
-	text-align: right;
+	text-align: end;
 }
 .wpbf-text-center {
 	text-align: center;
@@ -575,10 +574,10 @@ table thead th,
 	margin-bottom: $margin-xlarge;
 }
 .wpbf-margin-xlarge-left {
-	margin-left: $margin-xlarge;
+	margin-inline-start: $margin-xlarge;
 }
 .wpbf-margin-xlarge-right {
-	margin-right: $margin-xlarge;
+	margin-inline-end: $margin-xlarge;
 }
 
 // Large
@@ -593,10 +592,10 @@ table thead th,
 	margin-bottom: $margin-large;
 }
 .wpbf-margin-large-left {
-	margin-left: $margin-large;
+	margin-inline-start: $margin-large;
 }
 .wpbf-margin-large-right {
-	margin-right: $margin-large;
+	margin-inline-end: $margin-large;
 }
 
 // Medium
@@ -611,10 +610,10 @@ table thead th,
 	margin-bottom: $margin-medium;
 }
 .wpbf-margin-medium-left {
-	margin-left: $margin-medium;
+	margin-inline-start: $margin-medium;
 }
 .wpbf-margin-medium-right {
-	margin-right: $margin-medium;
+	margin-inline-end: $margin-medium;
 }
 
 // Regular
@@ -629,10 +628,10 @@ table thead th,
 	margin-bottom: $margin;
 }
 .wpbf-margin-left {
-	margin-left: $margin;
+	margin-inline-start: $margin;
 }
 .wpbf-margin-right {
-	margin-right: $margin;
+	margin-inline-end: $margin;
 }
 
 // Small
@@ -647,10 +646,10 @@ table thead th,
 	margin-bottom: $margin-small;
 }
 .wpbf-margin-small-left {
-	margin-left: $margin-small;
+	margin-inline-start: $margin-small;
 }
 .wpbf-margin-small-right {
-	margin-right: $margin-small;
+	margin-inline-end: $margin-small;
 }
 
 /* Paddings */
@@ -667,10 +666,10 @@ table thead th,
 	padding-bottom: $padding-xlarge;
 }
 .wpbf-padding-xlarge-left {
-	padding-left: $padding-xlarge;
+	padding-inline-start: $padding-xlarge;
 }
 .wpbf-padding-xlarge-right {
-	padding-right: $padding-xlarge;
+	padding-inline-end: $padding-xlarge;
 }
 
 // Large
@@ -685,10 +684,10 @@ table thead th,
 	padding-bottom: $padding-large;
 }
 .wpbf-padding-large-left {
-	padding-left: $padding-large;
+	padding-inline-start: $padding-large;
 }
 .wpbf-padding-large-right {
-	padding-right: $padding-large;
+	padding-inline-end: $padding-large;
 }
 
 // Medium
@@ -703,10 +702,10 @@ table thead th,
 	padding-bottom: $padding-medium;
 }
 .wpbf-padding-medium-left {
-	padding-left: $padding-medium;
+	padding-inline-start: $padding-medium;
 }
 .wpbf-padding-medium-right {
-	padding-right: $padding-medium;
+	padding-inline-end: $padding-medium;
 }
 
 // Regular
@@ -721,10 +720,10 @@ table thead th,
 	padding-bottom: $padding;
 }
 .wpbf-padding-left {
-	padding-left: $padding;
+	padding-inline-start: $padding;
 }
 .wpbf-padding-right {
-	padding-right: $padding;
+	padding-inline-end: $padding;
 }
 
 // Small
@@ -739,8 +738,8 @@ table thead th,
 	padding-bottom: $padding-small;
 }
 .wpbf-padding-small-left {
-	padding-left: $padding-small;
+	padding-inline-start: $padding-small;
 }
 .wpbf-padding-small-right {
-	padding-right: $padding-small;
+	padding-inline-end: $padding-small;
 }

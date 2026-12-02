@@ -40,10 +40,10 @@ foreach ( $wpbf_devices as $wpbf_device => $wpbf_media ) {
 	wpbf_css(
 		'#inner-content',
 		array(
-			'padding-top'    => '{page_padding.' . $wpbf_device . '_top}px',
-			'padding-right'  => '{page_padding.' . $wpbf_device . '_right}px',
-			'padding-bottom' => '{page_padding.' . $wpbf_device . '_bottom}px',
-			'padding-left'   => '{page_padding.' . $wpbf_device . '_left}px',
+			'padding-top'          => '{page_padding.' . $wpbf_device . '_top}px',
+			'padding-inline-end'   => '{page_padding.' . $wpbf_device . '_right}px',
+			'padding-bottom'       => '{page_padding.' . $wpbf_device . '_bottom}px',
+			'padding-inline-start' => '{page_padding.' . $wpbf_device . '_left}px',
 		),
 		array(
 			'media' => $wpbf_media,
@@ -56,8 +56,8 @@ foreach ( $wpbf_devices as $wpbf_device => $wpbf_media ) {
 	wpbf_css(
 		'.wpbf-container',
 		array(
-			'padding-right' => '{page_padding.' . $wpbf_device . '_right}px',
-			'padding-left'  => '{page_padding.' . $wpbf_device . '_left}px',
+			'padding-inline-end'   => '{page_padding.' . $wpbf_device . '_right}px',
+			'padding-inline-start' => '{page_padding.' . $wpbf_device . '_left}px',
 		),
 		array(
 			'media' => $wpbf_media,
@@ -75,8 +75,7 @@ if ( wpbf_mod( 'page_boxed' ) ) {
 	wpbf_css(
 		'.wpbf-container',
 		array(
-			'padding-left'  => '{page_boxed_padding}px',
-			'padding-right' => '{page_boxed_padding}px',
+			'padding-inline' => '{page_boxed_padding}px',
 		)
 	);
 
@@ -121,8 +120,8 @@ if ( wpbf_mod( 'layout_scrolltop' ) ) {
 		wpbf_css(
 			'.scrolltop',
 			array(
-				'right' => 'auto',
-				'left'  => '20px',
+				'inset-inline-end'   => 'auto',
+				'inset-inline-start' => '20px',
 			),
 			array( 'always' => true )
 		);
@@ -130,8 +129,8 @@ if ( wpbf_mod( 'layout_scrolltop' ) ) {
 		wpbf_css(
 			'.scrolltop',
 			array(
-				'left'   => '10px',
-				'bottom' => '10px',
+				'inset-inline-start' => '10px',
+				'bottom'             => '10px',
 			),
 			array(
 				'media'  => 'max-medium',
@@ -144,8 +143,8 @@ if ( wpbf_mod( 'layout_scrolltop' ) ) {
 		wpbf_css(
 			'.scrolltop',
 			array(
-				'right'  => '10px',
-				'bottom' => '10px',
+				'inset-inline-end' => '10px',
+				'bottom'           => '10px',
 			),
 			array(
 				'media'  => 'max-medium',
@@ -301,10 +300,10 @@ foreach ( $wpbf_devices as $wpbf_device => $wpbf_media ) {
 	wpbf_css(
 		'.wpbf-sidebar .widget, .elementor-widget-sidebar .widget',
 		array(
-			'padding-top'    => '{sidebar_widget_padding.' . $wpbf_device . '_top}px',
-			'padding-right'  => '{sidebar_widget_padding.' . $wpbf_device . '_right}px',
-			'padding-bottom' => '{sidebar_widget_padding.' . $wpbf_device . '_bottom}px',
-			'padding-left'   => '{sidebar_widget_padding.' . $wpbf_device . '_left}px',
+			'padding-top'          => '{sidebar_widget_padding.' . $wpbf_device . '_top}px',
+			'padding-inline-end'   => '{sidebar_widget_padding.' . $wpbf_device . '_right}px',
+			'padding-bottom'       => '{sidebar_widget_padding.' . $wpbf_device . '_bottom}px',
+			'padding-inline-start' => '{sidebar_widget_padding.' . $wpbf_device . '_left}px',
 		),
 		array( 'media' => $wpbf_media )
 	);
@@ -314,7 +313,7 @@ wpbf_css( 'body:not(.wpbf-no-sidebar) .wpbf-sidebar-wrapper.wpbf-medium-1-3', ar
 wpbf_css( 'body:not(.wpbf-no-sidebar) .wpbf-main.wpbf-medium-2-3', array( 'width' => 'calc(100% - {sidebar_width}%)' ), array( 'media' => 'min-medium' ) );
 
 // Breadcrumbs.
-wpbf_css( '.wpbf-breadcrumbs-container', array( 'text-align' => '{breadcrumbs_alignment}' ) );
+wpbf_css( '.wpbf-breadcrumbs-container', array( 'text-align' => '{breadcrumbs_alignment|dir}' ) );
 wpbf_css( '.wpbf-breadcrumbs-container', array( 'background' => '{breadcrumbs_background_color}' ) );
 wpbf_css( '.wpbf-breadcrumbs', array( 'color' => '{breadcrumbs_font_color}' ) );
 wpbf_css( '.wpbf-breadcrumbs a', array( 'color' => '{breadcrumbs_accent_color}' ) );

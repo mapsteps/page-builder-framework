@@ -47,7 +47,7 @@
 	}
 	.wpbf-inner-footer-right,
 	.wpbf-inner-pre-header-right {
-		text-align: right;
+		text-align: end;
 	}
 }
 
@@ -153,7 +153,7 @@ body {
 	}
 	.avatar {
 		border-radius: 100%;
-		margin-right: 5px;
+		margin-inline-end: 5px;
 		width: 32px;
 	}
 }
@@ -220,8 +220,7 @@ body {
 // Stretched image default
 .wpbf-archive-content .wpbf-post-style-boxed.stretched {
 	.wpbf-post-image-wrapper {
-		margin-left: -20px;
-		margin-right: -20px;
+		margin-inline: -20px;
 	}
 	.article-header > .wpbf-post-image-wrapper:first-child {
 		margin-top: -20px;
@@ -275,8 +274,7 @@ body {
 // Stretched image default
 .wpbf-single-content .wpbf-post-style-boxed.stretched {
 	.wpbf-post-image-wrapper {
-		margin-left: -20px;
-		margin-right: -20px;
+		margin-inline: -20px;
 	}
 	.article-header > .wpbf-post-image-wrapper:first-child {
 		margin-top: -20px;
@@ -293,7 +291,7 @@ body {
 		list-style: none;
 	}
 	.children {
-		margin-left: $margin;
+		margin-inline-start: $margin;
 	}
 	#cancel-comment-reply-link {
 		margin: 0 10px;
@@ -308,7 +306,7 @@ body {
 	margin-bottom: $margin;
 	.comment-edit-link {
 		position: absolute;
-		right: 20px;
+		inset-inline-end: 20px;
 		top: 20px;
 	}
 	.comment-meta {
@@ -317,7 +315,7 @@ body {
 	}
 	.comment-content ul {
 		margin-bottom: $margin;
-		padding-left: $padding-medium;
+		padding-inline-start: $padding-medium;
 		li {
 			list-style: disc;
 		}
@@ -326,7 +324,7 @@ body {
 		width: 65px;
 		@include border-radius(100%);
 		height: auto;
-		margin-right: $margin-small;
+		margin-inline-end: $margin-small;
 		display: inline-block;
 	}
 	.comment-author-info {
@@ -338,7 +336,7 @@ body {
 	}
 	.comment-time {
 		color: $brand-color-alt;
-		margin-left: 5px;
+		margin-inline-start: 5px;
 		a {
 			color: $brand-color-alt;
 		}
@@ -358,7 +356,7 @@ body {
 	}
 	.comment-edit-link {
 		position: absolute;
-		right: 20px;
+		inset-inline-end: 20px;
 		top: 20px;
 		font-size: $small-fontsize;
 	}
@@ -374,10 +372,10 @@ body {
 	font-size: $small-fontsize;
 	padding: 0;
 	.previous {
-		float: left;
+		float: inline-start;
 	}
 	.next {
-		float: right;
+		float: inline-end;
 	}
 }
 
@@ -406,18 +404,16 @@ body {
 		width: 100%;
 	}
 	.wpbf-main-grid {
-		margin-left: 0;
-		margin-right: 0;
+		margin-inline: 0;
 		> * {
-			padding-left: 0;
-			padding-right: 0;
+			padding-inline: 0;
 		}
 	}
 }
 
 /* Search Form */
 #s {
-	padding-right: 40px;
+	padding-inline-end: 40px;
 }
 
 .searchform {
@@ -428,7 +424,7 @@ body {
 .searchform {
 	button {
 		@include vertical-align($position: absolute);
-		right: 10px;
+		inset-inline-end: 10px;
 		cursor: pointer;
 		padding: 10px;
 	}
@@ -444,7 +440,7 @@ body {
 	z-index: 222;
 	background-color: rgba(#000, 0.5);
 	bottom: 20px;
-	right: 20px;
+	inset-inline-end: 20px;
 	// Default jQuery fading duration is 400ms.
 	transition:
 		background-color 0.2s,
@@ -469,9 +465,11 @@ body {
 
 // Blockquote
 blockquote {
-	margin: $margin 0 $margin $margin;
-	padding: 0 0 0 $padding;
-	border-left: 5px solid $base-color;
+	margin-block: $margin;
+	margin-inline: $margin 0;
+	padding-block: 0;
+	padding-inline: $padding 0;
+	border-inline-start: 5px solid $base-color;
 	font-style: italic;
 	cite {
 		opacity: 0.75;
@@ -483,23 +481,24 @@ blockquote {
 img.alignright,
 figure.alignright,
 div.alignright {
-	float: right;
-	margin: 0 0 $margin $margin;
+	float: inline-end;
+	margin-block: 0 $margin;
+	margin-inline: $margin 0;
 }
 
 img.alignleft,
 figure.alignleft,
 div.alignleft {
-	float: left;
-	margin: 0 $margin $margin 0;
+	float: inline-start;
+	margin-block: 0 $margin;
+	margin-inline: 0 $margin;
 }
 
 img.aligncenter,
 figure.aligncenter,
 div.aligncenter {
 	display: block;
-	margin-left: auto;
-	margin-right: auto;
+	margin-inline: auto;
 }
 
 // Caption
@@ -530,7 +529,7 @@ div.aligncenter {
 }
 
 .gallery .gallery-item {
-	float: left;
+	float: inline-start;
 	margin-top: 0;
 	text-align: center;
 	padding: $padding-small;

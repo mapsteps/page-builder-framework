@@ -156,20 +156,21 @@ p.demo_store {
 // Product lists in widgets (and the cart widget): 64px pictures on the left, as in 2.13 (Woo: 32px on the right).
 .woocommerce ul.cart_list li img,
 .woocommerce ul.product_list_widget li img {
-	float: left;
+	float: inline-start;
 	width: 64px;
-	margin: 0 $margin-small 0 0;
+	margin-block: 0;
+	margin-inline: 0 $margin-small;
 }
 
 // Cart widget: the remove link top right, no double line above the total.
 .woocommerce .widget_shopping_cart .cart_list li,
 .woocommerce.widget_shopping_cart .cart_list li {
-	padding-left: 0;
-	padding-right: 2em;
+	padding-inline-start: 0;
+	padding-inline-end: 2em;
 
 	a.remove {
-		left: auto;
-		right: 0;
+		inset-inline-start: auto;
+		inset-inline-end: 0;
 	}
 }
 
@@ -242,7 +243,7 @@ p.demo_store {
 		// Added to cart: no checkmark; the "View cart" link next to it says it. (Before the loading rule: a button that
 		// was added once and is adding again shows the spinner.)
 		&.added {
-			padding-right: 16px;
+			padding-inline-end: 16px;
 
 			&::after {
 				content: none;
@@ -254,7 +255,7 @@ p.demo_store {
 		&.loading,
 		&.is-loading {
 			position: relative;
-			padding-right: 16px;
+			padding-inline-end: 16px;
 			opacity: 1;
 			color: transparent !important;
 			pointer-events: none;
@@ -280,7 +281,7 @@ p.demo_store {
 
 	a.added_to_cart {
 		display: inline-block;
-		margin-left: 10px;
+		margin-inline-start: 10px;
 		padding-top: 0;
 		vertical-align: middle;
 	}
@@ -318,7 +319,7 @@ p.demo_store {
 	}
 
 	select {
-		padding-right: 3em;
+		padding-inline-end: 3em;
 	}
 }
 
@@ -330,13 +331,14 @@ p.demo_store {
 	border-radius: 0;
 
 	.select2-selection__rendered {
-		padding: 8px 40px 8px 15px;
+		padding-block: 8px;
+		padding-inline: 15px 40px;
 		line-height: 28px;
 	}
 
 	.select2-selection__arrow {
 		top: 50%;
-		right: 10px;
+		inset-inline-end: 10px;
 		transform: translateY(-50%);
 	}
 }
@@ -345,7 +347,7 @@ p.demo_store {
  * My Account menu: a bordered list, the current page and hover in light grey.
  */
 .woocommerce-MyAccount-navigation ul {
-	margin-left: 0;
+	margin-inline-start: 0;
 	padding: 0;
 	list-style: none;
 	border: 1px solid $base-color;
@@ -545,7 +547,7 @@ p.demo_store {
 .woocommerce #content table.cart td.actions .coupon .input-text,
 .woocommerce table.cart td.actions .coupon .input-text {
 	height: 44px; // As the button next to it.
-	margin-right: $margin-small;
+	margin-inline-end: $margin-small;
 	padding: 0 15px;
 	line-height: 1;
 	border: 1px solid $base-color;
@@ -566,9 +568,9 @@ p.demo_store {
 .woocommerce table.shop_table {
 	th,
 	td {
-		border-right: 0;
+		border-inline-end: 0;
 		border-bottom: 0;
-		border-left: 0;
+		border-inline-start: 0;
 	}
 
 	thead th {
@@ -678,11 +680,11 @@ p.demo_store {
 	margin: 0 0 $margin-medium;
 
 	li {
-		margin-right: $margin;
-		padding-right: $padding;
+		margin-inline-end: $margin;
+		padding-inline-end: $padding;
 		font-size: $small-fontsize;
 		line-height: $base-lineheight;
-		border-right-color: $base-color;
+		border-inline-end-color: $base-color;
 
 		strong {
 			font-size: inherit;
@@ -717,7 +719,7 @@ p.demo_store {
 		}
 
 		.comment-text {
-			margin-left: 55px;
+			margin-inline-start: 55px;
 			padding: $padding;
 			border: 1px solid $base-color;
 			border-radius: 0;
@@ -853,11 +855,11 @@ p.demo_store {
 	}
 
 	.wpbf-qty-decrease {
-		border-right-width: 0;
+		border-inline-end-width: 0;
 	}
 
 	.wpbf-qty-increase {
-		border-left-width: 0;
+		border-inline-start-width: 0;
 
 		&::after {
 			width: 2px;
@@ -940,7 +942,7 @@ p.demo_store {
 	.wpbf-woo-loop-out-of-stock {
 		position: absolute;
 		bottom: 10px;
-		left: 10px;
+		inset-inline-start: 10px;
 		z-index: 9;
 		padding: $padding-small;
 		font-size: $small-fontsize;

@@ -296,8 +296,7 @@ svg .llms-background-circle {
 
 .llms-access-plan.featured .llms-access-plan-footer,
 .llms-access-plan.featured .llms-access-plan-content {
-	border-left: 3px solid $accent-color;
-	border-right: 3px solid $accent-color;
+	border-inline: 3px solid $accent-color;
 }
 
 .llms-access-plan.featured .llms-access-plan-footer {
@@ -462,7 +461,7 @@ background: $base-color-alt;
 
 // Lessons.
 .llms-syllabus-wrapper {
-	text-align: left;
+	text-align: start;
 	margin: 0;
 }
 
@@ -577,7 +576,7 @@ background: $base-color-alt;
 }
 
 .progress__indicator {
-	margin-left: 20px;
+	margin-inline-start: 20px;
 	font-weight: 700;
 	font-size: 16px;
 	color: $brand-color;
@@ -585,7 +584,7 @@ background: $base-color-alt;
 
 // Syllabus.
 .llms-widget-syllabus ul li ul li {
-	margin-left: 20px;
+	margin-inline-start: 20px;
 }
 
 .llms-widget-syllabus .llms-section {
@@ -628,7 +627,7 @@ background: $base-color-alt;
 .single-llms_quiz .llms-quiz-results .llms-quiz-results-main,
 .single-llms_quiz .llms-quiz-results .llms-quiz-results-history {
 	width: calc( 100% - 240px );
-	margin-left: 20px;
+	margin-inline-start: 20px;
 }
 
 .llms-donut {
@@ -642,12 +641,12 @@ background: $base-color-alt;
 	.llms-student-dashboard .llms-sd-title,
 	.llms-sd-header + * {
 		width: 66.666%;
-		padding-right: 20px;
+		padding-inline-end: 20px;
 	}
 
 	.llms-sd-nav {
 		width: 33.333%;
-		float: right;
+		float: inline-end;
 	}
 
 }

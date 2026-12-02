@@ -136,8 +136,7 @@ if ( 'menu-stacked' === $wpbf_menu_position ) {
 wpbf_css(
 	'.wpbf-navigation .wpbf-menu > .menu-item > a',
 	array(
-		'padding-left'  => '{menu_padding}px',
-		'padding-right' => '{menu_padding}px',
+		'padding-inline' => '{menu_padding}px',
 	),
 	$wpbf_saved_20 + array( 'when' => 'menu_padding' )
 );
@@ -166,7 +165,7 @@ $wpbf_sub_menu = '.wpbf-sub-menu > .menu-item-has-children:not(.wpbf-mega-menu)'
 
 wpbf_css(
 	'.wpbf-sub-menu .sub-menu',
-	array( 'text-align' => '{sub_menu_text_alignment}' ),
+	array( 'text-align' => '{sub_menu_text_alignment|dir}' ),
 	array(
 		'saved' => true,
 		'when'  => 'sub_menu_text_alignment',
@@ -192,10 +191,18 @@ if ( wpbf_mod( 'sub_menu_separator' ) ) {
 
 wpbf_css( $wpbf_sub_menu . ' .sub-menu', array( 'width' => '{sub_menu_width}px' ), array( 'when' => 'sub_menu_width' ) );
 
-foreach ( array( 'top', 'right', 'bottom', 'left' ) as $wpbf_side ) {
+// Left / right are the start and end sides (they mirror on right-to-left sites).
+$wpbf_padding_sides = array(
+	'top'    => 'padding-top',
+	'right'  => 'padding-inline-end',
+	'bottom' => 'padding-bottom',
+	'left'   => 'padding-inline-start',
+);
+
+foreach ( $wpbf_padding_sides as $wpbf_side => $wpbf_property ) {
 	wpbf_css(
 		$wpbf_sub_menu . ' .sub-menu a',
-		array( 'padding-' . $wpbf_side => '{sub_menu_padding.' . $wpbf_side . '}px' ),
+		array( $wpbf_property => '{sub_menu_padding.' . $wpbf_side . '}px' ),
 		array( 'parts' => true ) // No 'when': a saved 0 must print too.
 	);
 }
@@ -215,10 +222,10 @@ wpbf_css(
 
 wpbf_css( '.wpbf-mobile-nav-wrapper', array( 'background' => '{mobile_menu_background_color}' ), array( 'when' => 'mobile_menu_background_color' ) );
 
-foreach ( array( 'top', 'right', 'bottom', 'left' ) as $wpbf_side ) {
+foreach ( $wpbf_padding_sides as $wpbf_side => $wpbf_property ) {
 	wpbf_css(
 		'.wpbf-mobile-menu a, .wpbf-mobile-menu .menu-item-has-children .wpbf-submenu-toggle',
-		array( 'padding-' . $wpbf_side => '{mobile_menu_padding.' . $wpbf_side . '}px' ),
+		array( $wpbf_property => '{mobile_menu_padding.' . $wpbf_side . '}px' ),
 		array( 'parts' => true ) // No 'when': a saved 0 must print too.
 	);
 }
@@ -290,8 +297,9 @@ wpbf_css(
 	)
 );
 
-// Mobile sub menu. The indent is added to the mobile menu's left padding (Mobile Navigation -> Padding, 20 by default).
-wpbf_css( '.wpbf-mobile-menu .sub-menu a', array( 'padding-left' => 'calc({mobile_sub_menu_indent}px + {mobile_menu_padding.left}px)' ), array( 'when' => 'mobile_sub_menu_indent' ) );
+// Mobile sub menu. The indent is added to the mobile menu's left (start) padding (Mobile Navigation -> Padding, 20 by
+// default).
+wpbf_css( '.wpbf-mobile-menu .sub-menu a', array( 'padding-inline-start' => 'calc({mobile_sub_menu_indent}px + {mobile_menu_padding.left}px)' ), array( 'when' => 'mobile_sub_menu_indent' ) );
 wpbf_css( '.wpbf-mobile-menu .sub-menu a', array( 'background-color' => '{mobile_sub_menu_bg_color}' ), array( 'when' => 'mobile_sub_menu_bg_color' ) );
 wpbf_css( '.wpbf-mobile-menu .sub-menu a:hover', array( 'background-color' => '{mobile_sub_menu_bg_color_alt}' ), array( 'when' => 'mobile_sub_menu_bg_color_alt' ) );
 wpbf_css( '.wpbf-mobile-menu .sub-menu .wpbf-submenu-toggle', array( 'color' => '{mobile_sub_menu_arrow_color}' ), array( 'when' => 'mobile_sub_menu_arrow_color' ) );

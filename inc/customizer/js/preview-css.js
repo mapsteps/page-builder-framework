@@ -186,6 +186,19 @@
 		return String(value);
 	}
 
+	// A value with its placeholder's modifier: a unit added to a plain number; "dir" writes left / right as start / end
+	// (as CssRules::modified()).
+	function modified(value, modifier) {
+		var directions = { left: "start", right: "end" };
+		var str = text(value);
+
+		if ("dir" === modifier) {
+			return Object.prototype.hasOwnProperty.call(directions, str) ? directions[str] : str;
+		}
+
+		return modifier && isNumeric(value) ? str + modifier : str;
+	}
+
 	// esc_attr().
 	function escAttr(value) {
 		return value
@@ -268,7 +281,7 @@
 					return;
 				}
 
-				parts[ref.placeholder] = escAttr(text(part) + (ref.unit && isNumeric(part) ? ref.unit : ""));
+				parts[ref.placeholder] = escAttr(modified(part, ref.unit));
 				changed = changed || differs(area, block, ref, full, part);
 			});
 

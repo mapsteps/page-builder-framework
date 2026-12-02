@@ -44,7 +44,8 @@ final class CssRules {
 
 	/**
 	 * Placeholder of an option value in a declaration: {option_id} or {option_id.key} for a part of a JSON option;
-	 * {option_id|px} adds the unit when the value is a plain number ('14' → 14px, '1em' stays).
+	 * {option_id|px} adds the unit when the value is a plain number ('14' → 14px, '1em' stays); {option_id|dir} writes
+	 * left / right as start / end (text alignments that mirror on right-to-left sites).
 	 */
 	const REF = '/\{([A-Za-z0-9_\-]+)(?:\.([A-Za-z0-9_\-]+))?(?:\|([a-z%]+))?\}/';
 
@@ -332,7 +333,7 @@ final class CssRules {
 					continue 2;
 				}
 
-				$parts[ $placeholder ] = esc_attr( self::text( $part ) . ( '' !== $ref[2] && is_numeric( $part ) ? $ref[2] : '' ) );
+				$parts[ $placeholder ] = esc_attr( self::modified( $part, $ref[2] ) );
 				$changed               = $changed || self::differs( $block, $ref, $value, $part );
 			}
 
@@ -644,6 +645,33 @@ final class CssRules {
 		}
 
 		return (string) $value;
+
+	}
+
+	/**
+	 * A value as text with its placeholder's modifier: a unit ('px') is added to a plain number; 'dir' writes "left"
+	 * and "right" as "start" and "end", so a Left / Right setting mirrors on right-to-left sites (as the theme's own
+	 * CSS). Same in inc/customizer/js/preview-css.js.
+	 *
+	 * @param mixed  $value    The value.
+	 * @param string $modifier The modifier after "|", '' for none.
+	 *
+	 * @return string
+	 */
+	private static function modified( $value, $modifier ) {
+
+		$text = self::text( $value );
+
+		if ( 'dir' === $modifier ) {
+			$directions = array(
+				'left'  => 'start',
+				'right' => 'end',
+			);
+
+			return isset( $directions[ $text ] ) ? $directions[ $text ] : $text;
+		}
+
+		return '' !== $modifier && is_numeric( $value ) ? $text . $modifier : $text;
 
 	}
 

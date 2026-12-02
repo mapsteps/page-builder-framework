@@ -32,7 +32,7 @@ body {
 .wp-block-edd-login .button.wp-hide-pw,
 .wp-block-edd-register .button.wp-hide-pw {
 	top: 3px;
-	right: 3px;
+	inset-inline-end: 3px;
 }
 
 // Secondary buttons ("Enter a discount code", "Generate Password", the checkout's log in / register switch): the

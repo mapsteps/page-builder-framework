@@ -51,10 +51,11 @@ old themes stays out of it. Order:
    clearfix out. Left to right unchanged on every Test Index page (element positions measured before/after);
    right to left mirrors. The divider grid is 20px (fits the page's side space, no sideways scroll) and follows the
    gap size classes.
-3. **Start/end instead of left/right** in all of the theme's CSS (about 120 left/right margins and paddings, 30
-   floats, `text-align: left/right`), together with step 2: each converted rule works right to left by itself, so
-   `rtl.scss` shrinks and most of the Right-to-left list (section 2) goes away without separate fixes. Physical
-   "left/right" settings wait for the user's decision there. Premium's CSS the same way (it has no RTL file).
+3. **Start/end instead of left/right:** done (December 2, 2026) in the theme's and Premium's front-end CSS and the
+   Customizer CSS (`{option|dir}` writes saved left/right alignments as start/end). `rtl.scss` keeps only what CSS
+   can't say by direction (the select arrow, the sub menu arrows). Left on purpose: centering (`left: 50%`),
+   full-width boxes, spinners, WordPress's "Align text right" (stays right, as in WordPress). The admin and the
+   Customizer controls are still left/right (section 2, Right-to-left).
 4. **Spacing and type as CSS variables** (section 4 has the list of typed-in values): about 290 typed-in px values and
    SCSS variables that never reach the browser (the CSS-variable version is already sitting commented out in
    `assets/scss/config/_config.scss`). One set like the colors (`--wpbf-…`); later spacing options in the Customizer
@@ -75,68 +76,22 @@ old themes stays out of it. Order:
 - **Premium EDD "cart amount"** (new in Premium 2.12, seen in the 2.14 regression pass): when it's on, the header
   shows "$0.00 -": at 768 and 375 the header grows to two or three lines, and at desktop the opened menu
   search drops under the header over the logo. Only sites that switch it on.
-- **Right-to-left** (full pass November 30, 2026: every Test Index entry with `rtl` at 1400/768/375, menus, cart
-  drop-downs, Quick View, Filter, off-canvas opened, Theme Settings and Customizer; screenshots and method in the
-  session notes). **Kept, fixed later** (the user's decision, November 30, 2026: not now, more important work first).
-  Plan when it's time: one batch (the grid mirror rules, the gaps on the wrong side, Premium's first RTL stylesheet,
-  the one-offs), the three decisions below first; long term, start/end CSS and the grid redo remove most causes.
-  The theme's `rtl.scss` is unchanged since 2.13 and Premium 2.11 had no RTL
-  file either, so all of this is old unless marked *new*. Root cause of most: left/right CSS with no mirror.
-  - *Broken for every RTL site (default look):*
-    2. Phone header: the icons (cart, search, hamburger) keep their 15px gap on the right (`.wpbf-mobile-nav-item`,
-       `_navigation.scss`), so the row is pushed to the left edge; with items in the cart the cart text is cut off
-       (375px).
-    3. Phone footer bar: the second column ("Powered by …") is left-aligned instead of centered (`rtl.scss` sets
-       `.wpbf-inner-footer-right` / `-pre-header-right` to `text-align:left` at every width).
-    4. Quotes: line, padding and indent on the left (`_content.scss:474`).
-    5. Images aligned left/right: they swap sides (`rtl.scss`) but keep their 20px gap on the old side, so the text
-       touches the image (`_content.scss` `.alignleft/.alignright` margins).
-    6. Comment replies indent from the left (`ul.children` margin-left); comment date's 5px gap on the wrong side.
-    7. Select arrow sits under the text (fields on the Elements page, shop "Default sorting"); Woo's own variation
-       selects are fine.
-    8. Blog archive text forced left (Customizer prints `text-align:left` at the default,
-       `inc/customizer/styles/blog.php`; also grid, masonry, beside and boxed layouts, EDD archive, search results).
-    9. Previous/Next Post: both links bunch up on the right and the arrows point the LTR way.
-    10. Tables: columns with `wpbf-text-right` move left but their heading stays right (`rtl.scss` `th` rule).
-    11. Header cart (Woo and EDD): the count badge has its 7px gap on both sides / the "Cart" label's gap on the
-        wrong side; EDD drop-down's remove × touches the item name.
-    12. EDD `[downloads]` grid keeps LTR order (`edd.scss` `float:left`); EDD checkout total stays right.
-    13. Author avatar in the post meta touches the name (5px gap on the wrong side, all-meta and single posts).
-    14. LifterLMS course catalog cards and syllabus text forced left (cause not found yet: the theme's
-        `lifterlms.scss` or LifterLMS's own CSS).
-    15. Admin: the theme's notices (activation, BFCM, Premium's compatibility warning) have the icon's 25px gap on
-        the wrong side, so the text touches the icon (`assets/css/admin-notices.css`).
-    16. Customizer: headline rows ("Theme Buttons", "Font Settings" toggle) are pushed 24px out to the left
-        (`Controls/Headline/src/headline*.scss` `left:-24px`, the tabs control has an RTL rule, these don't); the
-        device icons touch their label ("Font Size", `responsive-control.scss` `margin-left:10px`); sections of type
-        `wpbf-expanded` (Premium's compatibility warning) show as an empty block, their content slid off to the left
-        (`Sections/src/section-types.scss` `margin-left:-100%`).
-  - *Broken only with certain settings:*
-    17. `footer-menus+menus`: both footer menus bunch up side by side in the right half instead of one per edge.
-    18. `shop-list`: picture stays left of the text (Customizer CSS `inc/customizer/styles/woocommerce.php:260-279`
-        floats).
-    20. `off-canvas-left` (Premium): the hamburger stays on the left (`rtl.scss` sets `.wpbf-menu-toggle-container`
-        to left for every layout).
-  - *Premium-only* (Premium has no RTL CSS at all: `wpbf-premium-rtl.scss` is empty and never loaded, same for the
-    admin file):
-    21. Header cart drop-down opens off-screen to the left (`_navigation.scss:742`), also with `cart-label` and sticky.
-    22. Mega menu columns keep LTR order (Pages … Featured left to right; `_navigation.scss:139` `float:left`).
-    23. Off-canvas and full-screen side menus (`off-canvas`, `off-canvas-left`): the sub-menu arrows sit on top of the
-        labels and the × on top of "Home" (likely the toggles' and ×'s `right:0` / `left:0`, `_navigation.scss`
-        around line 345). The phone menus are fine.
-    24. Quick View: the product picture is pushed out of the popup on the right (cut off, "Sa…").
-    25. Shop: the Filter button's 20px gap is on the wrong side, it touches "Showing 1–16 …" (`_woocommerce.scss:200`);
-        the Filter panel's × touches its heading.
-  - *Decisions for the user:*
-    - Physical "left/right" settings: in RTL, does "left" mean the start side (mirror) or stay left? Today it's mixed:
-      sidebars, menu layouts, logo, scroll-to-top, helper classes (`wpbf-text-left`, `wpbf-float-left`,
-      `.alignleft`) and the default off-canvas side mirror; Premium's off-canvas left/right panel, phone off-canvas,
-      Filter sidebar and "Product page: image on the right" (`product-right`, gallery stays right) don't. The
-      helper-class padding (`wpbf-padding-medium-left/right`) doesn't swap either. One rule for all.
-    - (Start/end for new CSS and for Premium's CSS: decided, "Start here" step 3 and the playbook.)
-  - From the first pass, not re-checked: Customizer "Sub Menu Indent" (phone) indents from the left (only shows
-    with a value set). Not checked: scroll-to-top position (needs a scrolled page), sticky header while scrolling,
-    the Customizer preview in RTL (switches don't reach it), LifterLMS quiz.
+- **Right-to-left:** mostly done with the CSS foundation (December 2, 2026): the grid, then start/end everywhere
+  (theme, Premium, the Customizer CSS) and left/right settings mirrored (the user's decision). Measured: every Test
+  Index page's right-to-left boxes against its left-to-right ones flipped; what's left on the front page is
+  WordPress's own blocks (Media & Text stays left to right on purpose) and spacing between inline items. Left:
+    1. Previous/Next Post: the links sit on the correct sides now, but the arrows still point the left-to-right way.
+    2. LifterLMS course catalog cards: text may still be forced left (cause not found: LifterLMS's own CSS?); check.
+    3. Premium Quick View: re-check the picture in the popup (was pushed out on the right; popups weren't measured).
+    4. Admin: the theme's notices (activation, BFCM, Premium's compatibility warning) have the icon's 25px gap on
+       the wrong side, so the text touches the icon (`assets/css/admin-notices.css`).
+    5. Customizer: headline rows ("Theme Buttons", "Font Settings" toggle) are pushed 24px out to the left
+       (`Controls/Headline/src/headline*.scss` `left:-24px`, the tabs control has an RTL rule, these don't); the
+       device icons touch their label ("Font Size", `responsive-control.scss` `margin-left:10px`); sections of type
+       `wpbf-expanded` (Premium's compatibility warning) show as an empty block, their content slid off to the left
+       (`Sections/src/section-types.scss` `margin-left:-100%`).
+    6. Not checked yet: scroll-to-top position (needs a scrolled page), sticky header while scrolling, the
+       Customizer preview in RTL (switches don't reach it), LifterLMS quiz, opened menus and popups.
   - Seen on the way, left-to-right too: `/downloads-grid/` 12px sideways scroll at 768 (EDD blocks grid); LifterLMS lesson page
     `/lesson/first-lesson/` featured image 1600px wide on phones; phone header 8px too wide with items in the cart;
     a PHP warning from EDD Stripe on the EDD checkout (EDD's own).
@@ -285,6 +240,9 @@ Rules decided for good (Accent Color, Premium switched off) are in `PLAYBOOK.md`
 
 - Right-to-left stays supported (not dropped): removing it would make existing right-to-left sites worse, since
   WordPress flips the direction anyway. Fixes are on the list (section 2), not urgent.
+- Left/right settings mirror on right-to-left sites (the user's decision, December 2, 2026): "left" means the
+  start side (sidebars, menu layouts, logo, scroll-to-top, helper classes, Premium's off-canvas, Filter sidebar,
+  product image side). Labels stay "Left" / "Right"; the Customizer hint can say they mirror.
 - The grid's gaps stay padding, not CSS `gap` (the user's decision, December 2, 2026; not even for 3.0): `gap` fixes
   nothing and would change every grid on existing sites (columns' backgrounds and borders lose the gap, every width
   needs new math, Premium's masonry measures the columns).

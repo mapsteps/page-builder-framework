@@ -44,12 +44,18 @@ $wpbf_boxed_padding = function ( $option, $box, $content, $stretched ) {
 
 	foreach ( $devices as $device => $media ) {
 
-		foreach ( array( 'top', 'right', 'bottom', 'left' ) as $side ) {
+		// Left / right are the start and end sides (they mirror on right-to-left sites).
+		foreach ( array(
+			'top'    => 'top',
+			'right'  => 'inline-end',
+			'bottom' => 'bottom',
+			'left'   => 'inline-start',
+		) as $side => $property ) {
 			$part = $option . '.' . $device . '_' . $side;
 
 			wpbf_css(
 				$box,
-				array( 'padding-' . $side => '{' . $part . '}px' ),
+				array( 'padding-' . $property => '{' . $part . '}px' ),
 				array( 'media' => $media ) // No 'when': a saved 0 must print too.
 			);
 		}
@@ -58,12 +64,15 @@ $wpbf_boxed_padding = function ( $option, $box, $content, $stretched ) {
 			continue;
 		}
 
-		foreach ( array( 'left', 'right' ) as $side ) {
+		foreach ( array(
+			'left'  => 'inline-start',
+			'right' => 'inline-end',
+		) as $side => $property ) {
 			$part = $option . '.' . $device . '_' . $side;
 
 			wpbf_css(
 				$content . ' .wpbf-post-style-boxed.stretched .wpbf-post-image-wrapper',
-				array( 'margin-' . $side => '-{' . $part . '}px' ),
+				array( 'margin-' . $property => '-{' . $part . '}px' ),
 				array( 'media' => $media ) // No 'when': a saved 0 must print too.
 			);
 		}
@@ -109,7 +118,7 @@ foreach ( apply_filters( 'wpbf_archives', array( 'archive' ) ) as $wpbf_archive 
 	// Printed at the default (left) too, as before.
 	wpbf_css(
 		$wpbf_content . ' .wpbf-post',
-		array( 'text-align' => '{' . $wpbf_archive . '_post_content_alignment}' ),
+		array( 'text-align' => '{' . $wpbf_archive . '_post_content_alignment|dir}' ),
 		array(
 			'always' => true,
 			'when'   => $wpbf_archive . '_post_content_alignment',

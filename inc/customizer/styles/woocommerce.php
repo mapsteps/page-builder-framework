@@ -231,7 +231,7 @@ foreach ( $wpbf_shop_columns as $wpbf_media => $wpbf_columns ) {
 	);
 }
 wpbf_css( '.archive.woocommerce #inner-content', array( 'max-width' => '{woocommerce_loop_custom_width|px}' ), array( 'when' => 'woocommerce_loop_custom_width' ) );
-wpbf_css( '.woocommerce ul.products li.product, .woocommerce-page ul.products li.product', array( 'text-align' => '{woocommerce_loop_content_alignment}' ), array( 'when' => 'woocommerce_loop_content_alignment' ) );
+wpbf_css( '.woocommerce ul.products li.product, .woocommerce-page ul.products li.product', array( 'text-align' => '{woocommerce_loop_content_alignment|dir}' ), array( 'when' => 'woocommerce_loop_content_alignment' ) );
 
 $wpbf_loop_alignment = get_theme_mod( 'woocommerce_loop_content_alignment' );
 
@@ -240,7 +240,7 @@ if ( 'center' === $wpbf_loop_alignment ) {
 }
 
 if ( 'right' === $wpbf_loop_alignment ) {
-	echo '.woocommerce .products .star-rating {display: block; text-align: right;}';
+	echo '.woocommerce .products .star-rating {display: block; text-align: end;}';
 }
 
 // List layout (the image beside the summary, above the mobile breakpoint).
@@ -257,7 +257,7 @@ if ( 'list' === get_theme_mod( 'woocommerce_loop_layout' ) ) {
 	wpbf_css(
 		$wpbf_list_thumbnail,
 		array(
-			'float' => 'left',
+			'float' => 'inline-start',
 			'width' => '48%',
 		),
 		$wpbf_above_mobile
@@ -266,7 +266,7 @@ if ( 'list' === get_theme_mod( 'woocommerce_loop_layout' ) ) {
 	wpbf_css(
 		$wpbf_list_summary,
 		array(
-			'float' => 'right',
+			'float' => 'inline-end',
 			'width' => '48%',
 		),
 		$wpbf_above_mobile
@@ -275,8 +275,8 @@ if ( 'list' === get_theme_mod( 'woocommerce_loop_layout' ) ) {
 	wpbf_css( '.wpbf-woo-list-view.woocommerce ul.products li.product a img, .wpbf-woo-list-view ul.products li.product a img', array( 'margin-bottom' => '0' ), $wpbf_above_mobile );
 
 	if ( 'right' === get_theme_mod( 'woocommerce_loop_image_alignment' ) ) {
-		echo esc_attr( $wpbf_list_thumbnail ) . ' {float: right;}';
-		echo esc_attr( $wpbf_list_summary ) . ' {float: left;}';
+		echo esc_attr( $wpbf_list_thumbnail ) . ' {float: inline-end;}';
+		echo esc_attr( $wpbf_list_summary ) . ' {float: inline-start;}';
 	}
 
 	// Image width: 2% of it is the gap.
@@ -359,12 +359,12 @@ $wpbf_product_summary = '.woocommerce div.product div.summary, .woocommerce #con
 wpbf_css( '.single.woocommerce #inner-content', array( 'max-width' => '{woocommerce_single_custom_width|px}' ), array( 'when' => 'woocommerce_single_custom_width' ) );
 
 if ( 'right' === get_theme_mod( 'woocommerce_single_alignment' ) ) {
-	echo esc_attr( $wpbf_product_summary ) . ' {float: left;}';
-	echo esc_attr( $wpbf_product_images ) . ' {float: right;}';
+	echo esc_attr( $wpbf_product_summary ) . ' {float: inline-start;}';
+	echo esc_attr( $wpbf_product_images ) . ' {float: inline-end;}';
 	// The product's sale badge (top left by default) moves to the image's corner, mirroring its margin. Related
 	// products' badges sit inside their links and stay as they are.
-	$wpbf_badge_margin = 'inside' === get_theme_mod( 'woocommerce_loop_sale_position' ) ? '10px 10px 0 0' : '-10px -10px 0 0';
-	echo '.single-product.woocommerce div.product > span.onsale {left: auto; right: 0; margin: ' . esc_attr( $wpbf_badge_margin ) . ';}';
+	$wpbf_badge_margin = 'inside' === get_theme_mod( 'woocommerce_loop_sale_position' ) ? '10px' : '-10px';
+	echo '.single-product.woocommerce div.product > span.onsale {inset-inline-start: auto; inset-inline-end: 0; margin: ' . esc_attr( $wpbf_badge_margin ) . ' 0 0; margin-inline-end: ' . esc_attr( $wpbf_badge_margin ) . ';}';
 }
 
 // Image width (above the medium breakpoint): 2% of it is the gap.
@@ -421,9 +421,9 @@ if ( ! $wpbf_tabs_style || 'default' === $wpbf_tabs_style ) {
 if ( 'modern' === $wpbf_tabs_style ) {
 
 	echo esc_attr( $wpbf_tabs ) . ' {border-top: 1px solid var(--base-color);}';
-	echo esc_attr( $wpbf_tabs ) . ' li {border: none; border-top: 5px solid transparent; background: none; margin: 0 40px 0 0;}';
-	echo esc_attr( $wpbf_tabs ) . ' li a {padding-left: 0; padding-right: 0;}';
-	echo esc_attr( $wpbf_tabs ) . ' li:last-child {border-right: none;}';
+	echo esc_attr( $wpbf_tabs ) . ' li {border: none; border-top: 5px solid transparent; background: none; margin: 0; margin-inline-end: 40px;}';
+	echo esc_attr( $wpbf_tabs ) . ' li a {padding-inline: 0;}';
+	echo esc_attr( $wpbf_tabs ) . ' li:last-child {border-inline-end: none;}';
 	echo esc_attr( $wpbf_tabs . ' li:hover, ' . $wpbf_tabs . ' li.active:hover' ) . ' {background: none;}';
 
 	wpbf_css(
@@ -449,12 +449,12 @@ wpbf_css( $wpbf_single_price, array( 'color' => '{woocommerce_single_price_color
 // Checkout: order review beside the form (one column from the medium breakpoint down).
 if ( 'side' === get_theme_mod( 'woocommerce_checkout_layout' ) ) {
 
-	echo '.woocommerce-checkout .col2-set {width: 53%; float: left;}';
+	echo '.woocommerce-checkout .col2-set {width: 53%; float: inline-start;}';
 	echo '.woocommerce-checkout .col2-set .col-1, .woocommerce-checkout .col2-set .col-2 {float: none; width: 100%;}';
-	echo '#order_review_heading {float: right; width: 42%;}';
+	echo '#order_review_heading {float: inline-end; width: 42%;}';
 	// No extra space above "Your order" here: it sits beside "Billing details" (the stylesheet adds space when stacked).
 	echo '#order_review_heading {margin-top: 0;}';
-	echo '.woocommerce-checkout-review-order {width: 42%; float: right;}';
+	echo '.woocommerce-checkout-review-order {width: 42%; float: inline-end;}';
 	echo '.woocommerce #payment #place_order, .woocommerce-page #payment #place_order {width: 100%;}';
 
 	wpbf_css(
@@ -486,9 +486,9 @@ if ( 'side' === get_theme_mod( 'woocommerce_checkout_layout' ) ) {
 wpbf_css(
 	'.woocommerce form .form-row-first, .woocommerce form .form-row-last, .woocommerce-page form .form-row-first, .woocommerce-page form .form-row-last',
 	array(
-		'width'        => '100%',
-		'float'        => 'none',
-		'margin-right' => '0',
+		'width'             => '100%',
+		'float'             => 'none',
+		'margin-inline-end' => '0',
 	),
 	array(
 		'media'  => 'max-medium',

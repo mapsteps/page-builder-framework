@@ -2,7 +2,7 @@
 span.wpcf7-not-valid-tip {
 	position: absolute;
 	top: 0;
-	left: 5px;
+	inset-inline-start: 5px;
 	height: auto;
 	background: #fff;
 	font-size: $small-fontsize;

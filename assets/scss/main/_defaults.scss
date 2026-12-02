@@ -36,7 +36,7 @@ body:focus {
 	display: block;
 	font-size: $base-fontsize;
 	height: auto;
-	left: 10px;
+	inset-inline-start: 10px;
 	line-height: normal;
 	padding: 15px 23px 14px;
 	text-decoration: none;

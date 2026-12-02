@@ -1,7 +1,6 @@
 // Full aligned items
 .wpbf-no-sidebar .alignfull {
-	margin-left: calc(50% - 50vw);
-	margin-right: calc(50% - 50vw);
+	margin-inline: calc(50% - 50vw);
 	width: auto;
 	max-width: unset;
 }
@@ -37,10 +36,13 @@
 // Blockquote
 .wp-block-quote.is-large,
 .wp-block-quote.is-style-large {
-	margin: $margin 0 $margin $margin;
-	padding: 0 0 0 $padding;
+	margin-block: $margin;
+	margin-inline: $margin 0;
+	padding-block: 0;
+	padding-inline: $padding 0;
 }
 
+// Right stays right here, also in right-to-left: WordPress keeps the "Align text right" setting on the right.
 .wp-block-quote.has-text-align-right {
 	margin: $margin $margin $margin 0;
 	padding: 0 $padding 0 0;
@@ -50,7 +52,7 @@
 
 .wp-block-quote.has-text-align-center {
 	padding: 0;
-	margin-left: 0;
+	margin-inline-start: 0;
 	border: none;
 }
 
@@ -59,7 +61,7 @@
 	blockquote {
 		padding: 0 $padding;
 		margin: 0;
-		border-left: none;
+		border-inline-start: none;
 	}
 }
 
@@ -140,8 +142,7 @@
 	.wp-block-group__inner-container {
 		max-width: 1200px;
 		margin: 0 auto;
-		padding-left: $padding;
-		padding-right: $padding;
+		padding-inline: $padding;
 	}
 }
 
@@ -162,8 +163,7 @@
 	// Remove group block styles if we're in the sidebar.
 	.wp-block-group {
 		.wp-block-group__inner-container {
-			padding-left: 0;
-			padding-right: 0;
+			padding-inline: 0;
 		}
 	}
 }

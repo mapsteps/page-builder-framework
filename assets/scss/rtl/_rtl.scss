@@ -1,188 +1,22 @@
+// Right-to-left: only what CSS can't say by reading direction. Everything else is written start/end in the main
+// stylesheets and mirrors by itself (left/right settings and helper classes mirror too: the user's decision).
+
 body {
 	direction:rtl;
 	unicode-bidi:embed;
 }
 
-/* Floats */
-.wpbf-float-left {
-	float: right;
-}
+/* Fields */
 
-.wpbf-float-right {
-	float: left;
-}
-
-/* Table */
-.wpbf-page table th,
-.wpbf-page .wpbf-table th {
-	text-align: right;
-}
-
-.wpbf-page table caption,
-.wpbf-page .wpbf-table caption {
-	text-align: right;
-}
-
-.wpbf-text-left {
-	text-align: right;
-}
-
-.wpbf-text-right {
-	text-align: left;
-}
-
-/* Images */
-img.alignright, figure.alignright {
-	float: left;
-}
-
-img.alignleft, figure.alignleft {
-	float: right;
-}
-
-/* Gallery */
-.gallery .gallery-item {
-	float: right;
-}
-
-/* Skip Link */
-.skip-link {
-	position: absolute;
-	left: auto;
-	right: 0;
+// The select arrow at the end of the field (background positions have no start/end).
+select {
+	background-position: left 20px center;
 }
 
 /* Navigation */
 
-/* Search */
-.wpbf-menu-item-search .wpbf-menu-search {
-	right: auto;
-	left: 0;
-}
-
-/* Sub Menu */
+// Second-level sub menu arrows point to where the sub menu opens.
 .wpbf-sub-menu > .menu-item-has-children .menu-item-has-children > a .wpbf-icon svg,
 .wpbf-sub-menu > .menu-item-has-children .menu-item-has-children > a .wpbff {
 	transform: rotate(90deg);
-	float: left;
-}
-
-.wpbf-sub-menu > .menu-item-has-children:not(.wpbf-mega-menu) .menu-item-has-children > .sub-menu {
-	left: auto;
-	right: 100%;
-}
-
-/* Menu */
-.wpbf-menu-right .wpbf-menu > .menu-item,
-.wpbf-menu-left .wpbf-menu > .menu-item,
-.wpbf-menu-stacked .wpbf-menu > .menu-item,
-.wpbf-menu-stacked-advanced .wpbf-menu > .menu-item,
-.wpbf-menu-centered .wpbf-menu > .menu-item,
-.wpbf-pre-header .wpbf-menu > .menu-item {
-	float: right;
-}
-
-.wpbf-menu-right .wpbf-menu {
-	float: left;
-}
-
-.wpbf-menu-left .wpbf-logo-container {
-	text-align: left;
-}
-.wpbf-menu-left .wpbf-menu {
-	float: right;
-}
-
-.wpbf-menu-stacked .wpbf-menu {
-	text-align: right;
-}
-
-.wpbf-menu-toggle-container {
-	text-align: left;
-}
-
-/* Mobile Navigation */
-
-/* Sub Menu */
-.wpbf-mobile-menu .menu-item-has-children {
-	.wpbf-submenu-toggle {
-		right: auto;
-		left: 0;
-	}
-}
-
-/* Pre Header */
-.wpbf-pre-header .wpbf-menu {
-	float: left;
-}
-
-.wpbf-pre-header .wpbf-inner-pre-header-right .wpbf-menu {
-	float: left;
-}
-.wpbf-pre-header .wpbf-inner-pre-header-right .wpbf-menu .sub-menu {
-	text-align: right;
-}
-
-.wpbf-pre-header .wpbf-inner-pre-header-left .wpbf-menu {
-	float: right;
-}
-
-/* Sidebar */
-.wpbf-sidebar-left .wpbf-main {
-	float: left;
-}
-
-/* Footer */
-.wpbf-footer-two-columns .wpbf-inner-footer-right,
-.wpbf-footer-two-columns .wpbf-inner-pre-header-right,
-.wpbf-pre-header-two-columns .wpbf-inner-footer-right,
-.wpbf-pre-header-two-columns .wpbf-inner-pre-header-right {
-	text-align: left;
-}
-
-/* Comments */
-.comment .avatar {
-	margin-right: 0;
-	margin-left: 10px;
-}
-
-.comment .comment-edit-link {
-	right: auto;
-	left: 20px;
-}
-
-/* Scrolltop */
-.scrolltop {
-	right: auto;
-	left: 20px;
-}
-
-/* Contact Form 7 */
-span.wpcf7-not-valid-tip {
-	left: auto;
-	right: 5px;
-}
-
-/* Searchform */
-.searchform {
-	button {
-		right: auto;
-		left: 10px;
-	}
-}
-
-/* WooCommerce Menu Item */
-.wpbf-woo-menu-item {
-	.wpbf-woo-menu-item-count {
-		margin-left: 0;
-		margin-right: 7px;
-	}
-}
-
-/* EDD Menu Item */
-.wpbf-edd-menu-item {
-	.wpbf-edd-menu-item-count {
-		margin-left: 0;
-		margin-right: 7px;
-	}
 }

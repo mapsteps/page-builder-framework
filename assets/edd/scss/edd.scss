@@ -111,7 +111,7 @@
 #edd_checkout_cart th:last-child,
 #edd_checkout_cart td:last-child,
 #edd_checkout_cart th.edd_cart_total {
-	text-align: right;
+	text-align: end;
 }
 #edd_checkout_cart td img {
 	vertical-align: middle;
@@ -121,11 +121,11 @@
 }
 #edd_checkout_cart input.edd-item-quantity {
 	width: 80px;
-	margin-right: $margin-small;
+	margin-inline-end: $margin-small;
 }
 #edd_checkout_cart .edd_discount {
 	display: inline-block;
-	margin-left: $margin-small;
+	margin-inline-start: $margin-small;
 }
 .edd_discount_remove {
 	display: inline-block;
@@ -145,7 +145,7 @@
 /* Checkout Fields */
 #edd_checkout_form_wrap legend {
 	font-size: 24px;
-	float: left;
+	float: inline-start;
 	line-height: 1;
 	width: 100%;
 	margin-bottom: $margin;
@@ -172,7 +172,7 @@
 	display: inline;
 }
 #edd_checkout_form_wrap input[type="radio"] {
-	margin-right: 5px;
+	margin-inline-end: 5px;
 }
 #edd_checkout_form_wrap input[type="checkbox"] + label,
 #edd_checkout_form_wrap input[type="checkbox"] + label:after {
@@ -186,12 +186,14 @@
 #edd_checkout_form_wrap .edd-payment-icons img.payment-icon {
 	max-height: 64px;
 	width: auto;
-	margin: 0 $margin-small 0 0;
+	margin-block: 0;
+	margin-inline: 0 $margin-small;
 	display: inline-block;
 }
 #edd_checkout_form_wrap #edd-payment-mode-wrap label {
 	display: inline-block;
-	margin: 0 $margin 0 0;
+	margin-block: 0;
+	margin-inline: 0 $margin;
 }
 #edd_checkout_form_wrap fieldset {
 	border: none;
@@ -229,7 +231,7 @@
 		display: flex;
 	}
 	.edd-apply-discount {
-		margin-left: $margin-small;
+		margin-inline-start: $margin-small;
 	}
 }
 
@@ -269,7 +271,7 @@
 #edd_checkout_form_wrap span.card-type {
 	position: absolute;
 	top: 0;
-	right: 0;
+	inset-inline-end: 0;
 	width: 43px;
 	height: 32px;
 	background-size: 43px 32px !important;
@@ -341,10 +343,10 @@
 .edd_purchase_submit_wrapper .edd-cart-ajax {
 	display: none;
 	position: relative;
-	left: -35px;
+	inset-inline-start: -35px;
 }
 .edd-submit.button.edd-ajax-loading {
-	padding-right: 30px;
+	padding-inline-end: 30px;
 }
 .edd-add-to-cart .edd-add-to-cart-label {
 	opacity: 1;
@@ -384,7 +386,7 @@
 	display: inline-block;
 	position: relative;
 	top: 0;
-	left: 0.25em;
+	inset-inline-start: 0.25em;
 	vertical-align: middle;
 }
 
@@ -583,7 +585,7 @@ table#edd_purchase_receipt_products .edd_bundled_product_name {
 #edd_register_form legend,
 #edd_login_form legend {
 	font-size: 24px;
-	float: left;
+	float: inline-start;
 	line-height: 1;
 	width: 100%;
 	margin-bottom: $margin;
@@ -609,7 +611,7 @@ table#edd_purchase_receipt_products .edd_bundled_product_name {
 -------------------------------------------------------------- */
 #edd_profile_editor_form legend {
 	font-size: 24px;
-	float: left;
+	float: inline-start;
 	line-height: 1;
 	width: 100%;
 	margin-bottom: $margin;
@@ -629,7 +631,7 @@ table#edd_purchase_receipt_products .edd_bundled_product_name {
 #edd_profile_editor_form .edd-profile-emails {
 	list-style-type: none;
 	display: inline-table;
-	margin-left: 0;
+	margin-inline-start: 0;
 	margin-bottom: 0;
 }
 #edd_profile_editor_form .edd-profile-email {
@@ -919,7 +921,7 @@ table#edd_purchase_receipt_products .edd_bundled_product_name {
 	clear: both;
 }
 .edd_download {
-	float: left;
+	float: inline-start;
 }
 .edd_download_columns_1 .edd_download { width: 100%; }
 .edd_download_columns_2 .edd_download { width: 50%; }
@@ -947,7 +949,7 @@ table#edd_purchase_receipt_products .edd_bundled_product_name {
 .edd_download_columns_4 .edd_download:nth-child(4n+1),
 .edd_download_columns_5 .edd_download:nth-child(5n+1),
 .edd_download_columns_6 .edd_download:nth-child(6n+1) {
-	clear: left;
+	clear: inline-start;
 }
 .edd_download .edd_price {
 	margin-bottom: $margin-small;
@@ -966,7 +968,8 @@ edd-hide-on-empty.cart-not.empty {
 }
 
 .edd-cart-ajax {
-	margin: 0 8px 0 4px;
+	margin-block: 0;
+	margin-inline: 4px 8px;
 	position: relative;
 	top: 2px;
 	background: none;
@@ -1132,14 +1135,14 @@ edd-hide-on-empty.cart-not.empty {
 	position: absolute;
 	width: 250px;
 	top: 20px;
-	left: 10px;
+	inset-inline-start: 10px;
 	@include box-shadow(0px 0px 10px 0px rgba(#000,.15));
 }
 
 .edd_sl_license_row span.edd_sl_license_key {
 	display: none;
 	position: absolute;
-	left: 0;
+	inset-inline-start: 0;
 	top: 30px;
 	z-index: 999;
 	border: 1px solid $base-color;
@@ -1186,7 +1189,7 @@ edd-hide-on-empty.cart-not.empty {
 	text-decoration: none;
 	color: $red;
 	font-size: 14px;
-	margin-left: $margin-small;
+	margin-inline-start: $margin-small;
 }
 
 .edd-sl-manage-license-key,
@@ -1229,7 +1232,7 @@ edd-hide-on-empty.cart-not.empty {
 		vertical-align: middle;
 		display: inline-block;
 		padding: 2px 7px;
-		margin-left: 7px;
+		margin-inline-start: 7px;
 		text-align: center;
 		background: $accent-color;
 		color: #fff;

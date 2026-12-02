@@ -32,6 +32,18 @@ How to use it:
   shows on stacked columns). Premium's masonry layout fills its columns from the right (the first post on the right,
   as the other grids). Left-to-right sites:
   no change (checked on every Test Index page at 1400, 768 and 375px: every element in the same place).
+- **Right-to-left sites, everything else** (theme and Premium): the layout is the mirror of left to right (measured
+  on every Test Index page). Among what changes: blog, breadcrumbs, sub menu and shop text alignments (a saved "Left"
+  is the start side: right), quotes, aligned images and their gaps, comment replies and dates, post meta avatar,
+  Previous/Next links, table headings, the phone header's icons, the footer bar's second column (centered on phones
+  again), the header cart's badge and drop-down, EDD's downloads grid and checkout total, LifterLMS's syllabus and
+  dashboard, the select arrow. Left/right settings mirror (the user's decision): sidebars and menu layouts already
+  did; now also Premium's off-canvas menus ("Right" opens from the left, pushing the page the other way), the phone
+  off-canvas menu, the Filter sidebar, mega menu columns, menu hover effects' alignment, "Product page: image on the
+  right", the list-view shop image, the checkout's side-by-side order review, the helper classes
+  (`wpbf-margin-left`, `wpbf-padding-medium-right`, ...) and the Customizer's left/right paddings (page, sidebar
+  widgets, menus, blog boxes). WordPress's "Align text right" stays right, as in WordPress. Sites that added their
+  own right-to-left fixes for these may now see them doubled and can remove them. Left-to-right sites: no change.
 - **Divider grid** (`wpbf-grid-divider`, also the Customizer's sidebar Gap "Divider"): 20px on each side of the line
   (was 25px), so text sits 5px closer to it. It now fits the page's 20px side space: the grid no longer sticks out
   5px past the screen edge on screens narrower than about 1210px (the page could be swiped sideways). A gap size class
@@ -39,6 +51,10 @@ How to use it:
 
 ### Works differently
 
+- **Theme CSS written start/end** (`margin-inline-start`, `inset-inline-end`, `float: inline-start`, `text-align:
+  start`, ...) instead of left/right, theme and Premium; `rtl-min.css` only keeps the select arrow and the sub menu
+  arrows. Custom CSS with left/right still wins where its selector is as strong (checked). Customizer CSS (developers):
+  `{option|dir}` in a `wpbf_css()` value writes left / right as start / end.
 - **Grid gaps as a CSS variable**: each gap class sets `--wpbf-grid-gap` (`wpbf-grid` 35px, `-xlarge` 45px,
   `-large` 35px, `-medium` 25px, `-small` 15px, `-collapse` 0); the grid and its columns use it, written
   start/end (`margin-inline-start` / `padding-inline-start`, the divider `margin-inline` / `padding-inline`). Custom
