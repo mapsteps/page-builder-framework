@@ -30,7 +30,7 @@ $bfcm_url = 'https://wp-pagebuilderframework.com/pricing/?utm_source=repository&
 				<a target="_blank" href="<?php echo esc_url( $bfcm_url ); ?>" class="button button-large button-primary">
 					<?php esc_html_e( 'Learn more', 'page-builder-framework' ); ?>
 				</a>
-				<small style="margin-left: 10px;"><?php esc_html_e( '*Only Administrators will see this message.', 'page-builder-framework' ); ?></small>
+				<small style="margin-inline-start: 10px;"><?php esc_html_e( '*Only Administrators will see this message.', 'page-builder-framework' ); ?></small>
 			</p>
 		</div>
 	</div>

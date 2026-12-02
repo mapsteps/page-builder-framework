@@ -203,6 +203,7 @@
 		> a .wpbf-icon svg,
 		> a .wpbff {
 			transform: rotate(-90deg);
+			float: right; // Before Chrome 118 (see .wpbf-float-left).
 			float: inline-end;
 			top: 0.3em;
 			position: relative;
@@ -261,6 +262,7 @@
 			padding: $padding-small $padding;
 		}
 		> .menu-item {
+			float: left; // Before Chrome 118 (see .wpbf-float-left).
 			float: inline-start;
 		}
 	}
@@ -269,6 +271,7 @@
 // Right navigation
 .wpbf-menu-right {
 	.wpbf-menu {
+		float: right; // Before Chrome 118 (see .wpbf-float-left).
 		float: inline-end;
 	}
 }
@@ -279,6 +282,7 @@
 		text-align: end;
 	}
 	.wpbf-menu {
+		float: left; // Before Chrome 118 (see .wpbf-float-left).
 		float: inline-start;
 	}
 }
@@ -471,6 +475,7 @@
 
 .wpbf-pre-header {
 	.wpbf-menu {
+		float: right; // Before Chrome 118 (see .wpbf-float-left).
 		float: inline-end;
 
 		.sub-menu {
@@ -483,6 +488,7 @@
 .wpbf-pre-header {
 	.wpbf-inner-pre-header-right {
 		.wpbf-menu {
+			float: right; // Before Chrome 118 (see .wpbf-float-left).
 			float: inline-end;
 
 			.sub-menu {
@@ -496,6 +502,7 @@
 .wpbf-pre-header {
 	.wpbf-inner-pre-header-left {
 		.wpbf-menu {
+			float: left; // Before Chrome 118 (see .wpbf-float-left).
 			float: inline-start;
 		}
 	}
@@ -519,6 +526,7 @@
 .wpbf-page-footer {
 	.wpbf-inner-footer-right {
 		.wpbf-menu {
+			float: right; // Before Chrome 118 (see .wpbf-float-left).
 			float: inline-end;
 		}
 	}
@@ -528,6 +536,7 @@
 .wpbf-page-footer {
 	.wpbf-inner-footer-left {
 		.wpbf-menu {
+			float: left; // Before Chrome 118 (see .wpbf-float-left).
 			float: inline-start;
 		}
 	}
@@ -539,6 +548,7 @@
 }
 
 .next-post-link {
+	float: right; // Before Chrome 118 (see .wpbf-float-left).
 	float: inline-end;
 }
 

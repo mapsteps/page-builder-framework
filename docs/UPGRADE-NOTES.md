@@ -37,7 +37,8 @@ How to use it:
   longer stick out of the panel, the device icons have their gap before the label, toggles, sliders, color pickers,
   selects and spacing fields are the left-to-right layout flipped (the toggle's dot moves to the start side when on),
   label tooltips stay inside the panel, the Normal/Hover labels of color rows sit over their circles, the alignment
-  buttons' arrows flip (they mean the start / end side), and the color picker's hex field stays left to right.
+  buttons' arrows flip (they mean the start / end side), the color picker's hex field stays left to right, button sets'
+  rounded corners sit outside, and the tablet/phone preview frame is centered (it was off-center since before 2.14).
   Left to right unchanged (every Customizer section measured before and after at 1400px).
 - **Right-to-left sites, everything else** (theme and Premium): the layout is the mirror of left to right (measured
   on every Test Index page). Among what changes: blog, breadcrumbs, sub menu and shop text alignments (a saved "Left"
@@ -50,8 +51,11 @@ How to use it:
   off-canvas menu, the Filter sidebar, mega menu columns, menu hover effects' alignment, "Product page: image on the
   right", the list-view shop image, the checkout's side-by-side order review, the helper classes
   (`wpbf-margin-left`, `wpbf-padding-medium-right`, ...) and the Customizer's left/right paddings (page, sidebar
-  widgets, menus, blog boxes). WordPress's "Align text right" stays right, as in WordPress. Sites that added their
-  own right-to-left fixes for these may now see them doubled and can remove them. Left-to-right sites: no change.
+  widgets, menus, blog boxes); Premium's parts of this come with Premium alone, on any theme version. Quotes with
+  WordPress's "Align text left" / "Align text right" keep that side (as WordPress keeps these settings), with their
+  line and indent on the text's side. Table captions are centered, as left to right (2.14 put them on the right).
+  Sites that added their own right-to-left fixes for these may now see them doubled and can remove them.
+  Left-to-right sites: no change.
 - **Divider grid** (`wpbf-grid-divider`, also the Customizer's sidebar Gap "Divider"): 20px on each side of the line
   (was 25px), so text sits 5px closer to it. It now fits the page's 20px side space: the grid no longer sticks out
   5px past the screen edge on screens narrower than about 1210px (the page could be swiped sideways). A gap size class
@@ -61,8 +65,10 @@ How to use it:
 
 - **Theme CSS written start/end** (`margin-inline-start`, `inset-inline-end`, `float: inline-start`, `text-align:
   start`, ...) instead of left/right, theme and Premium; `rtl-min.css` only keeps the select arrow and the sub menu
-  arrows. Custom CSS with left/right still wins where its selector is as strong (checked). Customizer CSS (developers):
-  `{option|dir}` in a `wpbf_css()` value writes left / right as start / end.
+  arrows. Custom CSS with left/right still wins where its selector is as strong (checked). Floats are written
+  `float: left; float: inline-start;` (the first for browsers without start/end floats, Chrome/Edge before 118: they get
+  the left-to-right float, as in 2.14). Customizer CSS (developers): `{option|dir}` in a `wpbf_css()` value writes
+  left / right as start / end.
 - **Grid gaps as a CSS variable**: each gap class sets `--wpbf-grid-gap` (`wpbf-grid` 35px, `-xlarge` 45px,
   `-large` 35px, `-medium` 25px, `-small` 15px, `-collapse` 0); the grid and its columns use it, written
   start/end (`margin-inline-start` / `padding-inline-start`, the divider `margin-inline` / `padding-inline`). Custom

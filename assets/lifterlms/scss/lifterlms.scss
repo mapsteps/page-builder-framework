@@ -646,6 +646,7 @@ background: $base-color-alt;
 
 	.llms-sd-nav {
 		width: 33.333%;
+		float: right; // Before Chrome 118 (see .wpbf-float-left).
 		float: inline-end;
 	}
 

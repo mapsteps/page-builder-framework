@@ -156,6 +156,7 @@ p.demo_store {
 // Product lists in widgets (and the cart widget): 64px pictures on the left, as in 2.13 (Woo: 32px on the right).
 .woocommerce ul.cart_list li img,
 .woocommerce ul.product_list_widget li img {
+	float: left; // Before Chrome 118 (see .wpbf-float-left).
 	float: inline-start;
 	width: 64px;
 	margin-block: 0;

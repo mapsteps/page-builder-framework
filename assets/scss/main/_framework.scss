@@ -90,11 +90,16 @@
 }
 
 /* Floats */
+
+// Floats are written start/end (they mirror right to left), with left/right first for browsers that don't know
+// start/end floats yet (Chrome/Edge before 118, October 2023): those get the left-to-right float, as before.
 .wpbf-float-left {
+	float: left;
 	float: inline-start;
 }
 
 .wpbf-float-right {
+	float: right;
 	float: inline-end;
 }
 

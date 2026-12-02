@@ -145,6 +145,7 @@
 /* Checkout Fields */
 #edd_checkout_form_wrap legend {
 	font-size: 24px;
+	float: left; // Before Chrome 118 (see .wpbf-float-left).
 	float: inline-start;
 	line-height: 1;
 	width: 100%;
@@ -585,6 +586,7 @@ table#edd_purchase_receipt_products .edd_bundled_product_name {
 #edd_register_form legend,
 #edd_login_form legend {
 	font-size: 24px;
+	float: left; // Before Chrome 118 (see .wpbf-float-left).
 	float: inline-start;
 	line-height: 1;
 	width: 100%;
@@ -611,6 +613,7 @@ table#edd_purchase_receipt_products .edd_bundled_product_name {
 -------------------------------------------------------------- */
 #edd_profile_editor_form legend {
 	font-size: 24px;
+	float: left; // Before Chrome 118 (see .wpbf-float-left).
 	float: inline-start;
 	line-height: 1;
 	width: 100%;
@@ -921,6 +924,7 @@ table#edd_purchase_receipt_products .edd_bundled_product_name {
 	clear: both;
 }
 .edd_download {
+	float: left; // Before Chrome 118 (see .wpbf-float-left).
 	float: inline-start;
 }
 .edd_download_columns_1 .edd_download { width: 100%; }
@@ -949,6 +953,7 @@ table#edd_purchase_receipt_products .edd_bundled_product_name {
 .edd_download_columns_4 .edd_download:nth-child(4n+1),
 .edd_download_columns_5 .edd_download:nth-child(5n+1),
 .edd_download_columns_6 .edd_download:nth-child(6n+1) {
+	clear: left; // Before Chrome 118 (see .wpbf-float-left).
 	clear: inline-start;
 }
 .edd_download .edd_price {

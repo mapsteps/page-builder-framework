@@ -42,7 +42,15 @@
 	padding-inline: $padding 0;
 }
 
-// Right stays right here, also in right-to-left: WordPress keeps the "Align text right" setting on the right.
+// "Align text left" / "Align text right" stay left / right, also in right-to-left (WordPress keeps these settings
+// physical): the line and indent follow the text to its side.
+.wp-block-quote.has-text-align-left {
+	margin: $margin 0 $margin $margin;
+	padding: 0 0 0 $padding;
+	border: none;
+	border-left: 5px solid $base-color;
+}
+
 .wp-block-quote.has-text-align-right {
 	margin: $margin $margin $margin 0;
 	padding: 0 $padding 0 0;

@@ -372,9 +372,11 @@ body {
 	font-size: $small-fontsize;
 	padding: 0;
 	.previous {
+		float: left; // Before Chrome 118 (see .wpbf-float-left).
 		float: inline-start;
 	}
 	.next {
+		float: right; // Before Chrome 118 (see .wpbf-float-left).
 		float: inline-end;
 	}
 }
@@ -481,6 +483,7 @@ blockquote {
 img.alignright,
 figure.alignright,
 div.alignright {
+	float: right; // Before Chrome 118 (see .wpbf-float-left).
 	float: inline-end;
 	margin-block: 0 $margin;
 	margin-inline: $margin 0;
@@ -489,6 +492,7 @@ div.alignright {
 img.alignleft,
 figure.alignleft,
 div.alignleft {
+	float: left; // Before Chrome 118 (see .wpbf-float-left).
 	float: inline-start;
 	margin-block: 0 $margin;
 	margin-inline: 0 $margin;
@@ -529,6 +533,7 @@ div.aligncenter {
 }
 
 .gallery .gallery-item {
+	float: left; // Before Chrome 118 (see .wpbf-float-left).
 	float: inline-start;
 	margin-top: 0;
 	text-align: center;

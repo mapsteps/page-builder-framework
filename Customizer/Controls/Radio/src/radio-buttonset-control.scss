@@ -21,11 +21,15 @@
 
 			&:first-of-type {
 				margin-inline-start: 0;
-				border-radius: $wpbf-field-radius 0 0 $wpbf-field-radius;
+				border-radius: 0;
+				border-start-start-radius: $wpbf-field-radius;
+				border-end-start-radius: $wpbf-field-radius;
 			}
 
 			&:last-of-type {
-				border-radius: 0 $wpbf-field-radius $wpbf-field-radius 0;
+				border-radius: 0;
+				border-start-end-radius: $wpbf-field-radius;
+				border-end-end-radius: $wpbf-field-radius;
 			}
 
 			&:hover {

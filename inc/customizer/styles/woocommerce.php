@@ -254,29 +254,32 @@ if ( 'list' === get_theme_mod( 'woocommerce_loop_layout' ) ) {
 		'always' => true,
 	);
 
+	// Floats: left/right first for browsers without start/end floats (before Chrome 118), then start/end.
 	wpbf_css(
 		$wpbf_list_thumbnail,
 		array(
-			'float' => 'inline-start',
+			'float' => 'left',
 			'width' => '48%',
 		),
 		$wpbf_above_mobile
 	);
+	wpbf_css( $wpbf_list_thumbnail, array( 'float' => 'inline-start' ), $wpbf_above_mobile );
 
 	wpbf_css(
 		$wpbf_list_summary,
 		array(
-			'float' => 'inline-end',
+			'float' => 'right',
 			'width' => '48%',
 		),
 		$wpbf_above_mobile
 	);
+	wpbf_css( $wpbf_list_summary, array( 'float' => 'inline-end' ), $wpbf_above_mobile );
 
 	wpbf_css( '.wpbf-woo-list-view.woocommerce ul.products li.product a img, .wpbf-woo-list-view ul.products li.product a img', array( 'margin-bottom' => '0' ), $wpbf_above_mobile );
 
 	if ( 'right' === get_theme_mod( 'woocommerce_loop_image_alignment' ) ) {
-		echo esc_attr( $wpbf_list_thumbnail ) . ' {float: inline-end;}';
-		echo esc_attr( $wpbf_list_summary ) . ' {float: inline-start;}';
+		echo esc_attr( $wpbf_list_thumbnail ) . ' {float: right; float: inline-end;}';
+		echo esc_attr( $wpbf_list_summary ) . ' {float: left; float: inline-start;}';
 	}
 
 	// Image width: 2% of it is the gap.
@@ -359,8 +362,8 @@ $wpbf_product_summary = '.woocommerce div.product div.summary, .woocommerce #con
 wpbf_css( '.single.woocommerce #inner-content', array( 'max-width' => '{woocommerce_single_custom_width|px}' ), array( 'when' => 'woocommerce_single_custom_width' ) );
 
 if ( 'right' === get_theme_mod( 'woocommerce_single_alignment' ) ) {
-	echo esc_attr( $wpbf_product_summary ) . ' {float: inline-start;}';
-	echo esc_attr( $wpbf_product_images ) . ' {float: inline-end;}';
+	echo esc_attr( $wpbf_product_summary ) . ' {float: left; float: inline-start;}';
+	echo esc_attr( $wpbf_product_images ) . ' {float: right; float: inline-end;}';
 	// The product's sale badge (top left by default) moves to the image's corner, mirroring its margin. Related
 	// products' badges sit inside their links and stay as they are.
 	$wpbf_badge_margin = 'inside' === get_theme_mod( 'woocommerce_loop_sale_position' ) ? '10px' : '-10px';
@@ -449,12 +452,12 @@ wpbf_css( $wpbf_single_price, array( 'color' => '{woocommerce_single_price_color
 // Checkout: order review beside the form (one column from the medium breakpoint down).
 if ( 'side' === get_theme_mod( 'woocommerce_checkout_layout' ) ) {
 
-	echo '.woocommerce-checkout .col2-set {width: 53%; float: inline-start;}';
+	echo '.woocommerce-checkout .col2-set {width: 53%; float: left; float: inline-start;}';
 	echo '.woocommerce-checkout .col2-set .col-1, .woocommerce-checkout .col2-set .col-2 {float: none; width: 100%;}';
-	echo '#order_review_heading {float: inline-end; width: 42%;}';
+	echo '#order_review_heading {float: right; float: inline-end; width: 42%;}';
 	// No extra space above "Your order" here: it sits beside "Billing details" (the stylesheet adds space when stacked).
 	echo '#order_review_heading {margin-top: 0;}';
-	echo '.woocommerce-checkout-review-order {width: 42%; float: inline-end;}';
+	echo '.woocommerce-checkout-review-order {width: 42%; float: right; float: inline-end;}';
 	echo '.woocommerce #payment #place_order, .woocommerce-page #payment #place_order {width: 100%;}';
 
 	wpbf_css(

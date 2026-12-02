@@ -203,14 +203,15 @@ function wpbf_adjust_customizer_responsive_sizes() {
 
 	?>
 
+	<?php // Start side: WordPress centers the frame from the left (left to right) or the right (right to left). ?>
 	<style>
 		.wp-customizer .preview-tablet .wp-full-overlay-main {
-			margin-left: <?php echo esc_attr( $tablet_margin_left ); ?>;
+			margin-inline-start: <?php echo esc_attr( $tablet_margin_left ); ?>;
 			width: <?php echo esc_attr( $tablet_width ); ?>;
 		}
 
 		.wp-customizer .preview-mobile .wp-full-overlay-main {
-			margin-left: <?php echo esc_attr( $mobile_margin_left ); ?>;
+			margin-inline-start: <?php echo esc_attr( $mobile_margin_left ); ?>;
 			width: <?php echo esc_attr( $mobile_width ); ?>;
 			height: 680px;
 		}

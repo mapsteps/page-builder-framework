@@ -163,7 +163,9 @@
 	color: $wpbf-text-muted;
 	background-color: transparent;
 	border: none;
-	border-radius: 0 $wpbf-field-radius $wpbf-field-radius 0;
+	border-radius: 0;
+	border-start-end-radius: $wpbf-field-radius;
+	border-end-end-radius: $wpbf-field-radius;
 	font-size: 16px;
 	line-height: 1;
 	cursor: pointer;
