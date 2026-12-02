@@ -40,11 +40,11 @@ for existing sites** at the defaults (same look, existing class names keep worki
 untouched); before/after on the Test Index for each step, left to right and right to left. Premium's frozen copy for
 old themes stays out of it. Order:
 
-1. **One source for the responsive CSS:** done for the main file (Premium reads the theme's `responsive-min.css` and
-   swaps the widths; its old copy is frozen in `inc/customizer/legacy/responsive.php`). Left (step 1b): four
-   stylesheets with typed-in widths that ignore Premium's custom breakpoints: EDD `@media (min-width: 768px)` (768
-   where 769 is meant), LifterLMS and the WooCommerce layer `(min-width: 769px)` (Woo also `(max-width: 480px)`), the
-   post list `(max-width: 768px)`. Plan: move those rules where the custom widths reach them.
+1. **One source for the responsive CSS:** done (December 2, 2026). Premium reads the theme's `responsive-min.css`
+   and swaps the widths (old copy frozen in `inc/customizer/legacy/responsive.php`); the WooCommerce coupon field
+   follows Woo's own phone switch; EDD and the post list use the breakpoint variables. Kept on purpose (the user's
+   decision): product stylesheets keep their own media queries and don't follow custom breakpoints (WooCommerce
+   notices below 480px, the LifterLMS dashboard from 769px).
 2. **Grid redo on flexbox with gaps, written start/end** (was in section 6). The grid classes (`.wpbf-grid`,
    `wpbf-1-*`, `wpbf-small-*` …, gutters, divider) keep their names and look, only the inside changes (floats and
    negative `margin-left` / `padding-left` today). Fixes on the way: the right-to-left sideways scroll on nearly every

@@ -1,3 +1,5 @@
+@import "config/config";
+
 // Hide layout column.
 .column-wpbf_layout {
 	width: 0;
@@ -54,7 +56,7 @@
 		}
 	}
 
-	@media screen and (max-width: 768px) {
+	@media screen and (max-width: $tablet-breakpoint) {
 		&.has-3, &.has-4 {
 			width: 100%;
 		}

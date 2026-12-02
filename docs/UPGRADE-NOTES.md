@@ -20,6 +20,10 @@ How to use it:
   (was a fixed gray `#d9d9e0`), and on phones the pre-header's menus centered and wrapping with their sub menus hidden,
   the footer's menus wrapping. With an older theme (before 2.12.2), or if the theme's file is missing or written with
   other widths, Premium prints its old copy as before (now frozen in `inc/customizer/legacy/responsive.php`).
+- **WooCommerce classic cart, Premium with a custom medium breakpoint**: the coupon field takes WooCommerce's phone
+  width (half the row, beside "Apply coupon") wherever WooCommerce's phone layout starts; it stayed 180px between 769px
+  and the custom width. Without custom breakpoints nothing changes (180px from 769px, Woo's phone width below).
+- **EDD Amazon Payments boxes**: their desktop size starts at 769px (was 768px), like every other tablet rule.
 
 ## Released
 

@@ -316,7 +316,7 @@
 }
 
 /* Desktop and tablet */
-@media only screen and (min-width: 768px) {
+@media only screen and (min-width: $tablet-breakpoint + 1) {
 	#edd-amazon-address-box,
 	#edd-amazon-wallet-box {
 		width: 100%;

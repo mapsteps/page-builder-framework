@@ -550,10 +550,15 @@ p.demo_store {
 	line-height: 1;
 	border: 1px solid $base-color;
 	border-radius: 0;
+}
 
-	@media (min-width: 769px) {
-		width: 180px;
-	}
+// Its width: 180px instead of Woo's 80px. No media query: these selectors (input.input-text, without .coupon) beat
+// Woo's 80px rule and lose to its small-screen rule (48%), so phones keep Woo's layout at whatever width Woo switches
+// (768px, or Premium's custom medium breakpoint).
+.woocommerce-page #content table.cart td.actions input.input-text,
+.woocommerce #content table.cart td.actions input.input-text,
+.woocommerce table.cart td.actions input.input-text {
+	width: 180px;
 }
 
 // Cells: only Woo's line between rows. The theme's global table rule would draw every side (vertical lines, doubled
