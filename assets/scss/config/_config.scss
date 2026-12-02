@@ -79,73 +79,54 @@ $large-screen-breakpoint: 1200px;
 
 /* Mixins */
 
+// Kept for child themes that compile against this file; they print the plain property (every browser the theme
+// supports understands it, the build adds a prefix where one is still needed).
+
 // Border radius
 @mixin border-radius($radius) {
--moz-border-radius: $radius;
--webkit-border-radius: $radius;
--ms-border-radius: $radius;
-border-radius: $radius;
-};
+	border-radius: $radius;
+}
 
 // Transition
 @mixin transition($transition) {
--moz-transition: $transition;
--o-transition: $transition;
--webkit-transition: $transition;
-transition: $transition;
-};
+	transition: $transition;
+}
 
 // Box shadow
 @mixin box-shadow($box-shadow) {
--webkit-box-shadow: $box-shadow;
--moz-box-shadow: $box-shadow;
-box-shadow: $box-shadow;
-};
+	box-shadow: $box-shadow;
+}
 
 // Scale
 @mixin scale($scale) {
--moz-transform: scale($scale);
--ms-transform: scale($scale);
--o-transform: scale($scale);
--webkit-transform: scale($scale);
-transform: scale($scale);
+	transform: scale($scale);
 }
 
 // Vertical align
 @mixin vertical-align($position: relative) {
-position: $position;
-top: 50%;
--webkit-transform: translateY(-50%);
--ms-transform: translateY(-50%);
-transform: translateY(-50%);
+	position: $position;
+	top: 50%;
+	transform: translateY(-50%);
 }
 
 // Horizontal align
 @mixin horizontal-align($position: absolute) {
-position: $position;
-left: 50%;
--webkit-transform: translateX(-50%);
--ms-transform: translateX(-50%);
-transform: translateX(-50%);
+	position: $position;
+	left: 50%;
+	transform: translateX(-50%);
 }
 
 // Center align
 @mixin center-align($position: fixed) {
-position: $position;
-left: 50%;
-top: 50%;
--webkit-transform: translate(-50%, -50%);
--ms-transform: translate(-50%, -50%);
-transform: translate(-50%, -50%);
+	position: $position;
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -50%);
 }
 
 // Flex
 @mixin flex() {
-display: -webkit-box;
-display: -moz-box;
-display: -ms-flexbox;
-display: -webkit-flex;
-display: flex;
+	display: flex;
 }
 
 // CSS variable + iefix

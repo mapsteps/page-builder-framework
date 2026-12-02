@@ -85,6 +85,12 @@ How to use it:
   now on. Premium uses them with the old values as a fallback, so it looks the same on older themes. The SCSS
   variables (`$margin`, `$small-fontsize` …) stay as they were, for child themes that compile against them;
   Premium's unused copy of them is gone (only its own build used it).
+- **Old browser prefixes removed** (theme and Premium): prefixed copies of standard properties (`-webkit-transform`,
+  `-o-transition`, `-moz-box-shadow`, `@-webkit-keyframes` …) and the Internet Explorer-only rules (placeholder
+  colors, the select arrow's `::-ms-expand`). Every supported browser used the plain property already: nothing looks
+  different (checked: the built CSS has the same rules and values without them). Child themes that compile against
+  the theme's SCSS: the mixins (`@include transition()`, `flex()` …) keep their names and print only the plain
+  property.
 
 ### Removed (could matter to child themes, custom code or other plugins)
 

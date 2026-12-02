@@ -64,11 +64,13 @@ old themes stays out of it. Order:
    themes). Same look: every built rule resolves to the same values, every Test Index page measured before/after
    (`bin/measure/`). Kept typed on purpose: positions, component sizes (fields, buttons, tables, badges, icons),
    `em` values, in-between sizes (section 4).
-5. **Who wins, as a rule:** the theme's default styles stay weak on purpose (`:where()`, as in the Theme Buttons fix),
-   so saved Customizer settings and a site's own CSS win without special cases, and WooCommerce/EDD are beaten only as
-   much as needed. Written into the playbook's stylesheet rules once agreed; applied as files are touched.
-6. **Old browser prefixes out:** the mixins in `_config.scss` still print `-moz-`, `-o-`, `-ms-`, `-webkit-` (about 80
-   lines; also `@include flex()`); plain properties are enough today. Small, low risk, any time.
+5. **Who wins, as a rule:** dropped (the user's decision, December 2, 2026): the playbook's section 5, rule 5 (not
+   stronger than the Customizer or the last release, `:where()` to leave something out) already covers it; weakening
+   the theme's styles on purpose would change things for existing sites for little gain.
+6. **Old browser prefixes out:** done (December 2, 2026). The mixins print the plain property (names kept for child
+   themes), prefixed copies of standard properties, prefixed `@keyframes` and the Internet Explorer-only rules
+   (`::-ms-expand`, `:-ms-input-placeholder`) are gone, theme and Premium. Kept: what browsers still need
+   (`-webkit-appearance`, font smoothing, the reset file's form-field fixes).
 
 ## 2. Older problems (already in 2.13 / Premium 2.11): after the release, bigger ones first
 

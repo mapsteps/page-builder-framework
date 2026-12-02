@@ -50,15 +50,6 @@
 }
 
 // Animation keyframes
-@-webkit-keyframes loadingSpinAround {
-	from {
-		transform: rotate(0);
-	}
-	to {
-		transform: rotate(359deg);
-	}
-}
-
 @keyframes loadingSpinAround {
 	from {
 		transform: rotate(0);
@@ -197,7 +188,6 @@
 	border-color: transparent transparent #fff #fff !important;
 	/* border-color: transparent transparent $accent-color $accent-color !important; */
 	border-radius: 290486px;
-	-webkit-animation: loadingSpinAround 0.5s infinite linear;
 	animation: loadingSpinAround 0.5s infinite linear;
 }
 
@@ -227,11 +217,7 @@ input[type="datetime"] {
 }
 
 // Placeholder
-form :-ms-input-placeholder {color: $brand-color; opacity: .5;}
-form ::-ms-input-placeholder {color: $brand-color; opacity: .5;}
 form ::placeholder {color: $brand-color; opacity: .5;}
-form [placeholder]:focus:-ms-input-placeholder {color: $brand-color; opacity: .7;}
-form [placeholder]:focus::-ms-input-placeholder {color: $brand-color; opacity: .7;}
 form [placeholder]:focus::placeholder {color: $brand-color; opacity: .7;}
 
 // Select
@@ -244,10 +230,6 @@ select {
 select:-moz-focusring {
 	color: transparent;
 	text-shadow: 0 0 0 #000;
-}
-
-select::-ms-expand {
-	display: none;
 }
 
 select {
