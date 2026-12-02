@@ -139,9 +139,7 @@ old themes stays out of it. Order:
       `.alignleft`) and the default off-canvas side mirror; Premium's off-canvas left/right panel, phone off-canvas,
       Filter sidebar and "Product page: image on the right" (`product-right`, gallery stays right) don't. The
       helper-class padding (`wpbf-padding-medium-left/right`) doesn't swap either. One rule for all.
-    - Rule for new CSS: start/end (`padding-inline-start`, `text-align: start`) instead of left/right, so most of the
-      list above disappears instead of growing `rtl.scss`.
-    - Premium gets a real RTL stylesheet (and loads it), or Premium's CSS moves to start/end.
+    - (Start/end for new CSS and for Premium's CSS: decided, "Start here" step 3 and the playbook.)
   - From the first pass, not re-checked: Customizer "Sub Menu Indent" (phone) indents from the left (only shows
     with a value set). Not checked: scroll-to-top position (needs a scrolled page), sticky header while scrolling,
     the Customizer preview in RTL (switches don't reach it), LifterLMS quiz.
@@ -161,7 +159,7 @@ old themes stays out of it. Order:
 - **EDD**: purchase forms outside single downloads have no space below (Buy Button block, `[purchase_link]`); "Hide
   from non-Shop Pages" hides the EDD cart on EDD's login/register pages; mini cart × is 8×24px; block checkout's cart
   table squeezes on phones; red/green/yellow buttons fade to 75% on hover.
-- **Product page**: Ajax notices are appended, never replaced, and not announced (no live region); variable product
+- **Product page**: Ajax notices are appended, never replaced (announcing them: section 3); variable product
   with nothing chosen sends a request and shows the error at the top; two "View cart" links after adding. The product
   page's Ajax add to cart silently needs WooCommerce's "Ajax add to cart buttons on archives" setting on.
 - **Checkout/My Account**: block vs classic quantity box differ; button sizes cart → checkout differ (Woo's own);
@@ -172,8 +170,7 @@ old themes stays out of it. Order:
   columns (last row incomplete with 3 per row), related products show 4 items in 3 columns, no min/max on Products per
   Row; the menu cart count goes stale after Ajax add on product pages / changes on `/cart/`; "Price Quantity Buttons
   (+/-)" label, and +/- showing on products whose quantity can't change.
-- **Header**: Escape doesn't close drop-downs or the hamburger menu; off-canvas/full-screen focus walks out of the
-  panel, × not reachable by keyboard; no `aria-expanded` on sub-menu parents; empty mobile menu for visitors when no
+- **Header**: off-canvas/full-screen × not reachable by keyboard (Escape, focus and `aria-expanded`: section 3); empty mobile menu for visitors when no
   mobile menu is assigned (fall back to the main menu?); centered layout counts cart items, logo off-center; mega menu
   with more items than columns stairs; mobile sub-menu items look like top items; search field covers the last 3 items.
 - **Blog/pages**: "Nothing found" page reads like an error and has no search field; full-width page with a sidebar:
@@ -183,7 +180,7 @@ old themes stays out of it. Order:
   pre-header settings call `->choices()` twice (`settings-footer.php:73`, the pre-header column layouts; the first list
   is dead code); Twitter brand color still the old bird blue; the post list column and Quick Edit have no "Custom
   width" choice (a page with custom width shows "Inherit Global Settings" there).
-- **Across**: no-JS menus can't open (desktop sub-menus, mobile toggle); Premium Quick View loads product-page scripts
+- **Across**: Premium Quick View loads product-page scripts
   on every page; theme `edd-min.css`, `lifterlms-min.css` load everywhere when those plugins are active.
 - **Wording** *(check first)*: "Hide Breadcrumbs" also hides them on product pages; "Visibility (Desktop)" does nothing
   with an off-canvas menu; the cart "Color" only colors the count bubble; sale badge settings also change the product
@@ -191,11 +188,10 @@ old themes stays out of it. Order:
 
 ## 3. Accessibility baseline (one pass for the whole theme)
 
-Focus rings on buttons (`.wpbf-button, input[type=submit] { outline: 0 }`; Woo buttons only remove the ring after
-mouse clicks), text fields and selects without any focus state, price option circles at 1.2:1 contrast, Escape and
+Focus rings on buttons (`.wpbf-button` still has `outline: 0`; Woo and EDD buttons fixed in 2.14), text fields and selects without any focus state, price option circles at 1.2:1 contrast, Escape and
 focus trapping in menus/off-canvas/Quick View/Filter, `aria-expanded`, Ajax notices not announced, quantity −/+ buttons
 don't name the product, small tap targets (remove ×, checkbox), heading order, Quick View `role="button"` on a link
-(Space doesn't open it), infinite-scroll "Loading" live region, no-JS menus. Also: contrast with Customizer colors, form
+(Space doesn't open it), no-JS menus. Also: contrast with Customizer colors, form
 errors tied to their fields, reduced motion respected, zoom to 200%.
 
 ## 4. Spacing and type system
@@ -207,7 +203,7 @@ CSS). One small set of sizes, like the colors. Then replace the typed-in and cop
 
 WooCommerce layer: 44px several times, button/field paddings repeated (also the disabled-button padding), badge
 sizes, 2.13's restored sizes (64px pictures, 50px page numbers, 200px comment field, 45px avatar, 9px 12px address,
-`$margin-small - 5`), fixed `@media (min-width: 769px)` (ignores Premium's breakpoints), `'40px'` in the Customizer
+`$margin-small - 5`), `'40px'` in the Customizer
 PHP. EDD blocks: 13px 15px and 14px 16px copied, show-password `top/right: 3px` (physical side), block checkout button
 56px. EDD orange `#c2410c` typed twice; info blue `$blue` a typed copy of the accent; sub-menu separator `#f1f5f9`
 typed (`header.php`); LifterLMS compares against typed `#2563eb`; Caps Lock warning paddings; EDD focus ring style
@@ -242,15 +238,12 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
 - Front-end scripts and stylesheets, speed (only needed files per page, size, layout jumps).
 - **Block editor**: its own project (`inc/integration/gutenberg/`, `css/block-editor-styles.css`), incl. its hard-coded
   fallbacks for Premium's typography options and the block editor buttons vs the Accent Color. Untouched until its turn.
-- **Grid system redo**: moved to "Start here: the CSS foundation" (step 2).
-- Build: `wpbf.mjs` still builds the theme's own assets and zip; `inc/customizer/{js,css}/customizer.*` could join the
-  control bundle.
+- Build: `inc/customizer/{js,css}/customizer.*` could join the control bundle.
 
 - **Dated in the code style** (from the PortraitMode starter review, November 7, 2026; the grid redo is in "Start
-  here"): FAQ accordions as `<details name="…">` instead of a script; the build (gulp 4 + babel + uglify, an IE 11
-  browserslist) to the sass CLI/esbuild, Sass `@import` to `@use`; scripts with `'strategy' => 'defer'` instead of
-  `true` (WP 6.3+); allow `:where()` in stylelint. Optional: rem font sizes, container queries, range syntax in
-  media queries. *(check first)*
+  here"; the build moved off gulp on November 29): FAQ accordions as `<details name="…">` instead of a script; Sass
+  `@import` to `@use`; scripts with `'strategy' => 'defer'` instead of `true` (WP 6.3+). Optional: rem font sizes,
+  container queries, range syntax in media queries.
 
 ## 7. Customizer leftovers (small, need a reason to touch)
 
@@ -263,11 +256,10 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
 - The preview prints the Customizer CSS after the child theme's stylesheet, the live page before it: same-selector
   child theme rules win only live.
 - Preview-only glitches *(check first)*: Footer Bar column text nests a second `#footer` while typing; Woo menu item
-  Count "Hide" still shows in the preview; EDD "Count" reloads the whole preview; Custom Logo URL/alt/title don't update;
-  Blog text fields show the first post's content on every post until reload; Pre Header column text removes that
+  Count "Hide" still shows in the preview (may be fixed by 7fb93809); Custom Logo URL/alt/title don't update; Pre Header column text removes that
   column's menu until reload; the widget footer preview briefly shows the footer bar in default colors.
 - Output code reads options nobody registers: `page_background_*`, `edd_menu_item_icon` (and others listed in the
-  Customizer plan); `inc/backwards-compatibility.php` keeps a commented-out conversion.
+  Customizer plan).
 - Footer column texts are stored untranslated (translating them changes output).
 - `bin/check-schema.php` needs `-d memory_limit=512M` with WooCommerce active.
 
@@ -304,6 +296,8 @@ Rules decided for good (Accent Color, Premium switched off) are in `PLAYBOOK.md`
   cart stays off on phones and tablets.
 - Old Premium (2.9 and older): frozen safety net and an "update Premium" notice, no blocking. Minimum WordPress 6.6.
 - pbfredo's sample content stays for good.
+- Customizer preview: blog text fields show the first post's content until reload. Kept on purpose (speed over a
+  reload per field; reverted in d1d94cf4).
 - Grids are built from divs. A list as a grid (WooCommerce's `ul.products`, Premium's related posts) needs its list
   indent and bullets reset and the gap added back, so the first column starts at the content edge.
 - Premium settings page (November 20, 2026): global template settings (Full Width, Remove Title, Transparent Header)
