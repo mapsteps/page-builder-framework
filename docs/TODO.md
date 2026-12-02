@@ -246,6 +246,12 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
 - Build: `wpbf.mjs` still builds the theme's own assets and zip; `inc/customizer/{js,css}/customizer.*` could join the
   control bundle.
 
+- **Dated in the code style** (from the PortraitMode starter review, November 7, 2026; the grid redo is in "Start
+  here"): FAQ accordions as `<details name="…">` instead of a script; the build (gulp 4 + babel + uglify, an IE 11
+  browserslist) to the sass CLI/esbuild, Sass `@import` to `@use`; scripts with `'strategy' => 'defer'` instead of
+  `true` (WP 6.3+); allow `:where()` in stylelint. Optional: rem font sizes, container queries, range syntax in
+  media queries. *(check first)*
+
 ## 7. Customizer leftovers (small, need a reason to touch)
 
 - The font family list is sent once per typography field (13 × ~88 KB of the 2.66 MB Customizer page).
