@@ -13,7 +13,7 @@ after a long review of rushed changes (what went wrong is at the end).
 | `docs/TODO.md` | **The one to-do list** (everything open, plus what's decided for good) |
 | `docs/UPGRADE-NOTES.md` | Every change existing sites notice ("Not released yet"), the source of the release note |
 | `docs/RELEASE.md` | How-to: release steps (theme first, then Premium) |
-| Other `docs/*.md` (theme and Premium) | Records of past work (plans, audits); their open items live in `TODO.md` |
+| `docs/archive/` (theme and Premium) | Records of past work (plans, audits, reviews); their open items live in `TODO.md` |
 | `README.md` (theme and Premium) | Setup, commands, where things are in the code |
 | `PREMIUM-DEPENDENCIES.md` | What Premium relies on in the theme |
 

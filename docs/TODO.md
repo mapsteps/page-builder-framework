@@ -14,7 +14,7 @@ The new main selling point: PBF as the solid, repeatable base for building WordP
 carefully made skill so Claude knows exactly how to code on it. Everything below is measured against it, the CSS
 foundation first.
 
-- **Order:** release 2.14 → the CSS foundation (designed with "Claude builds on this" as the yardstick) → the skill
+- **Order** (2.14 released December 2, 2026): the CSS foundation (designed with "Claude builds on this" as the yardstick) → the skill
   (written against the new foundation) → the website story.
 - **The skill:** the theme's building blocks (hooks, template parts, grid and helper classes, CSS variables, per-page
   options), recipes (child theme, custom header/footer via hooks, WooCommerce/EDD shops, Premium when present), the
@@ -68,6 +68,9 @@ old themes stays out of it. Order:
 
 ## 2. Older problems (already in 2.13 / Premium 2.11): after the release, bigger ones first
 
+- **Premium "Hide White Label Tab"** reads a transient that never expires and can vanish with Redis/Memcached
+  (the tab comes back). Suggested: read the saved checkbox instead. Workaround today: deactivate and reactivate
+  Premium. *(check first)*
 - **Premium EDD "cart amount"** (new in Premium 2.12, seen in the 2.14 regression pass): when it's on, the header
   shows "$0.00 -": at 768 and 375 the header grows to two or three lines, and at desktop the opened menu
   search drops under the header over the logo. Only sites that switch it on.
@@ -295,12 +298,24 @@ Rules decided for good (Accent Color, Premium switched off) are in `PLAYBOOK.md`
   cart stays off on phones and tablets.
 - Old Premium (2.9 and older): frozen safety net and an "update Premium" notice, no blocking. Minimum WordPress 6.6.
 - pbfredo's sample content stays for good.
+- Grids are built from divs. A list as a grid (WooCommerce's `ul.products`, Premium's related posts) needs its list
+  indent and bullets reset and the gap added back, so the first column starts at the content edge.
+- Premium settings page (November 20, 2026): global template settings (Full Width, Remove Title, Transparent Header)
+  only switch on, a page can't opt out; on multisite, subsites take the CSS-file setting from the main site. The
+  "Compile inline CSS" label stays. Parked (the user knows): "Remove Featured Image" exists in Premium and in the
+  theme's post layout; the Blog Layouts tab only unlocks Customizer sections.
+- Rename to **Pure Base Framework** ("formerly Page Builder Framework"), decided November 19, 2026; domains
+  purebaseframework.com, purebase.io, purebase.dev, purebase.ai. Never change the WordPress.org slug, the `wpbf`
+  prefix or option names; keep "Page Builder Framework" in the readme for search; wp-pagebuilderframework.com stays
+  (redirects later). Premium's license checks use the old domain: ship the new domain in a Premium update well before
+  any switch. Launch together with the first AI feature (the skill). Open: ask the WordPress.org theme team about the
+  display name.
 
 ## Done (history)
 
-Customizer rebuilt (`CUSTOMIZER-PLAN.md`); every theme setting (`SETTINGS-AUDIT.md`) and every Premium setting
-(Premium `docs/SETTINGS-AUDIT.md`) checked and fixed; Theme Settings page on heatbox; leaner Google Fonts; one coding
-standard, PHP 7.4+, one build command each; WooCommerce redone on Woo's own styles (`WOOCOMMERCE-PLAN.md`); EDD review
-(`EDD-REVIEW.md`); review of everything after 2.13 with browser pass, 2.13's WooCommerce look restored, five
+Customizer rebuilt (`archive/2026-11-customizer-plan.md`); every theme setting (`archive/2026-11-settings-audit.md`) and every Premium setting
+(Premium `docs/archive/2026-11-settings-audit.md`) checked and fixed; Theme Settings page on heatbox; leaner Google Fonts; one coding
+standard, PHP 7.4+, one build command each; WooCommerce redone on Woo's own styles (`archive/2026-11-woocommerce-plan.md`); EDD review
+(`archive/2026-11-edd-review.md`); review of everything after 2.13 with browser pass, 2.13's WooCommerce look restored, five
 decisions, and the first older problems fixed (November 29, 2026); playbook, testing guide and this list; theme 2.14 and
 Premium 2.12 released December 2, 2026 (after a full regression pass and an update-order check).

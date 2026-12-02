@@ -28,7 +28,7 @@ add_action( 'after_setup_theme', 'wpbf_woo_theme_setup' );
 /**
  * Enqueue scripts & styles.
  *
- * WooCommerce's own stylesheets load as they are; the theme's look goes on top (see docs/WOOCOMMERCE-PLAN.md).
+ * WooCommerce's own stylesheets load as they are; the theme's look goes on top (see docs/archive/2026-11-woocommerce-plan.md).
  */
 function wpbf_woo_scripts() {
 
