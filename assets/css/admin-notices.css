@@ -18,7 +18,7 @@
 .wpbf-activation-notice .notice-icon,
 .wpbf-bfcm-notice .notice-icon,
 .wpbf-compatibility-notice .notice-icon {
-	padding-right: 25px;
+	padding-inline-end: 25px;
 }
 
 .wpbf-activation-notice .notice-icon img,

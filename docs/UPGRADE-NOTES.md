@@ -32,6 +32,8 @@ How to use it:
   shows on stacked columns). Premium's masonry layout fills its columns from the right (the first post on the right,
   as the other grids). Left-to-right sites:
   no change (checked on every Test Index page at 1400, 768 and 375px: every element in the same place).
+- **Right-to-left admin**: the theme's notices (activation, Black Friday, Premium's compatibility warning) have the
+  gap between icon and text on the correct side (the text touched the icon).
 - **Right-to-left sites, everything else** (theme and Premium): the layout is the mirror of left to right (measured
   on every Test Index page). Among what changes: blog, breadcrumbs, sub menu and shop text alignments (a saved "Left"
   is the start side: right), quotes, aligned images and their gaps, comment replies and dates, post meta avatar,
@@ -68,6 +70,9 @@ How to use it:
 - Grid leftovers that did nothing in the flexbox grid: `float: left` on grid columns (`float: right` in
   right-to-left) and the clearfix (`.wpbf-grid:before` / `:after`). Only custom CSS that turns a grid back into a
   block (`display: block`) would notice: its columns no longer float side by side.
+- The admin's right-to-left stylesheet (handle `wpbf-admin-rtl`, `css/min/admin-rtl-min.css`): it only styled a
+  Customizer slider control that no longer exists. Code that dequeues it does nothing now. Premium's empty
+  `css/wpbf-premium-rtl.css` and `css/wpbf-premium-admin-rtl.css` (never loaded) are gone too.
 
 ## Released
 

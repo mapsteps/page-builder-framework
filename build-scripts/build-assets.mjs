@@ -30,7 +30,6 @@ const styles = [
 	"assets/scss/style.scss",
 	"assets/scss/responsive.scss",
 	"assets/scss/rtl.scss",
-	"assets/scss/admin-rtl.scss",
 	"assets/scss/iconfont.scss",
 	"assets/scss/edit-post.scss",
 	"assets/scss/post-list.scss",

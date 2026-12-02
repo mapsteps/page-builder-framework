@@ -80,14 +80,12 @@ old themes stays out of it. Order:
   (theme, Premium, the Customizer CSS) and left/right settings mirrored (the user's decision). Measured: every Test
   Index page's right-to-left boxes against its left-to-right ones flipped; what's left on the front page is
   WordPress's own blocks (Media & Text stays left to right on purpose) and spacing between inline items. Left:
-    1. Admin: the theme's notices (activation, BFCM, Premium's compatibility warning) have the icon's 25px gap on
-       the wrong side, so the text touches the icon (`assets/css/admin-notices.css`).
-    2. Customizer: headline rows ("Theme Buttons", "Font Settings" toggle) are pushed 24px out to the left
+    1. Customizer: headline rows ("Theme Buttons", "Font Settings" toggle) are pushed 24px out to the left
        (`Controls/Headline/src/headline*.scss` `left:-24px`, the tabs control has an RTL rule, these don't); the
        device icons touch their label ("Font Size", `responsive-control.scss` `margin-left:10px`); sections of type
        `wpbf-expanded` (Premium's compatibility warning) show as an empty block, their content slid off to the left
        (`Sections/src/section-types.scss` `margin-left:-100%`).
-    3. Not checked yet: scroll-to-top position (needs a scrolled page), sticky header while scrolling, the
+    2. Not checked yet: scroll-to-top position (needs a scrolled page), sticky header while scrolling, the
        Customizer preview in RTL (switches don't reach it), LifterLMS quiz, opened menus (Quick View checked: fine).
   - Seen on the way, left-to-right too: `/downloads-grid/` 12px sideways scroll at 768 (EDD blocks grid); LifterLMS lesson page
     `/lesson/first-lesson/` featured image 1600px wide on phones; phone header 8px too wide with items in the cart;
