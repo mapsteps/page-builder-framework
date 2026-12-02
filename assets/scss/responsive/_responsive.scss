@@ -111,7 +111,7 @@
 
 	// Sidebar
 	.wpbf-grid-divider > [class*='wpbf-medium-']:not(.wpbf-medium-1-1):nth-child(n+2) {
-		border-left: 1px solid $base-color;
+		border-inline-start: 1px solid $base-color;
 	}
 
 	/* Grid */
@@ -222,7 +222,7 @@
 
 	/* Sidebar */
 	.wpbf-grid-divider > [class*='wpbf-large-']:not(.wpbf-large-1-1):nth-child(n+2) {
-		border-left: 1px solid $base-color;
+		border-inline-start: 1px solid $base-color;
 	}
 
 	/* Grid */

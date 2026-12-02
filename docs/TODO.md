@@ -45,12 +45,12 @@ old themes stays out of it. Order:
    follows Woo's own phone switch; EDD and the post list use the breakpoint variables. Kept on purpose (the user's
    decision): product stylesheets keep their own media queries and don't follow custom breakpoints (WooCommerce
    notices below 480px, the LifterLMS dashboard from 769px).
-2. **Grid redo on flexbox with gaps, written start/end** (was in section 6). The grid classes (`.wpbf-grid`,
-   `wpbf-1-*`, `wpbf-small-*` …, gutters, divider) keep their names and look, only the inside changes (floats and
-   negative `margin-left` / `padding-left` today). Fixes on the way: the right-to-left sideways scroll on nearly every
-   page, the divider grid making phones 5px too wide (`.wpbf-grid-divider` pulls 25px, phone side space 20px), and the
-   copied gutter math in the WooCommerce grid (`woocommerce.scss`, `ul.products.wpbf-grid*`) and Premium's Related
-   Posts and blog grid.
+2. **Grid redo:** done (December 2, 2026). Not with `gap` (it would shrink column backgrounds and borders, need new
+   width math and break Premium's masonry, which measures the columns): the same padding gutter, written start/end,
+   sized by `--wpbf-grid-gap` (the WooCommerce shop grid uses the variable instead of its copied sizes); floats and
+   clearfix out. Left to right unchanged on every Test Index page (element positions measured before/after);
+   right to left mirrors. Left: the divider grid makes phones and tablets 5px too wide (`.wpbf-grid-divider` pulls
+   25px, the page's side space is 20px; left to right too), the user's call.
 3. **Start/end instead of left/right** in all of the theme's CSS (about 120 left/right margins and paddings, 30
    floats, `text-align: left/right`), together with step 2: each converted rule works right to left by itself, so
    `rtl.scss` shrinks and most of the Right-to-left list (section 2) goes away without separate fixes. Physical
@@ -81,10 +81,6 @@ old themes stays out of it. Order:
   The theme's `rtl.scss` is unchanged since 2.13 and Premium 2.11 had no RTL
   file either, so all of this is old unless marked *new*. Root cause of most: left/right CSS with no mirror.
   - *Broken for every RTL site (default look):*
-    1. Sideways scrolling on nearly every page at tablet and phone (138 of 141 pages): the grid's gutters are
-       `margin-left` / `padding-left` only (`_framework.scss` `.wpbf-grid*`), so every grid (footer widgets, content
-       + sidebar, Elements grids, shop/related grids) sticks out on the left. Also makes columns sit off by one gutter
-       on desktop (sidebar closer to the content, footer columns uneven).
     2. Phone header: the icons (cart, search, hamburger) keep their 15px gap on the right (`.wpbf-mobile-nav-item`,
        `_navigation.scss`), so the row is pushed to the left edge; with items in the cart the cart text is cut off
        (375px).
@@ -117,8 +113,6 @@ old themes stays out of it. Order:
     17. `footer-menus+menus`: both footer menus bunch up side by side in the right half instead of one per edge.
     18. `shop-list`: picture stays left of the text (Customizer CSS `inc/customizer/styles/woocommerce.php:260-279`
         floats).
-    19. `full-width-pages` (Premium setting, any full-width page with the main grid): sideways scroll even on desktop
-        (main grid's -25px gutter).
     20. `off-canvas-left` (Premium): the hamburger stays on the left (`rtl.scss` sets `.wpbf-menu-toggle-container`
         to left for every layout).
   - *Premium-only* (Premium has no RTL CSS at all: `wpbf-premium-rtl.scss` is empty and never loaded, same for the
@@ -131,7 +125,8 @@ old themes stays out of it. Order:
     24. Quick View: the product picture is pushed out of the popup on the right (cut off, "Sa…").
     25. Shop: the Filter button's 20px gap is on the wrong side, it touches "Showing 1–16 …" (`_woocommerce.scss:200`);
         the Filter panel's × touches its heading.
-    26. Related Posts and blog grid/masonry gutters (same grid cause as 1).
+    26. Premium's masonry blog layout fills its columns from the left (the gutters were fixed with the grid redo,
+        December 2, 2026; Isotope's `originLeft`, `assets/js/site.js`).
   - *Decisions for the user:*
     - Physical "left/right" settings: in RTL, does "left" mean the start side (mirror) or stay left? Today it's mixed:
       sidebars, menu layouts, logo, scroll-to-top, helper classes (`wpbf-text-left`, `wpbf-float-left`,
@@ -288,6 +283,9 @@ Rules decided for good (Accent Color, Premium switched off) are in `PLAYBOOK.md`
 
 - Right-to-left stays supported (not dropped): removing it would make existing right-to-left sites worse, since
   WordPress flips the direction anyway. Fixes are on the list (section 2), not urgent.
+- The grid's gaps stay padding, not CSS `gap` (the user's decision, December 2, 2026; not even for 3.0): `gap` fixes
+  nothing and would change every grid on existing sites (columns' backgrounds and borders lose the gap, every width
+  needs new math, Premium's masonry measures the columns).
 
 - The sale badge is green (`$green`) and only its own settings change it.
 - WooCommerce's own styles load on every page (as 2.13's copies did); Premium's option removes them off shop pages.

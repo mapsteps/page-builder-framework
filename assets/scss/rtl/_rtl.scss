@@ -23,11 +23,6 @@ body {
 	text-align: right;
 }
 
-/* Grid */
-.wpbf-grid > * {
-	float: right;
-}
-
 .wpbf-text-left {
 	text-align: right;
 }
@@ -135,11 +130,6 @@ img.alignleft, figure.alignleft {
 /* Sidebar */
 .wpbf-sidebar-left .wpbf-main {
 	float: left;
-}
-
-.wpbf-grid-divider > [class*="wpbf-medium-"]:nth-child(n+2):not(.wpbf-medium-1-1) {
-	border-left: none;
-	border-right: 1px solid $base-color;
 }
 
 /* Footer */

@@ -326,20 +326,26 @@ table thead th,
 
 /* Grid */
 
+// The gap between columns. Each gap size sets --wpbf-grid-gap; the grid pulls itself back by one gap at the start of
+// the line and every column adds it at its own start (as padding: a column's background and border include the gap,
+// and Premium's masonry blog layout measures the columns). Start/end instead of left/right, so right-to-left mirrors
+// by itself. Other grids built on these classes use the variable too (WooCommerce's shop grid).
+
 // Basic gutter
 .wpbf-grid {
-	margin-left: (-$grid);
+	--wpbf-grid-gap: #{$grid};
+	margin-inline-start: calc(-1 * var(--wpbf-grid-gap));
 	@include flex();
 	flex-wrap: wrap;
 }
 .wpbf-grid > * {
 	width: 100%;
-	padding-left: $grid;
+	padding-inline-start: var(--wpbf-grid-gap);
 }
 
 .wpbf-grid > .wpbf-grid {
-	margin-left: 0;
-	padding-left: 0;
+	margin-inline-start: 0;
+	padding-inline-start: 0;
 }
 
 .wpbf-grid + .wpbf-grid {
@@ -348,10 +354,7 @@ table thead th,
 
 // xLarge gutter
 .wpbf-grid-xlarge {
-	margin-left: (-$grid-xlarge);
-}
-.wpbf-grid-xlarge > * {
-	padding-left: $grid-xlarge;
+	--wpbf-grid-gap: #{$grid-xlarge};
 }
 
 .wpbf-grid-xlarge + .wpbf-grid-xlarge {
@@ -360,10 +363,7 @@ table thead th,
 
 // Large gutter
 .wpbf-grid-large {
-	margin-left: (-$grid-large);
-}
-.wpbf-grid-large > * {
-	padding-left: $grid-large;
+	--wpbf-grid-gap: #{$grid-large};
 }
 
 .wpbf-grid-large + .wpbf-grid-large {
@@ -372,10 +372,7 @@ table thead th,
 
 // Medium gutter
 .wpbf-grid-medium {
-	margin-left: (-$grid-medium);
-}
-.wpbf-grid-medium > * {
-	padding-left: $grid-medium;
+	--wpbf-grid-gap: #{$grid-medium};
 }
 
 .wpbf-grid-medium + .wpbf-grid-medium {
@@ -384,10 +381,7 @@ table thead th,
 
 // Small gutter
 .wpbf-grid-small {
-	margin-left: (-$grid-small);
-}
-.wpbf-grid-small > * {
-	padding-left: $grid-small;
+	--wpbf-grid-gap: #{$grid-small};
 }
 
 .wpbf-grid-small + .wpbf-grid-small {
@@ -396,10 +390,7 @@ table thead th,
 
 // Collapse gutter
 .wpbf-grid-collapse {
-	margin-left: 0;
-}
-.wpbf-grid-collapse > * {
-	padding-left: 0;
+	--wpbf-grid-gap: 0px; // With its unit: calc() needs a length.
 }
 
 .wpbf-grid-collapse + .wpbf-grid-collapse,
@@ -407,15 +398,13 @@ table thead th,
 	margin-top: 0;
 }
 
-// Divider gutter
+// Divider gutter: the gap on both sides of every column, a line between them.
 .wpbf-grid-divider:not(:empty) {
-	margin-left: -$divider;
-	margin-right: -$divider;
+	margin-inline: -$divider;
 }
 
 .wpbf-grid-divider > * {
-	padding-left: $divider;
-	padding-right: $divider;
+	padding-inline: $divider;
 }
 
 .wpbf-grid-divider > [class*='wpbf-1-']:not(.wpbf-1-1):nth-child(n+2),
@@ -427,14 +416,10 @@ table thead th,
 .wpbf-grid-divider > [class*='wpbf-7-']:nth-child(n+2),
 .wpbf-grid-divider > [class*='wpbf-8-']:nth-child(n+2),
 .wpbf-grid-divider > [class*='wpbf-9-']:nth-child(n+2) {
-	border-left: 1px solid $base-color;
+	border-inline-start: 1px solid $base-color;
 }
 
 /* Grid cells */
-.wpbf-grid > * {
-	float: left;
-}
-
 .wpbf-grid-1-1 > * {
 	width: 100%;
 }
@@ -526,17 +511,6 @@ table thead th,
 }
 .wpbf-9-10 {
 	width: 90%;
-}
-
-// Grid clearfix
-.wpbf-grid:before,
-.wpbf-grid:after {
-	content: "";
-	display: block;
-	overflow: hidden;
-}
-.wpbf-grid:after {
-	clear: both;
 }
 
 /* Text modifier */

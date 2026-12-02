@@ -24,6 +24,28 @@ How to use it:
   width (half the row, beside "Apply coupon") wherever WooCommerce's phone layout starts; it stayed 180px between 769px
   and the custom width. Without custom breakpoints nothing changes (180px from 769px, Woo's phone width below).
 - **EDD Amazon Payments boxes**: their desktop size starts at 769px (was 768px), like every other tablet rule.
+- **Right-to-left sites, every grid** (content and sidebar, footer widgets, shop, blog grid and masonry, Related
+  Posts, any `wpbf-grid` in content): the gap between columns is on the reading side, so grids mirror the
+  left-to-right layout exactly. Before, it stayed on the left: the grid stuck out on the left (sideways scrolling
+  on tablets and phones, on desktop with Premium's full-width pages) and columns sat one gap off (sidebar closer to
+  the content, uneven footer columns). The divider grid's line is on the reading side too (on phones it no longer
+  shows on stacked columns). Premium's masonry layout still fills its columns from the left. Left-to-right sites:
+  no change (checked on every Test Index page at 1400, 768 and 375px: every element in the same place).
+
+### Works differently
+
+- **Grid gaps as a CSS variable**: each gap class sets `--wpbf-grid-gap` (`wpbf-grid` 35px, `-xlarge` 45px,
+  `-large` 35px, `-medium` 25px, `-small` 15px, `-collapse` 0); the grid and its columns use it, written
+  start/end (`margin-inline-start` / `padding-inline-start`, the divider `margin-inline` / `padding-inline`). Custom
+  CSS that sets the old `margin-left` / `padding-left` on grids still wins as before (same selectors, checked);
+  `.my-grid { --wpbf-grid-gap: 20px; }` is the simpler way now. A gap class only works together with `wpbf-grid`
+  (as the theme and Premium always use it): on its own it sets the variable, no margin or padding.
+
+### Removed (could matter to child themes, custom code or other plugins)
+
+- Grid leftovers that did nothing in the flexbox grid: `float: left` on grid columns (`float: right` in
+  right-to-left) and the clearfix (`.wpbf-grid:before` / `:after`). Only custom CSS that turns a grid back into a
+  block (`display: block`) would notice: its columns no longer float side by side.
 
 ## Released
 

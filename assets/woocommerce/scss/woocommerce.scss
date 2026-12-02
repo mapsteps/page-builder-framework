@@ -870,15 +870,13 @@ p.demo_store {
 // Row) are set per screen size in inc/customizer/styles/woocommerce.php.
 .woocommerce,
 .woocommerce-page {
-	// The grid pulls the list left by one gap and each product adds it back on its left (Woo's own list margin and
-	// product padding would undo that).
-	@each $name, $gap in ("": $grid, "-small": $grid-small, "-medium": $grid-medium, "-large": $grid-large, "-xlarge": $grid-xlarge, "-collapse": 0) {
-		ul.products.wpbf-grid#{$name} {
-			margin-left: -$gap;
+	// The grid's gap (--wpbf-grid-gap, set by its gap class) again here: Woo's own list margin and product padding
+	// would undo the grid's.
+	ul.products.wpbf-grid {
+		margin-inline-start: calc(-1 * var(--wpbf-grid-gap));
 
-			li.product {
-				padding-left: $gap;
-			}
+		li.product {
+			padding-inline-start: var(--wpbf-grid-gap);
 		}
 	}
 
