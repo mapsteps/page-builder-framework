@@ -81,8 +81,11 @@ old themes stays out of it. Order:
   (theme, Premium, the Customizer CSS) and left/right settings mirrored (the user's decision). Measured: every Test
   Index page's right-to-left boxes against its left-to-right ones flipped; what's left on the front page is
   WordPress's own blocks (Media & Text stays left to right on purpose) and spacing between inline items. Left:
-    1. Not checked yet: scroll-to-top position (needs a scrolled page), sticky header while scrolling, the
-       Customizer preview in RTL (switches don't reach it), LifterLMS quiz, opened menus (Quick View checked: fine).
+    Checked December 2, 2026 (both directions, opened states too): sub menus (4 levels), mega menu, Woo and EDD
+    mini carts, header search, off-canvas (right, left + push), full-screen, phone menus (collapse, off-canvas),
+    Filter panel, Quick View, scroll-to-top, sticky header, the Customizer's 22 control types and their opened states,
+    the Customizer preview. Not testable on this site: the Customizer's nested sections / sub panels and the
+    "expanded" section type (only with an outdated Premium); nothing uses them now. Right-to-left is otherwise done.
   - Seen on the way, left-to-right too: `/downloads-grid/` 12px sideways scroll at 768 (EDD blocks grid); LifterLMS lesson page
     `/lesson/first-lesson/` featured image 1600px wide on phones; phone header 8px too wide with items in the cart;
     a PHP warning from EDD Stripe on the EDD checkout (EDD's own).

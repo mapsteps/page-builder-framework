@@ -1,0 +1,9 @@
+// The reading direction as a number, for the few sideways moves CSS can't write as start / end (transforms):
+// 1 left to right, -1 right to left. A move multiplied by it works both ways, without separate right-to-left rules.
+:root {
+	--wpbf-dir: 1;
+}
+
+.rtl {
+	--wpbf-dir: -1;
+}

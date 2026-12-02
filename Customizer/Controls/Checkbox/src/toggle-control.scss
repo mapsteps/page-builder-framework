@@ -125,7 +125,7 @@
 
 			&::after {
 				background-color: #fff;
-				transform: translate3d(18px, -50%, 0);
+				transform: translate3d(calc(18px * var(--wpbf-dir)), -50%, 0); // To the end side when on.
 			}
 
 			.toggle-on {

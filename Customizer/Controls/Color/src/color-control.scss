@@ -125,7 +125,9 @@ $wpbf-color-group-swatch: 42px; // The room of a swatch in a row of states.
 		height: 20px;
 	}
 
+	// A hex code reads left to right in every language (as in WordPress's own color fields), so the field does too.
 	.wpbf-color-input-control {
+		direction: ltr;
 		position: relative;
 		display: flex;
 		align-items: center;
@@ -309,7 +311,8 @@ $wpbf-color-group-swatch: 42px; // The room of a swatch in a row of states.
 		bottom: calc(100% + 8px);
 		inset-inline-end: 16.5px; // The middle of the 33px circle.
 		white-space: nowrap;
-		transform: translate(50%, $wpbf-tooltip-shift);
+		// Its end edge sits on the circle's middle; half its own width (toward the end, --wpbf-dir) centers it there.
+		transform: translate(calc(50% * var(--wpbf-dir)), $wpbf-tooltip-shift);
 		z-index: 10;
 	}
 
@@ -317,7 +320,7 @@ $wpbf-color-group-swatch: 42px; // The room of a swatch in a row of states.
 	.wpbf-color-group-swatch:has(:focus-visible) .wpbf-color-group-caption {
 		@include wpbf-tooltip-shown;
 		pointer-events: none;
-		transform: translate(50%, 0);
+		transform: translate(calc(50% * var(--wpbf-dir)), 0);
 	}
 
 	// The color whose picker is open (a single color or a swatch in a row of states).

@@ -35,7 +35,9 @@ How to use it:
 - **Right-to-left admin**: the theme's notices (activation, Black Friday, Premium's compatibility warning) have the
   gap between icon and text on the correct side (the text touched the icon). The Customizer's controls mirror too: headings and tabs no
   longer stick out of the panel, the device icons have their gap before the label, toggles, sliders, color pickers,
-  selects and spacing fields are the left-to-right layout flipped (the toggle's dot moves to the start side when on).
+  selects and spacing fields are the left-to-right layout flipped (the toggle's dot moves to the start side when on),
+  label tooltips stay inside the panel, the Normal/Hover labels of color rows sit over their circles, the alignment
+  buttons' arrows flip (they mean the start / end side), and the color picker's hex field stays left to right.
   Left to right unchanged (every Customizer section measured before and after at 1400px).
 - **Right-to-left sites, everything else** (theme and Premium): the layout is the mirror of left to right (measured
   on every Test Index page). Among what changes: blog, breadcrumbs, sub menu and shop text alignments (a saved "Left"

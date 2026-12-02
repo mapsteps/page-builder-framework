@@ -104,10 +104,11 @@ function wpbfInjectTooltip(
 		target.appendChild(trigger);
 		target.appendChild(content);
 
-		// The tooltip's pointer points at the "?" (the tooltip starts at the label's left edge).
+		// The tooltip's pointer points at the "?", measured from the tooltip's own left edge (it starts at the label's start:
+		// left, or right in right-to-left).
 		trigger.addEventListener("mouseenter", function () {
 			const triggerBox = trigger.getBoundingClientRect();
-			const pointer = triggerBox.left + triggerBox.width / 2 - target.getBoundingClientRect().left;
+			const pointer = triggerBox.left + triggerBox.width / 2 - content.getBoundingClientRect().left;
 
 			content.style.setProperty("--wpbf-tooltip-pointer", pointer + "px");
 		});

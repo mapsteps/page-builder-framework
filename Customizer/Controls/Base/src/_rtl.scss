@@ -1,8 +1,0 @@
-// Right-to-left: only what CSS can't say by direction (transforms). Everything else is written start/end.
-
-.rtl {
-	// The toggle's dot moves to the start side when on.
-	.wpbf-toggle-switch-input:checked + .wpbf-toggle-switch-label::after {
-		transform: translate3d(-18px, -50%, 0);
-	}
-}

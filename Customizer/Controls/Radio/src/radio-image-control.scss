@@ -38,8 +38,11 @@
 		display: none;
 	}
 
+	// The pictures are alignment arrows; left / right mean the start / end side (they mirror on right-to-left sites),
+	// so the arrows flip there too (--wpbf-dir).
 	label img {
 		border: 1px solid transparent;
+		transform: scaleX(var(--wpbf-dir));
 	}
 
 	input:not(:checked):hover + label img {

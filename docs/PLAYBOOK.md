@@ -171,6 +171,10 @@ without Premium, right-to-left, …): go through it for every change and name wh
 - A version number was written into a comment → version numbers are the user's, everywhere.
 - Rules and to-dos were spread over five files and went stale → one playbook, one to-do list.
 - Right-to-left fixes were planned from three old to-do notes without looking at the rest → section 2, question 6.
+- The Customizer's right-to-left work was called done after looking at three controls; the full pass then found four
+  problems (tooltips cut off, the hex field, the color row labels, the alignment arrows) → "done" only after every
+  variant and state (each control type, opened, hovered, on/off, both directions) was looked at; say exactly what
+  wasn't. Measurements of loaded pages don't cover what opens on click, hover or scroll.
 - The WooCommerce redo matched 2.13's page numbers with `text-align: left`: identical to 2.13 left to right, wrong in
   right-to-left (2.13 printed no alignment, so it followed the direction). The comparison was only done left to
   right → when matching or overriding a look, use `start`/`end` (or no alignment) unless "left" is really meant, and

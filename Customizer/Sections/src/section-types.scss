@@ -34,24 +34,17 @@
 		}
 	}
 
+	// The parent pane slides out to the start side (--wpbf-dir: the other way in right-to-left).
 	.customize-pane-child.current-section-parent {
-		transform: translateX(-100%);
+		transform: translateX(calc(-100% * var(--wpbf-dir)));
 	}
 }
 
 .in-sub-panel {
 	#customize-theme-controls {
 		.customize-pane-child.current-panel-parent {
-			transform: translateX(-100%);
+			transform: translateX(calc(-100% * var(--wpbf-dir)));
 		}
-	}
-}
-
-// Right-to-left: the parent panes slide out to the other side (transforms have no start/end).
-.rtl {
-	#customize-theme-controls .customize-pane-child.current-section-parent,
-	.in-sub-panel #customize-theme-controls .customize-pane-child.current-panel-parent {
-		transform: translateX(100%);
 	}
 }
 
