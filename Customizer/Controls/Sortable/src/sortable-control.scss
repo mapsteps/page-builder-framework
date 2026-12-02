@@ -20,11 +20,11 @@
 
 				&.dashicons-menu {
 					order: 2;
-					margin-left: auto;
+					margin-inline-start: auto;
 				}
 
 				&.visibility {
-					margin-right: 10px;
+					margin-inline-end: 10px;
 					cursor: pointer;
 
 					&:hover {

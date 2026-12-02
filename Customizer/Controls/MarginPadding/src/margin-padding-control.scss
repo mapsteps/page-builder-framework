@@ -7,7 +7,7 @@
 	}
 
 	.customize-control-description {
-		padding-right: 30px;
+		padding-inline-end: 30px;
 	}
 
 	// Static, so the reset button lines up with the control's label row (its first row).
@@ -26,7 +26,7 @@
 	.wpbf-control-reset {
 		@include wpbf-reset-button;
 		top: 3px; // The label row.
-		right: 0;
+		inset-inline-end: 0;
 		opacity: 0;
 		visibility: hidden;
 
@@ -49,7 +49,7 @@
 
 	.wpbf-control-right-col {
 		width: 9%;
-		text-align: right;
+		text-align: end;
 	}
 
 	.wpbf-control-fields {
@@ -57,14 +57,13 @@
 	}
 
 	.wpbf-control-field {
-		padding-right: 5px;
+		padding-inline-end: 5px;
 		width: 25%;
 	}
 
 	// Looks like any WordPress text field (core's field styles apply).
 	.wpbf-control-input {
-		padding-left: 3px;
-		padding-right: 3px;
+		padding-inline: 3px;
 		text-align: center;
 		z-index: 2;
 	}

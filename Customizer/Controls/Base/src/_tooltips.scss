@@ -10,7 +10,7 @@
 	.tooltip-trigger {
 		position: relative;
 		top: 2.5px;
-		left: 3px;
+		inset-inline-start: 3px;
 		color: $wpbf-text-muted;
 		text-decoration: none;
 		transition: color 0.15s;

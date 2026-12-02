@@ -3,7 +3,7 @@
 
 @media screen and (min-width: 1667px) {
 	.wp-full-overlay.expanded {
-		margin-left: 300px;
+		margin-inline-start: 300px;
 	}
 }
 
@@ -91,20 +91,17 @@
 }
 
 .wpbf-group-item {
-	float: left;
+	float: inline-start;
 	clear: none;
-	padding-left: 3px;
-	padding-right: 3px;
+	padding-inline: 3px;
 
 	&.wpbf-group-start {
-		padding-left: 0;
-		padding-right: 3px;
+		padding-inline: 0 3px;
 	}
 
 	&.wpbf-group-break,
 	&.wpbf-group-end {
-		padding-left: 3px;
-		padding-right: 0;
+		padding-inline: 3px 0;
 	}
 
 	&.wpbf-group-end {

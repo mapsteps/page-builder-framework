@@ -2,7 +2,7 @@
 	position: relative;
 	padding: 10px 24px;
 	width: calc(100% + 48px);
-	left: -24px;
+	inset-inline-start: -24px;
 	background-color: #fff;
 
 	&.customize-control-wpbf-switch {

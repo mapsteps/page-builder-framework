@@ -15,7 +15,7 @@
 		position: relative;
 		visibility: visible;
 		height: auto;
-		margin-left: -100%;
+		margin-inline-start: -100%;
 
 		h3 {
 			.customize-action {
@@ -26,7 +26,7 @@
 
 	.control-section-wpbf-link {
 		.accordion-section-title {
-			padding-right: 10px !important;
+			padding-inline-end: 10px !important;
 		}
 
 		.button {
@@ -44,6 +44,14 @@
 		.customize-pane-child.current-panel-parent {
 			transform: translateX(-100%);
 		}
+	}
+}
+
+// Right-to-left: the parent panes slide out to the other side (transforms have no start/end).
+.rtl {
+	#customize-theme-controls .customize-pane-child.current-section-parent,
+	.in-sub-panel #customize-theme-controls .customize-pane-child.current-panel-parent {
+		transform: translateX(100%);
 	}
 }
 

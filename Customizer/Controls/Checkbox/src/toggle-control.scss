@@ -15,7 +15,7 @@
 		.wpbf-control-form {
 			display: flex;
 			align-items: center;
-			text-align: right;
+			text-align: end;
 			width: 20%;
 		}
 
@@ -23,11 +23,11 @@
 			width: 100%;
 
 			&::before {
-				right: 0;
+				inset-inline-end: 0;
 			}
 
 			&::after {
-				right: 21px; // 36px track - 3px inset - 12px dot.
+				inset-inline-end: 21px; // 36px track - 3px inset - 12px dot.
 			}
 		}
 	}
@@ -37,15 +37,16 @@
 .customize-control-wpbf-switch {
 	.wpbf-switch {
 		.wpbf-toggle-switch-label {
-			padding: 10px 0 12px 44px;
-			text-align: left;
+			padding-block: 10px 12px;
+			padding-inline: 44px 0;
+			text-align: start;
 
 			&::before {
-				left: 0;
+				inset-inline-start: 0;
 			}
 
 			&::after {
-				left: 3px;
+				inset-inline-start: 3px;
 			}
 		}
 
@@ -53,7 +54,7 @@
 		.toggle-off {
 			position: relative;
 			bottom: -2px;
-			padding-left: 5px;
+			padding-inline-start: 5px;
 		}
 
 		.toggle-on {

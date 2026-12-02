@@ -27,14 +27,15 @@
 	width: 100%;
 	height: $wpbf-field-height;
 	margin: 0;
-	padding: 0 28px 0 12px;
+	padding-block: 0;
+	padding-inline: 12px 28px;
 	background-color: #fff;
 	border: 1px solid $wpbf-field-border;
 	border-radius: $wpbf-field-radius;
 	color: $wpbf-text;
 	font-size: 14px;
 	line-height: $wpbf-field-height - 2px;
-	text-align: left;
+	text-align: start;
 	cursor: pointer;
 	user-select: none;
 	-webkit-user-select: none;
@@ -64,14 +65,14 @@
 }
 
 .wpbf-select-single.is-clearable .wpbf-select-selection {
-	padding-right: 48px;
+	padding-inline-end: 48px;
 }
 
 /* The arrow: WordPress' select chevron (points up while the list is open). */
 .wpbf-select-arrow {
 	position: absolute;
 	top: 0;
-	right: 6px;
+	inset-inline-end: 6px;
 	width: 16px;
 	height: $wpbf-field-height - 2px;
 	background: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M5%206l5%205%205-5%202%201-7%207-7-7%202-1z%22%20fill%3D%22%23555%22%2F%3E%3C%2Fsvg%3E")
@@ -109,7 +110,7 @@
 }
 
 .wpbf-select-multiple.is-clearable .wpbf-select-selection {
-	padding-right: 28px;
+	padding-inline-end: 28px;
 }
 
 .wpbf-select-chips {
@@ -133,7 +134,8 @@
 	position: relative;
 	max-width: 100%;
 	height: 28px;
-	padding: 0 24px 0 8px;
+	padding-block: 0;
+	padding-inline: 8px 24px;
 	color: $wpbf-text;
 	background-color: #f0f0f0;
 	border-radius: $wpbf-field-radius;
@@ -154,7 +156,7 @@
 	justify-content: center;
 	position: absolute;
 	top: 0;
-	right: 0;
+	inset-inline-end: 0;
 	width: 24px;
 	height: 100%;
 	padding: 0;
@@ -177,7 +179,7 @@
 .wpbf-select-clear {
 	position: absolute;
 	top: 0;
-	right: 24px;
+	inset-inline-end: 24px;
 	height: $wpbf-field-height - 2px;
 	padding: 0 4px;
 	background-color: transparent;
@@ -189,7 +191,7 @@
 
 .wpbf-select-multiple .wpbf-select-clear {
 	top: 5px;
-	right: 4px;
+	inset-inline-end: 4px;
 	height: 28px;
 	padding: 0 4px;
 }
@@ -197,7 +199,7 @@
 /* The open list. */
 .wpbf-select-dropdown {
 	position: absolute;
-	left: 0;
+	inset-inline-start: 0;
 	z-index: 100;
 	width: 100%;
 	background-color: #fff;
@@ -250,7 +252,7 @@
 	cursor: pointer;
 
 	&.is-nested {
-		padding-left: 24px;
+		padding-inline-start: 24px;
 	}
 
 	&.is-selected {

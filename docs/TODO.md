@@ -53,9 +53,10 @@ old themes stays out of it. Order:
    gap size classes.
 3. **Start/end instead of left/right:** done (December 2, 2026) in the theme's and Premium's front-end CSS and the
    Customizer CSS (`{option|dir}` writes saved left/right alignments as start/end). `rtl.scss` keeps only what CSS
-   can't say by direction (the select arrow, the sub menu arrows). Left on purpose: centering (`left: 50%`),
-   full-width boxes, spinners, WordPress's "Align text right" (stays right, as in WordPress). The admin and the
-   Customizer controls are still left/right (section 2, Right-to-left).
+   can't say by direction (the select arrow, the sub menu arrows); the Customizer's controls too (its `_rtl.scss`: the
+   toggle dot, `section-types.scss`: the sliding panes). Left on purpose: centering (`left: 50%`),
+   full-width boxes, spinners, WordPress's "Align text right" (stays right, as in WordPress), the tooltip pointer
+   (placed by script from the left).
 4. **Spacing and type as CSS variables** (section 4 has the list of typed-in values): about 290 typed-in px values and
    SCSS variables that never reach the browser (the CSS-variable version is already sitting commented out in
    `assets/scss/config/_config.scss`). One set like the colors (`--wpbf-…`); later spacing options in the Customizer
@@ -80,12 +81,7 @@ old themes stays out of it. Order:
   (theme, Premium, the Customizer CSS) and left/right settings mirrored (the user's decision). Measured: every Test
   Index page's right-to-left boxes against its left-to-right ones flipped; what's left on the front page is
   WordPress's own blocks (Media & Text stays left to right on purpose) and spacing between inline items. Left:
-    1. Customizer: headline rows ("Theme Buttons", "Font Settings" toggle) are pushed 24px out to the left
-       (`Controls/Headline/src/headline*.scss` `left:-24px`, the tabs control has an RTL rule, these don't); the
-       device icons touch their label ("Font Size", `responsive-control.scss` `margin-left:10px`); sections of type
-       `wpbf-expanded` (Premium's compatibility warning) show as an empty block, their content slid off to the left
-       (`Sections/src/section-types.scss` `margin-left:-100%`).
-    2. Not checked yet: scroll-to-top position (needs a scrolled page), sticky header while scrolling, the
+    1. Not checked yet: scroll-to-top position (needs a scrolled page), sticky header while scrolling, the
        Customizer preview in RTL (switches don't reach it), LifterLMS quiz, opened menus (Quick View checked: fine).
   - Seen on the way, left-to-right too: `/downloads-grid/` 12px sideways scroll at 768 (EDD blocks grid); LifterLMS lesson page
     `/lesson/first-lesson/` featured image 1600px wide on phones; phone header 8px too wide with items in the cart;

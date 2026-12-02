@@ -1,15 +1,8 @@
 @import "../../Base/src/wp-colors";
 
-.rtl {
-	.wpbf-customize-control-section-tabs {
-		left: 0;
-		right: -24px;
-	}
-}
-
 .wpbf-customize-control-section-tabs {
 	position: relative;
-	left: -24px;
+	inset-inline-start: -24px;
 	width: calc(100% + 48px);
 }
 
@@ -39,8 +32,7 @@
 			display: flex;
 			align-items: center;
 			justify-content: center;
-			padding-left: 15px;
-			padding-right: 15px;
+			padding-inline: 15px;
 			height: 50px;
 			position: relative;
 			border-bottom: 2px solid transparent;

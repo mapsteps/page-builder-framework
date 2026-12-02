@@ -33,7 +33,10 @@ How to use it:
   as the other grids). Left-to-right sites:
   no change (checked on every Test Index page at 1400, 768 and 375px: every element in the same place).
 - **Right-to-left admin**: the theme's notices (activation, Black Friday, Premium's compatibility warning) have the
-  gap between icon and text on the correct side (the text touched the icon).
+  gap between icon and text on the correct side (the text touched the icon). The Customizer's controls mirror too: headings and tabs no
+  longer stick out of the panel, the device icons have their gap before the label, toggles, sliders, color pickers,
+  selects and spacing fields are the left-to-right layout flipped (the toggle's dot moves to the start side when on).
+  Left to right unchanged (every Customizer section measured before and after at 1400px).
 - **Right-to-left sites, everything else** (theme and Premium): the layout is the mirror of left to right (measured
   on every Test Index page). Among what changes: blog, breadcrumbs, sub menu and shop text alignments (a saved "Left"
   is the start side: right), quotes, aligned images and their gaps, comment replies and dates, post meta avatar,
