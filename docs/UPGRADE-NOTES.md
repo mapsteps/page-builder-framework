@@ -35,7 +35,8 @@ How to use it:
 - **Right-to-left sites, everything else** (theme and Premium): the layout is the mirror of left to right (measured
   on every Test Index page). Among what changes: blog, breadcrumbs, sub menu and shop text alignments (a saved "Left"
   is the start side: right), quotes, aligned images and their gaps, comment replies and dates, post meta avatar,
-  Previous/Next links, table headings, the phone header's icons, the footer bar's second column (centered on phones
+  Previous/Next links (with the "post title" style, their arrows point the other way; the translatable "Previous
+  Post" / "Next Post" arrows are up to the translation, as in WordPress), table headings, the phone header's icons, the footer bar's second column (centered on phones
   again), the header cart's badge and drop-down, EDD's downloads grid and checkout total, LifterLMS's syllabus and
   dashboard, the select arrow. Left/right settings mirror (the user's decision): sidebars and menu layouts already
   did; now also Premium's off-canvas menus ("Right" opens from the left, pushing the page the other way), the phone

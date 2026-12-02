@@ -240,7 +240,8 @@ function wpbf_next_post_link( $next ) {
 		return $next;
 	}
 
-	return '%title &rarr;';
+	// The arrow points outward, to where the link sits: left in right-to-left.
+	return is_rtl() ? '%title &larr;' : '%title &rarr;';
 
 }
 add_filter( 'wpbf_next_post_link', 'wpbf_next_post_link' );
@@ -258,7 +259,8 @@ function wpbf_previous_post_link( $prev ) {
 		return $prev;
 	}
 
-	return '&larr; %title';
+	// The arrow points outward, to where the link sits: right in right-to-left.
+	return is_rtl() ? '&rarr; %title' : '&larr; %title';
 
 }
 add_filter( 'wpbf_previous_post_link', 'wpbf_previous_post_link' );
