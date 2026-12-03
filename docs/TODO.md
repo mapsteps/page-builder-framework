@@ -77,9 +77,6 @@ old themes stays out of it. Order:
 - **Premium "Hide White Label Tab"** reads a transient that never expires and can vanish with Redis/Memcached
   (the tab comes back). Suggested: read the saved checkbox instead. Workaround today: deactivate and reactivate
   Premium. *(check first)*
-- **Premium EDD "cart amount"** (new in Premium 2.12, seen in the 2.14 regression pass): when it's on, the header
-  shows "$0.00 -": at 768 and 375 the header grows to two or three lines, and at desktop the opened menu
-  search drops under the header over the logo. Only sites that switch it on.
 - **Right-to-left:** mostly done with the CSS foundation (December 2, 2026): the grid, then start/end everywhere
   (theme, Premium, the Customizer CSS) and left/right settings mirrored (the user's decision). Measured: every Test
   Index page's right-to-left boxes against its left-to-right ones flipped; what's left on the front page is
@@ -274,6 +271,9 @@ Rules decided for good (Accent Color, Premium switched off) are in `PLAYBOOK.md`
   (redirects later). Premium's license checks use the old domain: ship the new domain in a Premium update well before
   any switch. Launch together with the first AI feature (the skill). Open: ask the WordPress.org theme team about the
   display name.
+- Premium's EDD cart amount in the header ("$0.00 -", the header wrapping on tablets and phones when it's on) isn't a
+  bug: it works like WooCommerce's cart amount, is off by default, and the Logo Container Width settings make room
+  (the user's decision, December 3, 2026).
 
 ## Done (history)
 
