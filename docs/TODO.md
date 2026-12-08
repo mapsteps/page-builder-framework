@@ -259,6 +259,9 @@ Rules decided for good (Accent Color, Premium switched off) are in `PLAYBOOK.md`
   nothing and would change every grid on existing sites (columns' backgrounds and borders lose the gap, every width
   needs new math, Premium's masonry measures the columns).
 
+- Posts on "Inherit Global Settings" follow the Blog / Archive sidebar (as up to 2.12.3; the user's decision,
+  December 8, 2026, GitHub issue #62). 2.13 switched them to the global position and silently added sidebars to
+  existing sites' posts, so it was undone. Don't change it again without a way to keep existing sites as they are.
 - The sale badge is green (`$green`) and only its own settings change it.
 - WooCommerce's own styles load on every page (as 2.13's copies did); Premium's option removes them off shop pages.
 - Cart menu items stay as in Premium 2.11 (WooCommerce "Cart $0.00", EDD icon only). EDD notices stay as in 2.13.
