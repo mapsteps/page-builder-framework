@@ -9,7 +9,7 @@ How to use it:
 - Add a line the moment such a change is made (who is affected, what they'll see, what they can do).
 - At release: these lines become the release note's heads-up (the user decides how loud), then move under "Released".
 
-## Not released yet (since theme 2.14 and Premium 2.12)
+## Not released yet (since theme 2.14.1 and Premium 2.12)
 
 ### Looks different
 
@@ -63,13 +63,6 @@ How to use it:
 
 ### Works differently
 
-- **Sidebars on posts on "Inherit Global Settings" are back to how they were up to 2.12.3** (GitHub issue #62): posts
-  and other singles (custom post types) follow **Blog → Blog / Archive Layout → Sidebar** again, and only fall back to
-  the global **Sidebar → Position (Global)** when that's on "Inherit Global Settings" too. 2.13 had them follow the
-  global position, which silently added a sidebar to posts on sites with the archive set to "No Sidebar". Pages with the
-  old "Sidebar" page template on "Inherit Global Settings" are back to no sidebar, as up to 2.12.3. Sites that set
-  things up since 2.13 expecting the global position on posts: set **Blog → Post Layout → Sidebar** (or the post's own
-  sidebar setting).
 - **Theme CSS written start/end** (`margin-inline-start`, `inset-inline-end`, `float: inline-start`, `text-align:
   start`, ...) instead of left/right, theme and Premium; `rtl-min.css` only keeps the select arrow and the sub menu
   arrows. Custom CSS with left/right still wins where its selector is as strong (checked). Floats are written
@@ -111,6 +104,18 @@ How to use it:
 ## Released
 
 (Moved here at each release, with the version.)
+
+### Theme 2.14.1 (hotfix: 2.14 plus only this fix; built December 8, 2026, branch `hotfix/2.14-sidebar`)
+
+#### Works differently
+
+- **Sidebars on posts on "Inherit Global Settings" are back to how they were up to 2.12.3** (GitHub issue #62): posts
+  and other singles (custom post types) follow **Blog → Blog / Archive Layout → Sidebar** again, and only fall back to
+  the global **Sidebar → Position (Global)** when that's on "Inherit Global Settings" too. 2.13 had them follow the
+  global position, which silently added a sidebar to posts on sites with the archive set to "No Sidebar". Pages with the
+  old "Sidebar" page template on "Inherit Global Settings" are back to no sidebar, as up to 2.12.3. Sites that set
+  things up since 2.13 expecting the global position on posts: set **Blog → Post Layout → Sidebar** (or the post's own
+  sidebar setting).
 
 ### Theme 2.14 and Premium 2.12 (December 2, 2026)
 
