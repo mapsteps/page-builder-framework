@@ -31,6 +31,11 @@ foundation first.
 - **Website (its own project, `D:\MapSteps\Claude\PBF-SITE-PLAYBOOK.md`; once foundation and skill exist):** show,
   don't tell: an uncut video of Claude building a site on PBF, before/after with the few lines Claude wrote, real
   example sites with their prompts, a clear "Get the skill" button, and why it's reliable (the checks) in plain words.
+- **Watch the field (week of December 7, 2026):** AI tools for WordPress are appearing fast; PBF should lead, not
+  follow. Look at what we can learn from: **WPOS** (wpos.ai, formerly WPCursor, renamed May 2026): an AI agent plugin
+  in wp-admin for agencies; builds in Gutenberg, Elementor and Divi (PBF not mentioned); versioned changes with undo,
+  staging sandboxes, Claude Code/Cursor connect, $25/site/month. And the **Ollie** block theme (olliewp.com), looked
+  at the same way.
 
 ## Start here: the CSS foundation (the user's decision, November 30, 2026)
 
@@ -74,6 +79,12 @@ old themes stays out of it. Order:
 
 ## 2. Older problems (already in 2.13 / Premium 2.11): after the release, bigger ones first
 
+- **Icon font shows "ï„…" instead of the menu arrow, sometimes** (seen on portraitmode.io, December 8, 2026): the source
+  (`assets/scss/iconfont/_iconfont.scss`) writes the codes escaped (`content: "\f102"`), but the build turns them into
+  the raw private-use characters in `css/min/iconfont-min.css`, and the file declares no encoding (no `@charset`, no
+  BOM; the server sends `text/css` without a charset). When a browser decodes it as Windows-1252, each icon's three
+  bytes show as three letters. Fix: keep the escapes in the minified output (or add `@charset "UTF-8";` first);
+  check the other built CSS with icon codes too (Premium).
 - **Premium "Hide White Label Tab"** reads a transient that never expires and can vanish with Redis/Memcached
   (the tab comes back). Suggested: read the saved checkbox instead. Workaround today: deactivate and reactivate
   Premium. *(check first)*
