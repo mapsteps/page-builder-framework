@@ -148,28 +148,7 @@ function pbf_test_apply_switches() {
 
 		// Never on the Test Index: it's private, so seen as someone else it would be a 404.
 		if ( isset( $switch['user'] ) && ! pbf_test_is_index() ) {
-			$login = $switch['user'];
-			add_filter(
-				'determine_current_user',
-				function () use ( $login ) {
-					$user = $login ? get_user_by( 'login', $login ) : false;
-					// Only the student test account (the role, not has_cap(): plugins ask for the current user in there).
-					return $user && array( 'student' ) === array_values( $user->roles ) ? $user->ID : 0;
-				},
-				999
-			);
-		}
-
-		if ( ! empty( $switch['remove'] ) ) {
-			$remove = $switch['remove'];
-			add_action(
-				'wp_loaded',
-				function () use ( $remove ) {
-					foreach ( $remove as $hook ) {
-						remove_action( $hook[0], $hook[1], $hook[2] );
-					}
-				}
-			);
+			add_filter( 'determine_current_user', '__return_zero', 999 );
 		}
 
 		if ( ! empty( $switch['menus'] ) ) {

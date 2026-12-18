@@ -35,7 +35,6 @@ const styles = [
 	"assets/scss/post-list.scss",
 	"assets/edd/scss/edd.scss",
 	"assets/edd/scss/edd-blocks.scss",
-	"assets/lifterlms/scss/lifterlms.scss",
 	"assets/woocommerce/scss/woocommerce.scss",
 	"assets/woocommerce/scss/woocommerce-blocks.scss",
 ];

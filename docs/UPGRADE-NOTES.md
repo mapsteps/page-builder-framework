@@ -45,8 +45,8 @@ How to use it:
   is the start side: right), quotes, aligned images and their gaps, comment replies and dates, post meta avatar,
   Previous/Next links (with the "post title" style, their arrows point the other way; the translatable "Previous
   Post" / "Next Post" arrows are up to the translation, as in WordPress), table headings, the phone header's icons, the footer bar's second column (centered on phones
-  again), the header cart's badge and drop-down, EDD's downloads grid and checkout total, LifterLMS's syllabus and
-  dashboard, the select arrow. Left/right settings mirror (the user's decision): sidebars and menu layouts already
+  again), the header cart's badge and drop-down, EDD's downloads grid and checkout total,
+  the select arrow. Left/right settings mirror (the user's decision): sidebars and menu layouts already
   did; now also Premium's off-canvas menus ("Right" opens from the left, pushing the page the other way), the phone
   off-canvas menu, the Filter sidebar, mega menu columns, menu hover effects' alignment, "Product page: image on the
   right", the list-view shop image, the checkout's side-by-side order review, the helper classes
@@ -94,6 +94,23 @@ How to use it:
 
 ### Removed (could matter to child themes, custom code or other plugins)
 
+- **The LifterLMS integration, theme and Premium** (the user's decision, December 18, 2026). LifterLMS keeps working,
+  but nothing adapts it anymore. Sites using it will see:
+  - LifterLMS's own look and colors (orange and blue buttons, pink progress bars) instead of the site's Accent Color.
+    LifterLMS itself has no color settings; its free add-on LifterLMS Labs offers "Simple Branding".
+  - Course and membership catalogs without the theme's page layout: full width, with a small sideways scroll.
+  - The theme's sidebar setting now applies to courses (also for logged-out visitors) and memberships, which had none;
+    LifterLMS's own course and lesson sidebars no longer take the theme sidebar's place.
+  - Previous/Next post links on lessons and memberships, and the page title on the student dashboard.
+  - Better: the student dashboard's menu is no longer squeezed on desktop.
+  - Gone: style handle `wpbf-lifterlms`, `css/min/lifterlms-min.css`, `assets/lifterlms/`, everything in
+    `inc/integration/lifterlms/` with its `wpbf_lifterlms_*` functions, `wpbf_is_lifterlms_archive()`,
+    `wpbf_is_lifterlms_single()` and the deprecated color helpers. Custom code calling these must check
+    `function_exists()` first.
+  - Premium: Custom Sections no longer offer the LifterLMS positions. Sections already placed there keep showing, but
+    the position is missing from the list when editing one: saving it then moves it to the first position in the list
+    (`wpbf_body_open`). LifterLMS's post types (courses, lessons, quizzes ...) now appear in Premium's Blog Layouts and
+    Template Settings lists like any other. Gone: `inc/integration/lifterlms.php` with its `wpbf_lifterlms_*` functions.
 - Grid leftovers that did nothing in the flexbox grid: `float: left` on grid columns (`float: right` in
   right-to-left) and the clearfix (`.wpbf-grid:before` / `:after`). Only custom CSS that turns a grid back into a
   block (`display: block`) would notice: its columns no longer float side by side.

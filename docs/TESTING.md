@@ -43,13 +43,8 @@ Go through the list, check what the change can reach, and say what was and wasn'
     and `/checkout/` (blocks), `/classic-cart/` and `/classic-checkout/` (shortcodes), `/my-account/`, "Woo Blocks".
     Check payments and Cash on delivery on.
   - EDD: 4 downloads, test mode, `/downloads/`, `/buy-buttons/` (shortcodes), its own login page.
-  - LifterLMS: 12 courses (one per state: free, full, starts later, closed, prerequisite, finished, block layout, no
-    image …), lessons of every kind, a quiz with every question type, 3 memberships, prices, coupon `TEST10`, its
-    catalogs, checkout (`/purchase/`, Manual payment on) and dashboard (`/dashboard/`), and the student Sam Student
-    with progress, quiz attempts, orders, a certificate and an achievement. See them with the `student` switch; admins
-    skip LifterLMS's locks, so use `logged-out` for the visitor's view.
   - Main menu ("Main Menu", rebuilt by the content script): Blog (archives, special posts), Pages (Elements, page
-    options, Premium, LifterLMS), Shop (categories, shop pages, product types, cart and checkout, My Account), EDD
+    options, Premium), Shop (categories, shop pages, product types, cart and checkout, My Account), EDD
     (categories, downloads, checkout, account, blocks), Test Index. No menu in the mobile, pre-header and footer
     locations: the `menus` switch fills them (phone = the main menu), `test-menu` puts the feature test menu (4
     levels, descriptions, mega menu) in place.
@@ -64,8 +59,8 @@ Go through the list, check what the change can reach, and say what was and wasn'
 stays on while clicking around (the dark bar at the bottom left says which); `?pbf=off` ends it. Nothing is saved, the
 stored Customizer CSS is bypassed, and switches never apply in the admin or the Customizer. The full list is at the end
 of the Test Index; a new switch goes into `bin/test-site/switches.php`. Use switches for anything the list covers,
-including right-to-left (`rtl`), visitors' view (`no-admin-bar`, or really logged out: `logged-out`), the LifterLMS
-student (`student`) and Premium's Theme Settings.
+including right-to-left (`rtl`), visitors' view (`no-admin-bar`, or really logged out: `logged-out`) and Premium's
+Theme Settings.
 
 ## Test values for one check
 
@@ -86,7 +81,7 @@ add_filter( 'theme_mod_button_primary_bg_color', function () { return '#dc2626';
 - **Query parameter names:** not WordPress's own (`p`, `page`, `tb`, `s`, `cat`, `name`, …): `?tb=1` answers with a
   trackback error instead of the page.
 - **Plugins off** for one request: filter `option_active_plugins` and remove `wpbf-premium/wpbf-premium.php`,
-  `woocommerce/woocommerce.php`, `easy-digital-downloads-pro/easy-digital-downloads.php` or `lifterlms/lifterlms.php`.
+  `woocommerce/woocommerce.php` or `easy-digital-downloads-pro/easy-digital-downloads.php`.
   With Woo or EDD off the home page redirects: test on `/blog/`.
 - **Premium's Theme Settings** (`wpbf_settings` option): filter `option_wpbf_settings`.
 - **An older theme release** (e.g. Premium on theme 2.13; 2.12.2 is the oldest that runs Premium's normal code,

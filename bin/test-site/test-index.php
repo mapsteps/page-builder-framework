@@ -4,7 +4,7 @@
  *
  * Every core feature of the theme and the Premium Add-On, each linked to the page (and switches) that show it.
  * Entries: array( label, where, switches, note ). "where" is a path ("shop/"), "post:<marker>" for test content
- * made by build-content.php, "llms:<what>" for a LifterLMS address with an ID in it, or "" for the home page.
+ * made by build-content.php, or "" for the home page.
  *
  * @package Page Builder Framework
  */
@@ -164,66 +164,6 @@ function pbf_test_index_entries() {
 			array( 'Downloads with sidebar left', 'downloads/', 'edd-sidebar' ),
 		),
 
-		'LifterLMS' => array(
-			array( 'Course catalog, two pages', 'courses/', 'logged-out' ),
-			array( 'Course catalog, as a student', 'courses/', 'student' ),
-			array( 'Course catalog, page 2', 'courses/page/2/', 'logged-out' ),
-			array( 'Course category', 'course-category/design/', 'logged-out' ),
-			array( 'Membership catalog', 'memberships/', 'logged-out' ),
-			array( 'Course, classic layout: prices, instructors, syllabus, reviews', 'post:llms-course', 'logged-out' ),
-			array( 'Course, as a student halfway through (sidebar, progress, review form)', 'post:llms-course', 'student' ),
-			array( 'Course in the block layout', 'post:llms-course-blocks', 'logged-out' ),
-			array( 'Course in the block layout, as a student', 'post:llms-course-blocks', 'student' ),
-			array( 'Finished course', 'post:llms-course-done', 'student' ),
-			array( 'Free course (one-click enrollment)', 'post:llms-course-free', 'student' ),
-			array( 'Course that is full', 'post:llms-course-full', 'student' ),
-			array( 'Course that starts later', 'post:llms-course-future', 'student' ),
-			array( 'Course with enrollment closed', 'post:llms-course-closed', 'student' ),
-			array( 'Course with a prerequisite', 'post:llms-course-prerequisite', 'student' ),
-			array( 'Course without image, price or lessons, long title', 'post:llms-course-empty', 'logged-out' ),
-			array( 'Lesson', 'post:llms-lesson-1', 'student' ),
-			array( 'Lesson not finished yet (image, excerpt, favorite)', 'post:llms-lesson-image', 'student' ),
-			array( 'Lesson in the block layout', 'post:llms-blocks-lesson-2', 'student' ),
-			array( 'Free lesson, as a visitor', 'post:llms-lesson-free', 'logged-out' ),
-			array( 'Locked lesson (leads visitors to the course, with a notice)', 'post:llms-lesson-image', 'logged-out' ),
-			array( 'Lesson available later (leads to the course, with a notice)', 'post:llms-lesson-drip', 'student' ),
-			array( 'Lesson with a prerequisite (leads to that lesson)', 'post:llms-lesson-prerequisite', 'student' ),
-			array( 'Lesson with quiz', 'post:llms-lesson-2', 'student' ),
-			array( 'Quiz: start page, attempts (click "Start Quiz" for the questions)', 'post:llms-quiz', 'student' ),
-			array( 'Quiz results: passed', 'llms:attempt-pass', 'student' ),
-			array( 'Quiz results: failed', 'llms:attempt-fail', 'student' ),
-			array( 'Membership', 'post:llms-membership', 'logged-out' ),
-			array( 'Membership in the block layout, as a member', 'post:llms-membership-gold', 'student' ),
-			array( 'Page for members only (leads visitors to the membership, with a notice)', 'post:llms-page-members', 'logged-out' ),
-			array( 'Checkout: one payment', 'llms:plan-single', 'logged-out', 'Coupon: TEST10' ),
-			array( 'Checkout: monthly with trial, sale price', 'llms:plan-monthly', 'logged-out' ),
-			array( 'Checkout, as a student (billing filled in)', 'llms:plan-membership', 'student' ),
-			array( 'Checkout: free plan', 'llms:plan-free', 'logged-out' ),
-			array( 'Checkout without a plan', 'purchase/', 'logged-out' ),
-			array( 'Login', 'dashboard/', 'logged-out' ),
-			array( 'Login and registration', 'dashboard/', 'logged-out+llms-register' ),
-			array( 'Lost password', 'dashboard/lost-password/', 'logged-out' ),
-			array( 'Student dashboard', 'dashboard/', 'student' ),
-			array( 'Dashboard: courses', 'dashboard/my-courses/', 'student' ),
-			array( 'Dashboard: grades', 'dashboard/my-grades/', 'student' ),
-			array( 'Dashboard: grades of one course', 'llms:grades', 'student' ),
-			array( 'Dashboard: memberships', 'dashboard/my-memberships/', 'student' ),
-			array( 'Dashboard: achievements', 'dashboard/my-achievements/', 'student' ),
-			array( 'Dashboard: certificates', 'dashboard/my-certificates/', 'student' ),
-			array( 'Dashboard: favorites', 'dashboard/my-favorites/', 'student' ),
-			array( 'Dashboard: notifications', 'dashboard/notifications/', 'student' ),
-			array( 'Dashboard: account', 'dashboard/edit-account/', 'student' ),
-			array( 'Dashboard: redeem a voucher', 'dashboard/redeem-voucher/', 'student' ),
-			array( 'Dashboard: orders', 'dashboard/orders/', 'student' ),
-			array( 'Dashboard: one order (one payment)', 'llms:order-single', 'student' ),
-			array( 'Dashboard: one order (monthly)', 'llms:order-recurring', 'student' ),
-			array( 'Certificate', 'post:llms-my-certificate', 'student' ),
-			array( 'Certificate, as a visitor', 'post:llms-my-certificate', 'logged-out' ),
-			array( 'Shortcodes, as a visitor', 'post:llms-page-shortcodes', 'logged-out' ),
-			array( 'Shortcodes, as a student', 'post:llms-page-shortcodes', 'student' ),
-			array( 'Registration form', 'post:llms-page-register', 'logged-out' ),
-		),
-
 		'Environment and performance' => array(
 			array( 'Right-to-left', '', 'rtl' ),
 			array( 'As visitors see it (no admin bar)', '', 'no-admin-bar' ),
@@ -238,64 +178,9 @@ function pbf_test_index_entries() {
 }
 
 /**
- * LifterLMS addresses with an ID in them: a plan's checkout, quiz results, an order, the grades of a course.
- *
- * @param string $what plan-<key>, attempt-pass, attempt-fail, order-<key> or grades.
- *
- * @return string The URL, or the home page if it isn't there.
- */
-function pbf_test_index_llms_url( $what ) {
-
-	$find = function ( $key, $type ) {
-		$found = get_posts(
-			array(
-				'post_type'   => $type,
-				'post_status' => array_values( get_post_stati() ),
-				'meta_key'    => '_pbf_test', // phpcs:ignore WordPress.DB.SlowDBQuery
-				'meta_value'  => 'llms-' . $key, // phpcs:ignore WordPress.DB.SlowDBQuery
-				'numberposts' => 1,
-			)
-		);
-		return $found ? $found[0]->ID : 0;
-	};
-
-	$url = '';
-
-	if ( ! function_exists( 'llms_get_post' ) ) {
-		return home_url( '/' );
-	}
-
-	if ( 0 === strpos( $what, 'plan-' ) ) {
-		$id  = $find( $what, 'llms_access_plan' );
-		$url = $id ? add_query_arg( 'plan', $id, llms_get_page_url( 'checkout' ) ) : '';
-	} elseif ( 0 === strpos( $what, 'order-' ) ) {
-		$id  = $find( $what, 'llms_order' );
-		$url = $id ? llms_get_post( $id )->get_view_link() : '';
-	} elseif ( 0 === strpos( $what, 'attempt-' ) ) {
-		$user  = get_user_by( 'login', 'pbf-test-student' );
-		$query = new LLMS_Query_Quiz_Attempt(
-			array(
-				'student_id' => $user ? $user->ID : 0,
-				'quiz_id'    => $find( 'quiz', 'llms_quiz' ),
-				'status'     => substr( $what, 8 ),
-				'per_page'   => 1,
-			)
-		);
-		$list  = $query->get_attempts();
-		$url   = $list ? $list[0]->get_permalink() : '';
-	} elseif ( 'grades' === $what ) {
-		$course = get_post( $find( 'course', 'course' ) );
-		$url    = $course ? home_url( '/dashboard/my-grades/' . $course->post_name . '/' ) : '';
-	}
-
-	return $url ? $url : home_url( '/' );
-
-}
-
-/**
  * Resolve where an entry points to.
  *
- * @param string $where    Path, "post:<marker>", "llms:<what>" or "".
+ * @param string $where    Path, "post:<marker>" or "".
  * @param string $switches Switches ("a+b").
  *
  * @return string The URL.
@@ -313,8 +198,6 @@ function pbf_test_index_url( $where, $switches ) {
 			)
 		);
 		$url   = $found ? get_permalink( $found[0] ) : home_url( '/' );
-	} elseif ( 0 === strpos( $where, 'llms:' ) ) {
-		$url = pbf_test_index_llms_url( substr( $where, 5 ) );
 	} else {
 		$url = home_url( '/' . $where );
 	}

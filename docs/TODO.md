@@ -49,7 +49,7 @@ old themes stays out of it. Order:
    and swaps the widths (old copy frozen in `inc/customizer/legacy/responsive.php`); the WooCommerce coupon field
    follows Woo's own phone switch; EDD and the post list use the breakpoint variables. Kept on purpose (the user's
    decision): product stylesheets keep their own media queries and don't follow custom breakpoints (WooCommerce
-   notices below 480px, the LifterLMS dashboard from 769px).
+   notices below 480px).
 2. **Grid redo:** done (December 2, 2026). Not with `gap` (it would shrink column backgrounds and borders, need new
    width math and break Premium's masonry, which measures the columns): the same padding gutter, written start/end,
    sized by `--wpbf-grid-gap` (the WooCommerce shop grid uses the variable instead of its copied sizes); floats and
@@ -64,7 +64,7 @@ old themes stays out of it. Order:
    (placed by script from the left).
 4. **Spacing and type as CSS variables:** done (December 2, 2026). `--wpbf-margin-*` and `--wpbf-padding-*` (tiny 5
    … xlarge 120px, named as the helper classes; two sets, the user's decision), `--wpbf-grid-gap-*`, `--wpbf-font-size*`
-   (incl. h1–h6), `--wpbf-line-height*` on `:root`, used by the theme's CSS (WooCommerce, EDD, LifterLMS too) and by
+   (incl. h1–h6), `--wpbf-line-height*` on `:root`, used by the theme's CSS (WooCommerce, EDD too) and by
    Premium (with fallbacks for older themes; its copied config trimmed). The SCSS variables stay as plain values (child
    themes). Same look: every built rule resolves to the same values, every Test Index page measured before/after
    (`bin/measure/`). Kept typed on purpose: positions, component sizes (fields, buttons, tables, badges, icons),
@@ -97,8 +97,8 @@ old themes stays out of it. Order:
     Filter panel, Quick View, scroll-to-top, sticky header, the Customizer's 22 control types and their opened states,
     the Customizer preview. Not testable on this site: the Customizer's nested sections / sub panels and the
     "expanded" section type (only with an outdated Premium); nothing uses them now. Right-to-left is otherwise done.
-  - Seen on the way, left-to-right too: `/downloads-grid/` 12px sideways scroll at 768 (EDD blocks grid); LifterLMS lesson page
-    `/lesson/first-lesson/` featured image 1600px wide on phones; phone header 8px too wide with items in the cart;
+  - Seen on the way, left-to-right too: `/downloads-grid/` 12px sideways scroll at 768 (EDD blocks grid);
+    phone header 8px too wide with items in the cart;
     a PHP warning from EDD Stripe on the EDD checkout (EDD's own).
 - **Phone menu "Default"** ("Menu" button): no search icon and no Woo/EDD cart icon (only the hamburger and off-canvas
   templates run `wpbf_before_mobile_toggle`). Seen with `?pbf=menus+mobile-default+search-icon`.
@@ -134,7 +134,7 @@ old themes stays out of it. Order:
   is dead code); Twitter brand color still the old bird blue; the post list column and Quick Edit have no "Custom
   width" choice (a page with custom width shows "Inherit Global Settings" there).
 - **Across**: Premium Quick View loads product-page scripts
-  on every page; theme `edd-min.css`, `lifterlms-min.css` load everywhere when those plugins are active.
+  on every page; theme `edd-min.css` loads everywhere when EDD is active.
 - **Wording** *(check first)*: "Hide Breadcrumbs" also hides them on product pages; "Visibility (Desktop)" does nothing
   with an off-canvas menu; the cart "Color" only colors the count bubble; sale badge settings also change the product
   page's badge.
@@ -153,8 +153,7 @@ The sizes are CSS variables now (step 4 of the CSS foundation). Open:
 
 - **In-between sizes** (the user's decision: kept for now, December 2, 2026): round to the scale or keep? 8px table cells
   and paddings (10), 12px (small button sides), 13px 15px field paddings (copied from WooCommerce/EDD), 15px (breadcrumbs,
-  large table cells, LifterLMS buttons), 18px 20px (large button), 25px (two content boxes, LifterLMS plan
-  description), 30/32px. Rounding moves things by a few pixels on every site: a design change with an upgrade note.
+  large table cells), 18px 20px (large button), 25px (two content boxes), 30/32px. Rounding moves things by a few pixels on every site: a design change with an upgrade note.
 - **Customizer CSS** still prints a few fixed sizes that are steps of the scale (Woo quantity 10px, add-to-cart form
   20px, tabs 40px): could use the variables, so a later spacing option reaches them too.
 - **Component variables** for copied values, e.g. `--wpbf-field-padding` (13px 15px in three files).
@@ -162,7 +161,7 @@ The sizes are CSS variables now (step 4 of the CSS foundation). Open:
   repeated (also the disabled-button padding), badge sizes, 2.13's restored sizes (64px pictures, 50px page numbers,
   200px comment field, 45px avatar, 9px 12px address), `'40px'` in the Customizer PHP. EDD blocks: 13px 15px and 14px 16px copied, show-password `top/right: 3px` (physical side), block checkout button
   56px. EDD orange `#c2410c` typed twice; info blue `$blue` a typed copy of the accent; sub-menu separator `#f1f5f9`
-  typed (`header.php`); LifterLMS compares against typed `#2563eb`; Caps Lock warning paddings; EDD focus ring style
+  typed (`header.php`); Caps Lock warning paddings; EDD focus ring style
   copied. Rules that only repeat WooCommerce's own (out-of-stock color, `--wc-form-border-width`, onsale radius).
 
 ## 5. Features and design (the user's decisions)
@@ -174,14 +173,6 @@ The sizes are CSS variables now (step 4 of the CSS foundation). Open:
   Let the blog's settings style them too?
 - **Theme Buttons hover**: setting only the regular color leaves hover at the theme's default color. Idea: an empty
   Hover keeps the button's own color.
-- **LifterLMS integration: kept, bring up to date next** (the user's decision, December 2, 2026). The test pages are
-  there (December 18, 2026: Test Index, "LifterLMS", with the `student` and `logged-out` switches); next the full
-  review like WooCommerce/EDD. Seen while making them: the student dashboard's menu is 67px wide on desktop and wraps
-  every few letters (LifterLMS's layout is now a grid with a 200px menu column; the theme's older
-  `.llms-sd-nav { width: 33.333% }` and 66.666% for the content, from 769px, shrink both inside it; the same in
-  2.14.1). Removing the integration was tried: without the theme's wrapper templates the
-  course/membership catalogs lose the page layout (full width, sidebar underneath, sideways scroll), so it's all or
-  nothing, and nothing was chosen.
 - **Design pass (phones)**: product tabs wrap onto separate lines; a header with both an EDD and a Woo cart wraps.
   The old smaller checkout headings and the cart totals title bar were not brought back.
 - **EDD cart icon**: no icon choice (cart, basket, bag) like WooCommerce's.
@@ -196,7 +187,7 @@ The sizes are CSS variables now (step 4 of the CSS foundation). Open:
 Area by area, like the Customizer rebuild: what's there, what's wrong, fix in small steps.
 
 - Templates: header, footer, blog, posts, pages, archives, search, 404 (and the hooks child themes rely on).
-- Integrations: LifterLMS, Elementor / Elementor Pro, Beaver Builder / Beaver Themer, Divi, Header Footer Elementor,
+- Integrations: Elementor / Elementor Pro, Beaver Builder / Beaver Themer, Divi, Header Footer Elementor,
   Premium's GenerateBlocks and Customizer import/export.
 - Front-end scripts and stylesheets, speed (only needed files per page, size, layout jumps).
 - Premium's masonry blog layout without Isotope (the user's idea, December 2, 2026): pure CSS once browsers have it
@@ -244,7 +235,7 @@ upgrade note, and theme and Premium then require each other's 3.0. Before removi
   Premium's Kirki branch in `inc/customizer/controls/settings-compatibility.php`.
 - Old-settings conversions: theme and Premium `inc/backwards-compatibility.php` (incl. the commented-out conversion).
 - Deprecated functions kept for custom code: the theme's `inc/customizer/settings/settings-helpers.php`,
-  `inc/integration/lifterlms/lifterlms-helpers.php` (LifterLMS color helpers), Premium's `inc/deprecated.php`.
+  Premium's `inc/deprecated.php`.
 - Old style tag names the `wpbf_add_inline_style` filter still accepts (`inc/customizer/customizer-functions.php`).
 - `WPBF_PREMIUM_MIN_VERSION` (theme) and `WPBF_MIN_VERSION` (Premium) raised accordingly; the version numbers are the
   user's.
@@ -253,6 +244,8 @@ upgrade note, and theme and Premium then require each other's 3.0. Before removi
 
 Rules decided for good (Accent Color, Premium switched off) are in `PLAYBOOK.md` section 2. Single items:
 
+- The LifterLMS integration is removed, theme, Premium and test site (the user's decision, December 18, 2026: hardly any
+  styling, and nobody ever reported the squeezed dashboard). Don't rebuild it.
 - Right-to-left stays supported (not dropped): removing it would make existing right-to-left sites worse, since
   WordPress flips the direction anyway. Fixes are on the list (section 2), not urgent.
 - Left/right settings mirror on right-to-left sites (the user's decision, December 2, 2026): "left" means the

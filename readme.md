@@ -33,7 +33,7 @@ Where things are:
 
 - `functions.php`, `inc/`: setup, template parts (`inc/template-parts/`), helpers, Theme Settings page (`inc/settings/`).
 - `Customizer/`: the Customizer (settings schema in `Customizer/Schema/`, controls in `Customizer/Controls/`); its CSS output in `inc/customizer/styles/`.
-- `inc/integration/`: WooCommerce, EDD, LifterLMS, page builders, block editor.
+- `inc/integration/`: WooCommerce, EDD, page builders, block editor.
 - `assets/`: sources (SCSS, JS); built into `css/min/` and `js/min/` by `pnpm build:assets` (`build-scripts/build-assets.mjs` lists them).
 - `bin/`: dev checks (never shipped). `docs/`: playbook, to-do list, testing and release how-tos, upgrade notes, and
   records of past work (plans, audits).

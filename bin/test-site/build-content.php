@@ -3,8 +3,7 @@
  * Test site: builds the test content on pbfredo.local (dev only, never shipped).
  *
  * Run from the site root (app/public), PHP command in README.md. Safe to run again: everything it makes is marked
- * (post meta / term meta _pbf_test, user meta) and updated in place; nothing else is touched, no setting is saved
- * (except LifterLMS's pages and payment method, see build-lifterlms.php).
+ * (post meta / term meta _pbf_test, user meta) and updated in place; nothing else is touched, no setting is saved.
  *
  * @package Page Builder Framework
  */
@@ -726,8 +725,6 @@ $widgets  = array(
 	'wpbf-woocommerce-off-canvas-sidebar' => array( '<!-- wp:heading {"level":4} --><h4 class="wp-block-heading">Filter</h4><!-- /wp:heading --><!-- wp:woocommerce/product-categories /-->', '<!-- wp:heading {"level":4} --><h4 class="wp-block-heading">Price</h4><!-- /wp:heading --><!-- wp:paragraph --><p>A widget in the off-canvas Filter sidebar.</p><!-- /wp:paragraph -->' ),
 	'wpbf-edd-sidebar'                    => array( '<!-- wp:heading {"level":4} --><h4 class="wp-block-heading">Downloads sidebar</h4><!-- /wp:heading --><!-- wp:categories /-->' ),
 	'wpbf-edd-product-sidebar'            => array( '<!-- wp:heading {"level":4} --><h4 class="wp-block-heading">Download sidebar</h4><!-- /wp:heading --><!-- wp:paragraph --><p>Instant download after purchase.</p><!-- /wp:paragraph -->' ),
-	'llms_course_widgets_side'            => array( '<!-- wp:heading {"level":4} --><h4 class="wp-block-heading">Course sidebar</h4><!-- /wp:heading --><!-- wp:paragraph --><p>LifterLMS shows this widget area on courses.</p><!-- /wp:paragraph -->' ),
-	'llms_lesson_widgets_side'            => array( '<!-- wp:heading {"level":4} --><h4 class="wp-block-heading">Lesson sidebar</h4><!-- /wp:heading --><!-- wp:paragraph --><p>LifterLMS shows this widget area on lessons and quizzes.</p><!-- /wp:paragraph -->' ),
 	'footer-2'                            => array( '<!-- wp:heading {"level":4} --><h4 class="wp-block-heading">Recent posts</h4><!-- /wp:heading --><!-- wp:latest-posts {"postsToShow":3} /-->' ),
 	'footer-3'                            => array( '<!-- wp:heading {"level":4} --><h4 class="wp-block-heading">Categories</h4><!-- /wp:heading --><!-- wp:categories /-->' ),
 	'footer-4'                            => array( '<!-- wp:heading {"level":4} --><h4 class="wp-block-heading">Follow</h4><!-- /wp:heading --><!-- wp:paragraph --><p>A footer widget with a <a href="#">link</a>.</p><!-- /wp:paragraph -->' ),
@@ -802,15 +799,7 @@ foreach ( $downloads as $i => $download ) {
 pbf_log( 'EDD: images on ' . count( $downloads ) . ' downloads.' );
 
 /*
- * 10. LifterLMS: courses, memberships, a quiz, prices and a student with progress (its own file).
- */
-
-if ( class_exists( 'LLMS_Course' ) ) {
-	require __DIR__ . '/build-lifterlms.php';
-}
-
-/*
- * 11. The Test Index page (private: only logged-in admins see it).
+ * 10. The Test Index page (private: only logged-in admins see it).
  */
 
 pbf_post(
@@ -827,7 +816,7 @@ pbf_post(
 pbf_log( 'Test Index: ' . home_url( '/test-index/' ) );
 
 /*
- * 12. The main menu ("Main Menu", in the main menu location): every part of the test site, sorted by area.
+ * 11. The main menu ("Main Menu", in the main menu location): every part of the test site, sorted by area.
  *     Rebuilt on every run; the menu itself (and so its location) stays the same.
  */
 
@@ -983,21 +972,6 @@ pbf_menu_tree(
 						array( 'Shortcodes', pbf_url( 'page-shortcodes' ) ),
 						array( 'Custom Sections', pbf_url( 'page-sections' ) ),
 						array( 'Custom header and footer', pbf_url( 'page-section-header' ) ),
-					),
-				),
-				array(
-					'LifterLMS',
-					'#',
-					array(
-						array( 'Course catalog', $home . 'courses/' ),
-						array( 'Membership catalog', $home . 'memberships/' ),
-						array( 'Course', pbf_url( 'llms-course' ) ),
-						array( 'Course (block layout)', pbf_url( 'llms-course-blocks' ) ),
-						array( 'Lesson', pbf_url( 'llms-lesson-1' ) ),
-						array( 'Lesson with quiz', pbf_url( 'llms-lesson-2' ) ),
-						array( 'Membership', pbf_url( 'llms-membership' ) ),
-						array( 'Student dashboard', $home . 'dashboard/' ),
-						array( 'Shortcodes', pbf_url( 'llms-page-shortcodes' ) ),
 					),
 				),
 			),

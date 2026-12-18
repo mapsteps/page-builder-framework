@@ -374,7 +374,7 @@ function wpbf_create_customizer_css_file() {
  *
  * Inline or as a file, it gets a place of its own ("wpbf-customizer"), enqueued here, at priority 11 after the theme's
  * stylesheets (10) and Premium's (11, hooked earlier because plugins load first): it comes after all of them, so a
- * saved setting always wins over their defaults, whatever is active (WooCommerce, EDD, LifterLMS, Premium, RTL).
+ * saved setting always wins over their defaults, whatever is active (WooCommerce, EDD, Premium, RTL).
  */
 function wpbf_customizer_frontend_scripts() {
 
