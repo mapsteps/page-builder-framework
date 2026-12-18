@@ -66,6 +66,11 @@ How to use it:
 
 ### Works differently
 
+- **Header Footer Elementor (now "Ultimate Addons for Elementor")**: its "Before Footer" templates now show, right above
+  the footer; until now they never appeared on normal pages. Sites with a published one they gave up on will see it after
+  updating. The theme's code for the plugin is only loaded while the plugin is active, so `wpbf_do_hfe_header()`,
+  `wpbf_do_hfe_footer()`, `wpbf_remove_header_footer_hfe()` and `wpbf_header_footer_elementor()` don't exist without it.
+  The check for Premium versions from before July 2019, which had this code themselves, is gone. Tested with 2.9.9.
 - **Divi Builder: a header or footer made alone in Divi's Theme Builder** no longer makes the theme's other one
   disappear (Divi always replaces both). A Divi header now comes with the theme's footer, a Divi footer with the
   theme's header, including the Custom Sections and code hooked before and after them. Sites that have only one of them

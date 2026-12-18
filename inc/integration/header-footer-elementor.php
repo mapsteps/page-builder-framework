@@ -1,6 +1,6 @@
 <?php
 /**
- * Header Footer Elementor integration.
+ * Header Footer Elementor integration (the plugin is now called Ultimate Addons for Elementor).
  *
  * See https://wordpress.org/plugins/header-footer-elementor/
  *
@@ -11,11 +11,11 @@
 defined( 'ABSPATH' ) || die( "Can't access directly" );
 
 /**
- * Render header if HFE header termplate exists.
+ * Render header if HFE header template exists.
  */
 function wpbf_do_hfe_header() {
 
-	if ( function_exists( 'hfe_render_header' ) && hfe_header_enabled() ) {
+	if ( hfe_header_enabled() ) {
 		hfe_render_header();
 	}
 
@@ -23,11 +23,23 @@ function wpbf_do_hfe_header() {
 add_action( 'wpbf_header', 'wpbf_do_hfe_header' );
 
 /**
+ * Render before footer if HFE before footer template exists.
+ */
+function wpbf_do_hfe_before_footer() {
+
+	if ( hfe_is_before_footer_enabled() ) {
+		hfe_render_before_footer();
+	}
+
+}
+add_action( 'wpbf_before_footer', 'wpbf_do_hfe_before_footer' );
+
+/**
  * Render footer if HFE footer template exists.
  */
 function wpbf_do_hfe_footer() {
 
-	if ( function_exists( 'hfe_render_footer' ) && hfe_footer_enabled() ) {
+	if ( hfe_footer_enabled() ) {
 		hfe_render_footer();
 	}
 
@@ -39,11 +51,11 @@ add_action( 'wpbf_footer', 'wpbf_do_hfe_footer' );
  */
 function wpbf_remove_header_footer_hfe() {
 
-	if ( function_exists( 'hfe_render_header' ) && hfe_header_enabled() ) {
+	if ( hfe_header_enabled() ) {
 		remove_action( 'wpbf_header', 'wpbf_do_header' );
 	}
 
-	if ( function_exists( 'hfe_render_footer' ) && hfe_footer_enabled() ) {
+	if ( hfe_footer_enabled() ) {
 		remove_action( 'wpbf_footer', 'wpbf_do_footer' );
 	}
 

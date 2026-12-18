@@ -74,9 +74,8 @@ require_once WPBF_THEME_DIR . '/inc/theme-settings.php';
 // Gutenberg integration.
 require_once WPBF_THEME_DIR . '/inc/integration/gutenberg/gutenberg.php';
 
-// Header/Footer Elementor integration.
-if ( ! function_exists( 'wpbf_header_footer_elementor_support' ) ) {
-	// Backwards compatibility check as this was included in the Premium Add-On earlier.
+// Header Footer Elementor integration.
+if ( function_exists( 'hfe_render_header' ) ) {
 	require_once WPBF_THEME_DIR . '/inc/integration/header-footer-elementor.php';
 }
 
