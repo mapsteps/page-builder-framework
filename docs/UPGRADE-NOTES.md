@@ -66,6 +66,10 @@ How to use it:
 
 ### Works differently
 
+- **Premium, exporting and importing the Customizer** (Customizer Reset, Customizer Export/Import): a file from a site
+  that never saved anything on the Theme Settings page no longer empties the Theme Settings of the site it's imported
+  to; they stay as they are. Files exported before this update still contain the empty entry. The unused `wpbf` entry
+  is no longer exported. Tested with Customizer Reset 2.0.
 - **Header Footer Elementor (now "Ultimate Addons for Elementor")**: its "Before Footer" templates now show, right above
   the footer; until now they never appeared on normal pages. Sites with a published one they gave up on will see it after
   updating. The theme's code for the plugin is only loaded while the plugin is active, so `wpbf_do_hfe_header()`,
