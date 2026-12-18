@@ -58,6 +58,19 @@ const targets = {
 };
 
 /**
+ * Write characters outside ASCII (icon font codes, quotes) as CSS escapes ("\f102"), as in the source. Lightning CSS
+ * prints them raw, and a browser that reads the file in another encoding than UTF-8 shows odd letters instead.
+ *
+ * @param {Uint8Array} code The minified CSS.
+ * @return {string} The same CSS in plain ASCII.
+ */
+function escapeNonAscii(code) {
+	return Buffer.from(code)
+		.toString("utf8")
+		.replace(/([^\x00-\x7f])([0-9a-f\s]?)/giu, (match, char, next) => `\\${char.codePointAt(0).toString(16)}${next ? " " : ""}${next}`);
+}
+
+/**
  * Build one stylesheet.
  *
  * @param {string} file   Source file, relative to the theme folder.
@@ -78,7 +91,7 @@ function buildStyle(file, outDir) {
 		targets,
 	});
 
-	writeFileSync(join(outDir, `${name}-min.css`), code);
+	writeFileSync(join(outDir, `${name}-min.css`), escapeNonAscii(code));
 	console.log(`✓ ${file}`);
 }
 

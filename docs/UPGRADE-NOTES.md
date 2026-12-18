@@ -13,6 +13,9 @@ How to use it:
 
 ### Looks different
 
+- **Icons no longer turn into odd letters** ("ï„…" instead of the menu arrow, cart or social icons), as seen on some
+  sites: when a browser read `css/min/iconfont-min.css` in another encoding than UTF-8, each icon became three
+  letters. The file now writes the icon codes as plain text (`\f102`). Sites where the icons were fine see no change.
 - **Premium with custom breakpoints** (Theme Settings → Breakpoints): the phone/tablet CSS is now the theme's own
   (`css/min/responsive-min.css`, with the site's widths), not Premium's copy from 2021. Sites with custom breakpoints
   get what the theme changed since then, as sites without them already have: wide blocks on pages without sidebar
