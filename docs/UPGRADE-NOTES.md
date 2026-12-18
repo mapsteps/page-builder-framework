@@ -131,6 +131,11 @@ How to use it:
     the position is missing from the list when editing one: saving it then moves it to the first position in the list
     (`wpbf_body_open`). LifterLMS's post types (courses, lessons, quizzes ...) now appear in Premium's Blog Layouts and
     Template Settings lists like any other. Gone: `inc/integration/lifterlms.php` with its `wpbf_lifterlms_*` functions.
+- **Premium's GenerateBlocks integration** (the user's decision, December 18, 2026). It added the styles of all Custom
+  Sections to every page, also where they don't show. Since version 1.6 GenerateBlocks prints a block's styles itself
+  wherever the block appears, so Custom Sections look the same without it (2.5.2: screenshots identical; 1.6, 1.9.1
+  and 2.0: styles present). On GenerateBlocks older than 1.6, Custom Sections may lose their styles: update
+  GenerateBlocks. Gone: `inc/integration/generateblocks.php` with `wpbf_generateblocks_integration()`.
 - Grid leftovers that did nothing in the flexbox grid: `float: left` on grid columns (`float: right` in
   right-to-left) and the clearfix (`.wpbf-grid:before` / `:after`). Only custom CSS that turns a grid back into a
   block (`display: block`) would notice: its columns no longer float side by side.

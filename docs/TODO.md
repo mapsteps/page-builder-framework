@@ -182,13 +182,14 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
 
 - Templates: header, footer, blog, posts, pages, archives, search, 404 (and the hooks child themes rely on).
 - Integrations, one by one (the user's decision, December 18, 2026: keep them, clean up each; small ones first):
-  Premium's GenerateBlocks (one password-protected section stops the others' styles: `return`
-  instead of `continue`); Brizy in Premium's Custom Sections (not looked at yet); Beaver Builder / Beaver Themer (the same Themer code in
+  Brizy in Premium's Custom Sections (not looked at yet); Beaver Builder / Beaver Themer (the same Themer code in
   theme and Premium); Elementor / Elementor Pro ("After Main Content" is hooked to `wpbf_main_content_open`, so it
   shows before the content, since at least 2.9: the user decides; Premium's color palette seems to use Elementor's
   removed "schemes"). Done: Divi
   (Divi Builder 4.27.9; not tested: Divi 5, editing in its visual builder), Header Footer Elementor (2.9.9),
-  Premium's Customizer import/export.
+  Premium's Customizer import/export, GenerateBlocks (2.5.2; Premium's code for it deleted).
+- **Password on a Custom Section does nothing** (found December 18, 2026; old behavior, the user decides): a
+  password-protected section shows to everyone, whichever editor it's made with.
 - Front-end scripts and stylesheets, speed (only needed files per page, size, layout jumps).
 - Premium's masonry blog layout without Isotope (the user's idea, December 2, 2026): pure CSS once browsers have it
   (CSS masonry layout, not in every browser yet); CSS columns would change the reading order (1, 2, 3 down each
