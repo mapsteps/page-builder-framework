@@ -19,8 +19,9 @@ foundation first.
 - **The skill:** the theme's building blocks (hooks, template parts, grid and helper classes, CSS variables, per-page
   options), recipes (child theme, custom header/footer via hooks, WooCommerce/EDD shops, Premium when present), the
   rules (never edit the parent theme, use the variables and grid, no new sizes) and how to verify (Test Index style:
-  every page type, phone, right-to-left). Make the skill the product, not just the theme. Open: free vs Premium parts,
-  how it reaches users.
+  every page type, phone, right-to-left). Make the skill the product, not just the theme. **Part of Premium, not
+  free** (the user's decision, December 18, 2026): with a free skill, Claude could simply build the Premium features
+  itself and nobody would need Premium. Open: how it reaches customers.
 - **Code, not the block editor:** child theme, hooks, CSS variables; no `theme.json` (the user's decision). The theme
   keeps styling post content written in the editor.
 - **Premium:** shifts from "settings" to "pro building blocks plus the skill" (mega menu, off-canvas, Quick View, shop
