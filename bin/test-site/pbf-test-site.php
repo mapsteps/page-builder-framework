@@ -160,6 +160,18 @@ function pbf_test_apply_switches() {
 			);
 		}
 
+		if ( ! empty( $switch['remove'] ) ) {
+			$remove = $switch['remove'];
+			add_action(
+				'wp_loaded',
+				function () use ( $remove ) {
+					foreach ( $remove as $hook ) {
+						remove_action( $hook[0], $hook[1], $hook[2] );
+					}
+				}
+			);
+		}
+
 		if ( ! empty( $switch['menus'] ) ) {
 			$menus = $switch['menus'];
 			add_filter(

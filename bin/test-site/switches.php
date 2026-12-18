@@ -572,6 +572,13 @@ function pbf_test_switches() {
 				'label' => 'As the LifterLMS test student (Sam Student)',
 				'user'  => 'pbf-test-student',
 			),
+			'llms-plain' => array(
+				'label'  => "LifterLMS without the theme's styles (layout only)",
+				'remove' => array(
+					array( 'wp_enqueue_scripts', 'wpbf_lifterlms_scripts', 10 ),
+					array( 'wpbf_after_customizer_css', 'wpbf_do_lifterlms_customizer_css', 10 ),
+				),
+			),
 			'llms-register' => array(
 				'label'   => 'LifterLMS dashboard: registration form beside the login',
 				'options' => array( 'lifterlms_enable_myaccount_registration' => 'yes' ),

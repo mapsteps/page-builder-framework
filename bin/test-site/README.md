@@ -41,7 +41,7 @@ php -d memory_limit=1024M -d extension=mysqli -d extension=gd -d mysqli.default_
 - They only filter settings for the current visitor: nothing is saved, the stored Customizer CSS is bypassed, and they
   never apply in the admin or the Customizer (so whatever is saved there is the real settings).
 - A new switch: add it to `switches.php` (`mods` = Customizer settings, `settings` = Premium's Theme Settings, `menus`
-  = menu locations, `options` = WordPress options, `rtl`, `admin_bar`, `user`) and link it from `test-index.php`.
+  = menu locations, `options` = WordPress options, `rtl`, `admin_bar`, `user`, `remove` = actions to take out) and link it from `test-index.php`.
 - `logged-out` and `student` show the site as someone else (only the student test account, nobody who can edit). What
   you submit while `student` is on is saved for the student (a finished lesson, a quiz attempt, an order).
 
