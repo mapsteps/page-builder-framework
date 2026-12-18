@@ -86,7 +86,7 @@ if ( function_exists( 'hfe_render_header' ) ) {
  */
 function wpbf_do_elementor_pro_integration() {
 
-	// Backwards compatibility check as this was included in the Premium Add-On earlier.
+	// Not with older Premium versions, which still bring their own copy.
 	if ( function_exists( 'wpbf_elementor_pro_integration' ) ) {
 		return;
 	}

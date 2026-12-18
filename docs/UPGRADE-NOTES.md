@@ -66,6 +66,12 @@ How to use it:
 
 ### Works differently
 
+- **Elementor Pro, "After Main Content"** (Theme Builder): these templates now show below the main content; since theme
+  2.1 (2019) they showed above it, at the same spot as "Before Main Content". Sites that got used to the top: switch
+  the template to "Before Main Content". With Premium, it takes the updated theme and the updated Premium (older
+  Premium versions use their own copy of this code). Tested with Elementor and Elementor Pro 4.4.3.
+- **Elementor Pro, "Pre Header (Replace)"** (Theme Builder): such a template now really replaces the theme's pre header;
+  until now both showed. With Premium, it also takes both updates.
 - **Premium, Custom Sections built with Brizy** no longer crash the page ("critical error") with Brizy 2.7 or newer on
   PHP 8: Premium called a Brizy function that Brizy removed in 2.7. Sections people gave up on will show again. On pages
   that are built with Brizy themselves, such a section no longer switches WordPress's automatic paragraphs back on,
@@ -148,6 +154,12 @@ How to use it:
   `wpbf_remove_beaver_themer_footer()` and the switched-off `wpbf_fl_builder_post_types()`. The theme's are
   `wpbf_beaver_themer_support()`, `wpbf_bt_do_header_footer()`, `wpbf_bt_register_parts()`, `wpbf_bt_remove_header()`
   and `wpbf_bt_remove_footer()`.
+- **Premium's copy of the Elementor Pro code**: the theme has the same code since 2.1 (2019) and now always uses its own.
+  Apart from the two fixes under "Works differently", nothing looks different (48 screenshots compared). Only a site
+  with this Premium and a theme older than 2.1 loses its Elementor Pro headers, footers and other theme positions:
+  update the theme. Gone from Premium: `inc/integration/elementor-pro.php` with `wpbf_register_elementor_locations()`,
+  and `wpbf_elementor_pro_integration()`. The theme's are `wpbf_elementor_locations()` and
+  `wpbf_do_elementor_pro_integration()`.
 - Theme: `wpbf_page_builder_compatibility()`, never used since it was added in 2019.
 - Grid leftovers that did nothing in the flexbox grid: `float: left` on grid columns (`float: right` in
   right-to-left) and the clearfix (`.wpbf-grid:before` / `:after`). Only custom CSS that turns a grid back into a

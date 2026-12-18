@@ -19,9 +19,8 @@ function wpbf_elementor_locations( $elementor_theme_manager ) {
 	$elementor_theme_manager->register_location(
 		'pre-header',
 		[
-			'label'        => __( 'Pre Header (Replace)', 'page-builder-framework' ),
-			'hook'         => 'wpbf_before_header',
-			'remove_hooks' => [ 'wpbf_do_pre_header' ],
+			'label' => __( 'Pre Header (Replace)', 'page-builder-framework' ),
+			'hook'  => 'wpbf_before_header',
 		]
 	);
 
@@ -110,9 +109,9 @@ function wpbf_elementor_locations( $elementor_theme_manager ) {
 	$elementor_theme_manager->register_location(
 		'after-main-content',
 		[
-			'label'    => __( 'After Main Content', 'page-builder-framework' ) . ' (wpbf_main_content_open)',
+			'label'    => __( 'After Main Content', 'page-builder-framework' ) . ' (wpbf_main_content_close)',
 			'multiple' => true,
-			'hook'     => 'wpbf_main_content_open',
+			'hook'     => 'wpbf_main_content_close',
 		]
 	);
 
@@ -172,3 +171,14 @@ function wpbf_elementor_locations( $elementor_theme_manager ) {
 
 }
 add_action( 'elementor/theme/register_locations', 'wpbf_elementor_locations' );
+
+/**
+ * Remove the theme's pre header if an Elementor template replaces it.
+ *
+ * Elementor's 'remove_hooks' only works for functions on the location's own hook. The theme's pre header is on
+ * 'wpbf_pre_header', which runs after 'wpbf_before_header'.
+ */
+function wpbf_elementor_remove_pre_header() {
+	remove_action( 'wpbf_pre_header', 'wpbf_do_pre_header' );
+}
+add_action( 'elementor/theme/after_do_pre-header', 'wpbf_elementor_remove_pre_header' );

@@ -182,13 +182,12 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
 
 - Templates: header, footer, blog, posts, pages, archives, search, 404 (and the hooks child themes rely on).
 - Integrations, one by one (the user's decision, December 18, 2026: keep them, clean up each; small ones first):
-  Elementor / Elementor Pro ("After Main Content" is hooked to `wpbf_main_content_open`, so it shows before the
-  content, since at least 2.9: the user decides; Premium's color palette seems to use Elementor's removed "schemes";
-  its Elementor Pro code is also in both, like Themer's was, since October 2019). Done: Divi (Divi Builder 4.27.9; not
+  Elementor (the free plugin; Premium's color palette seems to use Elementor's removed "schemes"). Done: Divi (Divi Builder 4.27.9; not
   tested: Divi 5, editing in its visual builder), Header Footer Elementor (2.9.9), Premium's Customizer import/export,
   GenerateBlocks (2.5.2; Premium's code for it deleted), Brizy in Custom Sections (2.8.27, Pro 2.8.14; not tested: its
   visual editor, headers and footers made in its template builder), Beaver Builder and Themer (2.4.2.5 and 1.3.3.1,
-  both from 2021; not tested: newer versions, its editor; Premium's copy of the Themer code deleted).
+  both from 2021; not tested: newer versions, its editor; Premium's copy of the Themer code deleted), Elementor Pro
+  (4.4.3; not tested: its editor; Premium's copy deleted).
 - **Password on a Custom Section does nothing** (found December 18, 2026; old behavior, the user decides): a
   password-protected section shows to everyone, whichever editor it's made with.
 - Front-end scripts and stylesheets, speed (only needed files per page, size, layout jumps).
@@ -248,6 +247,8 @@ Rules decided for good (Accent Color, Premium switched off) are in `PLAYBOOK.md`
 
 - The LifterLMS integration is removed, theme, Premium and test site (the user's decision, December 18, 2026: hardly any
   styling, and nobody ever reported the squeezed dashboard). Don't rebuild it.
+- Switching off the header or footer on a single page hides only the theme's own, not one made in Elementor Pro (the
+  user's decision, December 18, 2026): Elementor Pro has display conditions for that.
 - Right-to-left stays supported (not dropped): removing it would make existing right-to-left sites worse, since
   WordPress flips the direction anyway. Fixes are on the list (section 2), not urgent.
 - Left/right settings mirror on right-to-left sites (the user's decision, December 2, 2026): "left" means the
