@@ -66,6 +66,10 @@ How to use it:
 
 ### Works differently
 
+- **Premium, Global Color Palette in Elementor**: a palette set in the Theme Settings shows up again in Elementor, as
+  "Palette Color 1", "Palette Color 2", ... under its Global Colors (English until translated). Elements stay linked to
+  the color. It needs a recent Elementor (tested with 4.4.3; 3.35.5 doesn't have it yet): older versions don't show the
+  colors, as before. Sites without their own palette see nothing new.
 - **Elementor Pro, "After Main Content"** (Theme Builder): these templates now show below the main content; since theme
   2.1 (2019) they showed above it, at the same spot as "Before Main Content". Sites that got used to the top: switch
   the template to "Before Main Content". With Premium, it takes the updated theme and the updated Premium (older
@@ -160,6 +164,8 @@ How to use it:
   update the theme. Gone from Premium: `inc/integration/elementor-pro.php` with `wpbf_register_elementor_locations()`,
   and `wpbf_elementor_pro_integration()`. The theme's are `wpbf_elementor_locations()` and
   `wpbf_do_elementor_pro_integration()`.
+- Premium: `wpbf_elementor_cpt_support()` (Elementor for Custom Sections), switched off since February 2020. To build
+  Custom Sections with Elementor, tick them in Elementor's own settings, as before.
 - Theme: `wpbf_page_builder_compatibility()`, never used since it was added in 2019.
 - Grid leftovers that did nothing in the flexbox grid: `float: left` on grid columns (`float: right` in
   right-to-left) and the clearfix (`.wpbf-grid:before` / `:after`). Only custom CSS that turns a grid back into a
