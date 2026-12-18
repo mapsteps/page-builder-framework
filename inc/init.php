@@ -102,7 +102,7 @@ if ( class_exists( 'FLBuilderLoader' ) ) {
 }
 
 // Beaver Themer integration.
-// Backwards compatibility check as this was included in the Premium Add-On earlier.
+// Not with older Premium versions, which still bring their own copy.
 if ( ! function_exists( 'wpbf_bb_header_footer_support' ) && class_exists( 'FLThemeBuilderLoader' ) && class_exists( 'FLBuilderLoader' ) ) {
 	require_once WPBF_THEME_DIR . '/inc/integration/beaver-themer.php';
 }

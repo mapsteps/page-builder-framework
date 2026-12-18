@@ -140,6 +140,15 @@ How to use it:
   wherever the block appears, so Custom Sections look the same without it (2.5.2: screenshots identical; 1.6, 1.9.1
   and 2.0: styles present). On GenerateBlocks older than 1.6, Custom Sections may lose their styles: update
   GenerateBlocks. Gone: `inc/integration/generateblocks.php` with `wpbf_generateblocks_integration()`.
+- **Premium's copy of the Beaver Themer code**: the theme has the same code since 2.1 (2019) and now always uses its
+  own. Nothing looks different (78 screenshots compared; Beaver Builder 2.4.2.5, Themer 1.3.3.1). Only a site with this
+  Premium and a theme older than 2.1 gets the theme's header and footer instead of its Themer ones: update the theme.
+  Gone from Premium: `inc/integration/beaver-themer.php` with `wpbf_bb_header_footer_support()`,
+  `wpbf_header_footer_render()`, `wpbf_register_part_hooks()`, `wpbf_remove_beaver_themer_header()`,
+  `wpbf_remove_beaver_themer_footer()` and the switched-off `wpbf_fl_builder_post_types()`. The theme's are
+  `wpbf_beaver_themer_support()`, `wpbf_bt_do_header_footer()`, `wpbf_bt_register_parts()`, `wpbf_bt_remove_header()`
+  and `wpbf_bt_remove_footer()`.
+- Theme: `wpbf_page_builder_compatibility()`, never used since it was added in 2019.
 - Grid leftovers that did nothing in the flexbox grid: `float: left` on grid columns (`float: right` in
   right-to-left) and the clearfix (`.wpbf-grid:before` / `:after`). Only custom CSS that turns a grid back into a
   block (`display: block`) would notice: its columns no longer float side by side.

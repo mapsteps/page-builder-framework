@@ -182,12 +182,13 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
 
 - Templates: header, footer, blog, posts, pages, archives, search, 404 (and the hooks child themes rely on).
 - Integrations, one by one (the user's decision, December 18, 2026: keep them, clean up each; small ones first):
-  Beaver Builder / Beaver Themer (the same Themer code in theme and Premium); Elementor / Elementor Pro ("After Main
-  Content" is hooked to `wpbf_main_content_open`, so it shows before the content, since at least 2.9: the user
-  decides; Premium's color palette seems to use Elementor's removed "schemes"). Done: Divi (Divi Builder 4.27.9; not
+  Elementor / Elementor Pro ("After Main Content" is hooked to `wpbf_main_content_open`, so it shows before the
+  content, since at least 2.9: the user decides; Premium's color palette seems to use Elementor's removed "schemes";
+  its Elementor Pro code is also in both, like Themer's was, since October 2019). Done: Divi (Divi Builder 4.27.9; not
   tested: Divi 5, editing in its visual builder), Header Footer Elementor (2.9.9), Premium's Customizer import/export,
   GenerateBlocks (2.5.2; Premium's code for it deleted), Brizy in Custom Sections (2.8.27, Pro 2.8.14; not tested: its
-  visual editor, headers and footers made in its template builder).
+  visual editor, headers and footers made in its template builder), Beaver Builder and Themer (2.4.2.5 and 1.3.3.1,
+  both from 2021; not tested: newer versions, its editor; Premium's copy of the Themer code deleted).
 - **Password on a Custom Section does nothing** (found December 18, 2026; old behavior, the user decides): a
   password-protected section shows to everyone, whichever editor it's made with.
 - Front-end scripts and stylesheets, speed (only needed files per page, size, layout jumps).
