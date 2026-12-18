@@ -79,6 +79,33 @@ function pbf_test_remember_switches() {
 add_action( 'init', 'pbf_test_remember_switches', 1 );
 
 /**
+ * Whether this request is for the Test Index page.
+ *
+ * @return bool
+ */
+function pbf_test_is_index() {
+
+	$uri = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
+
+	return '/test-index' === untrailingslashit( (string) wp_parse_url( $uri, PHP_URL_PATH ) );
+
+}
+
+/**
+ * The Test Index is private: logged out, show the login instead of a 404.
+ */
+function pbf_test_index_login() {
+
+	if ( is_404() && pbf_test_is_index() && ! is_user_logged_in() ) {
+		// WordPress's own login: EDD's login page (wp_login_url()) doesn't lead back here.
+		wp_safe_redirect( add_query_arg( 'redirect_to', rawurlencode( home_url( '/test-index/' ) ), site_url( 'wp-login.php' ) ) );
+		exit;
+	}
+
+}
+add_action( 'template_redirect', 'pbf_test_index_login', 1 );
+
+/**
  * Apply the active switches. Runs while must-use plugins load, so Premium's settings (read when it loads) see them.
  */
 function pbf_test_apply_switches() {
@@ -119,7 +146,8 @@ function pbf_test_apply_switches() {
 			add_filter( 'show_admin_bar', '__return_false' );
 		}
 
-		if ( isset( $switch['user'] ) ) {
+		// Never on the Test Index: it's private, so seen as someone else it would be a 404.
+		if ( isset( $switch['user'] ) && ! pbf_test_is_index() ) {
 			$login = $switch['user'];
 			add_filter(
 				'determine_current_user',
