@@ -66,6 +66,10 @@ How to use it:
 
 ### Works differently
 
+- **Premium, Custom Sections built with Brizy** no longer crash the page ("critical error") with Brizy 2.7 or newer on
+  PHP 8: Premium called a Brizy function that Brizy removed in 2.7. Sections people gave up on will show again. On pages
+  that are built with Brizy themselves, such a section no longer switches WordPress's automatic paragraphs back on,
+  which could add gaps to the page's content. Tested with Brizy 2.8.27 and Brizy Pro 2.8.14.
 - **Premium, exporting and importing the Customizer** (Customizer Reset, Customizer Export/Import): a file from a site
   that never saved anything on the Theme Settings page no longer empties the Theme Settings of the site it's imported
   to; they stay as they are. Files exported before this update still contain the empty entry. The unused `wpbf` entry
