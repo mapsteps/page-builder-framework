@@ -66,6 +66,9 @@ How to use it:
 
 ### Works differently
 
+- **Premium, Custom Sections made with Elementor, without Elementor Pro**: on pages not built with Elementor they now get
+  Elementor's global colors and fonts (before, e.g. a button without its own color had no background), as they already
+  do with Elementor Pro. Sites that worked around it should check those sections. Tested with Elementor 4.4.3.
 - **Premium, Global Color Palette in Elementor**: a palette set in the Theme Settings shows up again in Elementor, as
   "Palette Color 1", "Palette Color 2", ... under its Global Colors (English until translated). Elements stay linked to
   the color. It needs a recent Elementor (tested with 4.4.3; 3.35.5 doesn't have it yet): older versions don't show the
