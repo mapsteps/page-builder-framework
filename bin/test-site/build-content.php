@@ -3,7 +3,8 @@
  * Test site: builds the test content on pbfredo.local (dev only, never shipped).
  *
  * Run from the site root (app/public), PHP command in README.md. Safe to run again: everything it makes is marked
- * (post meta / term meta _pbf_test, user meta) and updated in place; nothing else is touched, no setting is saved.
+ * (post meta / term meta _pbf_test, user meta) and updated in place; nothing else is touched, no setting is saved
+ * (except LifterLMS's pages and payment method, see build-lifterlms.php).
  *
  * @package Page Builder Framework
  */
@@ -801,65 +802,11 @@ foreach ( $downloads as $i => $download ) {
 pbf_log( 'EDD: images on ' . count( $downloads ) . ' downloads.' );
 
 /*
- * 10. LifterLMS: a course with a section, two lessons and a quiz, and a membership.
+ * 10. LifterLMS: courses, memberships, a quiz, prices and a student with progress (its own file).
  */
 
 if ( class_exists( 'LLMS_Course' ) ) {
-
-	$course_id = pbf_find( 'llms-course', 'course' );
-	if ( ! $course_id ) {
-		$course    = new LLMS_Course( 'new', 'Test course' );
-		$course_id = $course->get( 'id' );
-		update_post_meta( $course_id, '_pbf_test', 'llms-course' );
-
-		$section = new LLMS_Section( 'new', 'Getting started' );
-		$section->set( 'parent_course', $course_id );
-		$section->set( 'order', 1 );
-
-		foreach ( array( 'First lesson', 'Second lesson' ) as $order => $title ) {
-			$lesson = new LLMS_Lesson( 'new', $title );
-			$lesson->set( 'parent_course', $course_id );
-			$lesson->set( 'parent_section', $section->get( 'id' ) );
-			$lesson->set( 'order', $order + 1 );
-			$lesson->set( 'content', $lorem );
-			update_post_meta( $lesson->get( 'id' ), '_pbf_test', 'llms-lesson-' . ( $order + 1 ) );
-
-			if ( 1 === $order ) {
-				$quiz = new LLMS_Quiz( 'new', 'Test quiz' );
-				$quiz->set( 'lesson_id', $lesson->get( 'id' ) );
-				$lesson->set( 'quiz', $quiz->get( 'id' ) );
-				$lesson->set( 'quiz_enabled', 'yes' );
-				update_post_meta( $quiz->get( 'id' ), '_pbf_test', 'llms-quiz' );
-			}
-		}
-	}
-	wp_update_post(
-		array(
-			'ID'           => $course_id,
-			'post_content' => $para,
-			'post_status'  => 'publish',
-		)
-	);
-	$quiz_id = pbf_find( 'llms-quiz', 'llms_quiz' );
-	if ( $quiz_id ) {
-		wp_update_post(
-			array(
-				'ID'          => $quiz_id,
-				'post_status' => 'publish',
-			)
-		);
-	}
-	set_post_thumbnail( $course_id, $images['meadow'] );
-
-	pbf_post(
-		'llms-membership',
-		array(
-			'post_type'    => 'llms_membership',
-			'post_title'   => 'Test membership',
-			'post_content' => $para,
-		)
-	);
-	pbf_log( 'LifterLMS: course with lessons and quiz, membership.' );
+	require __DIR__ . '/build-lifterlms.php';
 }
 
 /*
@@ -1043,10 +990,14 @@ pbf_menu_tree(
 					'#',
 					array(
 						array( 'Course catalog', $home . 'courses/' ),
+						array( 'Membership catalog', $home . 'memberships/' ),
 						array( 'Course', pbf_url( 'llms-course' ) ),
+						array( 'Course (block layout)', pbf_url( 'llms-course-blocks' ) ),
 						array( 'Lesson', pbf_url( 'llms-lesson-1' ) ),
 						array( 'Lesson with quiz', pbf_url( 'llms-lesson-2' ) ),
 						array( 'Membership', pbf_url( 'llms-membership' ) ),
+						array( 'Student dashboard', $home . 'dashboard/' ),
+						array( 'Shortcodes', pbf_url( 'llms-page-shortcodes' ) ),
 					),
 				),
 			),

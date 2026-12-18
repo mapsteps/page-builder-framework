@@ -564,6 +564,18 @@ function pbf_test_switches() {
 				'label'     => 'Without the admin bar (as visitors see it)',
 				'admin_bar' => false,
 			),
+			'logged-out' => array(
+				'label' => 'As a logged-out visitor',
+				'user'  => '',
+			),
+			'student' => array(
+				'label' => 'As the LifterLMS test student (Sam Student)',
+				'user'  => 'pbf-test-student',
+			),
+			'llms-register' => array(
+				'label'   => 'LifterLMS dashboard: registration form beside the login',
+				'options' => array( 'lifterlms_enable_myaccount_registration' => 'yes' ),
+			),
 		),
 	);
 }

@@ -119,6 +119,19 @@ function pbf_test_apply_switches() {
 			add_filter( 'show_admin_bar', '__return_false' );
 		}
 
+		if ( isset( $switch['user'] ) ) {
+			$login = $switch['user'];
+			add_filter(
+				'determine_current_user',
+				function () use ( $login ) {
+					$user = $login ? get_user_by( 'login', $login ) : false;
+					// Only the student test account (the role, not has_cap(): plugins ask for the current user in there).
+					return $user && array( 'student' ) === array_values( $user->roles ) ? $user->ID : 0;
+				},
+				999
+			);
+		}
+
 		if ( ! empty( $switch['menus'] ) ) {
 			$menus = $switch['menus'];
 			add_filter(
@@ -197,12 +210,14 @@ function pbf_test_rtl() {
  */
 function pbf_test_switch_bar() {
 
-	if ( is_admin() || is_customize_preview() || ! current_user_can( 'edit_theme_options' ) ) {
+	$active = pbf_test_active_switches();
+
+	// Also while a switch shows the site as someone else, or there'd be no way back.
+	if ( is_admin() || is_customize_preview() || ( ! current_user_can( 'edit_theme_options' ) && ! array_filter( array_column( $active, 'user' ), 'is_string' ) ) ) {
 		return;
 	}
 
-	$active = pbf_test_active_switches();
-	$index  = get_page_by_path( 'test-index' );
+	$index = get_page_by_path( 'test-index' );
 	?>
 	<div class="pbf-test-bar" role="region" aria-label="Test switches">
 		<?php if ( $active ) : ?>
@@ -215,7 +230,7 @@ function pbf_test_switch_bar() {
 			<span class="pbf-test-bar-label">No switches on</span>
 		<?php endif; ?>
 		<?php if ( $index ) : ?>
-			<a class="pbf-test-bar-link" href="<?php echo esc_url( get_permalink( $index ) ); ?>">Test Index</a>
+			<a class="pbf-test-bar-link" href="<?php echo esc_url( add_query_arg( 'pbf', 'off', get_permalink( $index ) ) ); ?>">Test Index</a>
 		<?php endif; ?>
 	</div>
 	<style>
