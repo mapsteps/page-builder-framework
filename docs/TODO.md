@@ -181,9 +181,8 @@ The sizes are CSS variables now (step 4 of the CSS foundation). Open:
 Area by area, like the Customizer rebuild: what's there, what's wrong, fix in small steps.
 
 - Templates: header, footer, blog, posts, pages, archives, search, 404 (and the hooks child themes rely on).
-- Integrations, one by one (the user's decision, December 18, 2026: keep them, clean up each; small ones first):
-  Elementor (the free plugin, 4.4.3; one bug left in Premium: Elementor headings keep an H2-H6 line height whose
-  switch is off). The color palette and Custom Sections are done. Done: Divi (Divi Builder 4.27.9; not
+- Integrations: all done, one by one (the user's decision, December 18, 2026: keep them, clean up each): Elementor (the
+  free plugin, 4.4.3; not tested: its version 4 elements, Adobe Fonts in its picker), Divi (Divi Builder 4.27.9; not
   tested: Divi 5, editing in its visual builder), Header Footer Elementor (2.9.9), Premium's Customizer import/export,
   GenerateBlocks (2.5.2; Premium's code for it deleted), Brizy in Custom Sections (2.8.27, Pro 2.8.14; not tested: its
   visual editor, headers and footers made in its template builder), Beaver Builder and Themer (2.4.2.5 and 1.3.3.1,
