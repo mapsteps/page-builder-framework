@@ -66,6 +66,14 @@ How to use it:
 
 ### Works differently
 
+- **Divi Builder: a header or footer made alone in Divi's Theme Builder** no longer makes the theme's other one
+  disappear (Divi always replaces both). A Divi header now comes with the theme's footer, a Divi footer with the
+  theme's header, including the Custom Sections and code hooked before and after them. Sites that have only one of them
+  in Divi will see the theme's other one after updating; to have none, switch that area off in Divi's Theme Builder, or
+  use the theme's page options. Tested with Divi Builder 4.27.9, not with Divi 5.
+- **Premium, Custom Sections made with Divi**: the stylesheet `frontend-builder-plugin-style.min.css`, which current
+  Divi versions no longer contain (a 404 on each page), isn't loaded anymore. Same look with 4.27.9; very old Divi
+  versions that still have that file now rely on Divi loading it.
 - **Theme CSS written start/end** (`margin-inline-start`, `inset-inline-end`, `float: inline-start`, `text-align:
   start`, ...) instead of left/right, theme and Premium; `rtl-min.css` only keeps the select arrow and the sub menu
   arrows. Custom CSS with left/right still wins where its selector is as strong (checked). Floats are written

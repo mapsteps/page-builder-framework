@@ -108,6 +108,11 @@ if ( ! function_exists( 'wpbf_bb_header_footer_support' ) && class_exists( 'FLTh
 	require_once WPBF_THEME_DIR . '/inc/integration/beaver-themer.php';
 }
 
+// Divi Builder integration.
+if ( class_exists( 'ET_Builder_Plugin' ) ) {
+	require_once WPBF_THEME_DIR . '/inc/integration/divi.php';
+}
+
 // Easy Digital Downloads integration.
 if ( class_exists( 'Easy_Digital_Downloads' ) ) {
 	require_once WPBF_THEME_DIR . '/inc/integration/edd/edd.php';

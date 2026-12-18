@@ -186,8 +186,8 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
   instead of `continue`); Premium's Customizer import/export; Beaver Builder / Beaver Themer (the same Themer code in
   theme and Premium); Elementor / Elementor Pro ("After Main Content" is hooked to `wpbf_main_content_open`, so it
   shows before the content, since at least 2.9: the user decides; Premium's color palette seems to use Elementor's
-  removed "schemes"). Divi: the theme's never-loaded file is deleted, Premium's part (colors, Custom Sections) stays;
-  not tested, Divi isn't on the test site.
+  removed "schemes"). Divi is done
+  (Divi Builder 4.27.9; not tested: Divi 5, editing in its visual builder).
 - Front-end scripts and stylesheets, speed (only needed files per page, size, layout jumps).
 - Premium's masonry blog layout without Isotope (the user's idea, December 2, 2026): pure CSS once browsers have it
   (CSS masonry layout, not in every browser yet); CSS columns would change the reading order (1, 2, 3 down each
