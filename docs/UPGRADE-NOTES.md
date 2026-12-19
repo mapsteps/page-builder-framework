@@ -84,6 +84,9 @@ How to use it:
   of those types again, as before Premium 2.12 (since then the block was missing, or showed only the posts of a mix).
   Posts in such a mix are the latest too, no longer those from the same categories. A sticky post no longer comes on
   top of the number set.
+- **Comment dates** follow the site's date format (Settings → General), like post dates. They were always in the form
+  "December 05, 2026", also on translated sites; with WordPress's default format only the zero goes. A site that changed
+  the format through a translation of the theme gets the one from its settings.
 - **The theme's search form keeps the searched word** on search results pages (widgets, page content); it was
   empty again before. Elsewhere it stays empty, and the header's search still opens empty.
 - **Archive titles on translated sites** (theme and Premium) are now WordPress's own, in the site's language. With "Hide

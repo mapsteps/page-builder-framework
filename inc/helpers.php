@@ -169,7 +169,7 @@ function wpbf_comments( $comment, $args, $depth ) {
 
 						<time class="comment-time" datetime="<?php comment_time( 'c' ); ?>" itemprop="datePublished">
 
-							<a href="<?php echo esc_url( get_comment_link( $comment->comment_ID ) ); ?>"><?php echo $date_icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icon markup set above. ?> <?php comment_time( __( 'F d, Y', 'page-builder-framework' ) ); ?></a>
+							<a href="<?php echo esc_url( get_comment_link( $comment->comment_ID ) ); ?>"><?php echo $date_icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icon markup set above. ?> <?php comment_date(); ?></a>
 
 						</time>
 
