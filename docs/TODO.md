@@ -185,7 +185,6 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
   - Done and decided: header, footer, pre-header, page, post, archive, search, 404, sidebar, search form.
   - **Findings, blog and post layouts** (all old, nothing changed yet):
     - Password-protected posts show their featured image in lists and on the post itself, before the password.
-    - "Read more" and the hidden title after it have no space between them ("Read moreA post…" for screen readers).
     - Pages in search results show author and date like posts (the user decides).
     - Blog lists load larger pictures than needed at 1400px (1536px wide, shown at 765px), and none of them lazy *(check
       first; phones not measured reliably)*.
