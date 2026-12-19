@@ -79,6 +79,10 @@ How to use it:
   like visitors' comments. Before, the name was empty and a PHP warning was logged.
 - **Premium, mega menu**: a menu item saved without classes (written by an import tool or code) no longer stops the page
   with a fatal error. Menus without a custom width no longer print an empty `<style class="wpbf-mega-menu-styles">`.
+- **Premium, Related Posts with other post types** (products, pages) typed in and no categories: shows the latest items
+  of those types again, as before Premium 2.12 (since then the block was missing, or showed only the posts of a mix).
+  Posts in such a mix are the latest too, no longer those from the same categories. A sticky post no longer comes on
+  top of the number set.
 - **The theme's search form keeps the searched word** on search results pages (widgets, page content); it was
   empty again before. Elsewhere it stays empty, and the header's search still opens empty.
 - **Archive titles on translated sites** (theme and Premium) are now WordPress's own, in the site's language. With "Hide

@@ -193,8 +193,6 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
     - Comment dates are fixed to "December 05, 2026" (`F d, Y`, with the zero, also in German); posts use the site's date
       format (the user decides).
   - **Findings, logo and menus** (old):
-    - Premium's Related Posts with other post types typed in: only those sharing the post's categories show, so e.g.
-      products never do *(check first, from the code)*.
     - With accessibility: the close icons of the off-canvas and full-screen menus aren't buttons (no keyboard); the
       vertical menu's `nav` has no name; the centered menu's logo is a list item outside the list (a script moves it); the
       header search form sits inside a link; Related Posts' picture links have no name without an image description.
