@@ -66,6 +66,10 @@ How to use it:
 
 ### Works differently
 
+- **404 page, Search Form on "Hide"** (Customizer, 404 Page): hides only the form in the page's content. Before, every
+  theme search form on that page was gone, so the header's search icon opened an empty box. Child themes with their own
+  copy of `inc/template-parts/404.php`: the form there shows again, since the template now checks the setting itself;
+  take over the new `if` or delete the form from the copy.
 - **Premium, Custom Sections made with Elementor, without Elementor Pro**: on pages not built with Elementor they now get
   Elementor's global colors and fonts (before, e.g. a button without its own color had no background), as they already
   do with Elementor Pro. Sites that worked around it should check those sections. Tested with Elementor 4.4.3.
@@ -134,6 +138,7 @@ How to use it:
 
 ### Removed (could matter to child themes, custom code or other plugins)
 
+- `wpbf_remove_404_search_form()`: the 404 template checks the setting itself.
 - **The LifterLMS integration, theme and Premium** (the user's decision, December 18, 2026). LifterLMS keeps working,
   but nothing adapts it anymore. Sites using it will see:
   - LifterLMS's own look and colors (orange and blue buttons, pink progress bars) instead of the site's Accent Color.

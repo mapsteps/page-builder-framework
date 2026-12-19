@@ -91,20 +91,6 @@ function wpbf_custom_404_text( $text ) {
 add_filter( 'wpbf_404_text', 'wpbf_custom_404_text' );
 
 /**
- * Hide search form from 404 page.
- */
-function wpbf_remove_404_search_form() {
-
-	if ( is_404() && 'hide' === get_theme_mod( '404_search_form' ) ) {
-
-		add_filter( 'get_search_form', '__return_false' );
-
-	}
-
-}
-add_action( 'wp', 'wpbf_remove_404_search_form' );
-
-/**
  * Construct search menu item.
  *
  * @param boolean $is_inside_main_menu If we're inside the navigation.

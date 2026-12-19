@@ -408,15 +408,6 @@ wpbf_customizer_field()
 		'show' => __( 'Show', 'page-builder-framework' ),
 		'hide' => __( 'Hide', 'page-builder-framework' ),
 	) )
-	->partialRefresh( [
-		'404searchform' => array(
-			'container_inclusive' => true,
-			'selector'            => '.wpbf-404-content #searchform',
-			'render_callback'     => function () {
-				return get_search_form();
-			},
-		),
-	] )
 	->addToSection( 'wpbf_404_options' );
 
 /* Fields - Breadcrumb Settings */

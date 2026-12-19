@@ -30,7 +30,11 @@ defined( 'ABSPATH' ) || die( "Can't access directly" );
 
 					<?php echo '<p>' . wp_kses_post( apply_filters( 'wpbf_404_text', __( "Oops! We're sorry, this page couldn't be found!", 'page-builder-framework' ) ) ) . '</p>'; ?>
 
-					<?php get_search_form(); ?>
+					<?php
+					if ( 'hide' !== get_theme_mod( '404_search_form' ) ) {
+						get_search_form();
+					}
+					?>
 
 				</div>
 
