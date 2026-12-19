@@ -181,10 +181,9 @@ The sizes are CSS variables now (step 4 of the CSS foundation). Open:
 
 Area by area, like the Customizer rebuild: what's there, what's wrong, fix in small steps.
 
-- Templates, batch by batch (read, test, short list, decide one by one):
-  - Done: header, footer, pre-header, page, post, archive, search, 404, sidebar, search form.
-  - **Next: go through the findings for blog and post layouts** (read and tested December 19, 2026; all old, nothing
-    changed yet):
+- Templates: all read and tested (December 19, 2026). Left: go through the findings one by one with the user.
+  - Done and decided: header, footer, pre-header, page, post, archive, search, 404, sidebar, search form.
+  - **Findings, blog and post layouts** (all old, nothing changed yet):
     - A post split into pages shows "Pages: 1 2 3" under its excerpt in blog lists (`wp_link_pages()` runs there too).
     - Password-protected posts show their featured image in lists and on the post itself, before the password.
     - "Read more" and the hidden title after it have no space between them ("Read moreA post…" for screen readers).
@@ -192,7 +191,27 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
     - Blog lists load larger pictures than needed at 1400px (1536px wide, shown at 765px), and none of them lazy *(check
       first; phones not measured reliably)*.
     - With the functions: the three blog layouts are nearly the same file, and so are the category and tag parts.
-  - Then: menus and logo; comments.
+  - **Findings, comments** (old):
+    - A comment by a deleted user has no name (and logs a PHP warning): `wpbf_comments()` should use the name saved with
+      the comment.
+    - Comment dates are fixed to "December 05, 2026" (`F d, Y`, with the zero, also in German); posts use the site's date
+      format (the user decides).
+  - **Findings, logo and menus** (old):
+    - A mobile logo that isn't in the media library (a CDN, an outside address) prints an empty width and height and two
+      PHP warnings; the same code serves the desktop logo through the `wpbf_logo` filter.
+    - Only a main menu assigned, none for phones: visitors on phones open an empty menu (admins see "Add Menu"). Could
+      fall back to the main menu (the user decides).
+    - Premium's mega menu: a menu item without saved classes (made by an import or code) would be a fatal error
+      (`in_array()` on an empty text in `mega_menu_styles()`); it also prints an empty `<style>` for every menu without
+      a custom width *(check first, from the code)*.
+    - Premium's Related Posts with other post types typed in: only those sharing the post's categories show, so e.g.
+      products never do *(check first, from the code)*.
+    - With accessibility: the close icons of the off-canvas and full-screen menus aren't buttons (no keyboard); the
+      vertical menu's `nav` has no name; the centered menu's logo is a list item outside the list (a script moves it); the
+      header search form sits inside a link; Related Posts' picture links have no name without an image description.
+    - With the functions: the two logo files are nearly the same, so are the three menu fallbacks ("Add Menu") and the
+      two off-canvas files; unused `$menu_position` in `wpbf_mobile_nav_menu()`; "Background" is only removed from an
+      English admin menu (`wpbf_remove_background_link()`).
 - The functions behind them, after the templates (added December 19, 2026), function by function: duplicated rules (the
   closing half of `wpbf_inner_content()` had its own copy that drifted apart), filters that never run, dead code.
   Theme: `inc/helpers.php`, `theme-mods.php`, `misc.php`, `body-classes.php`, `gravatar.php`, `class-vars.php`, `init.php`;
