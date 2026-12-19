@@ -205,7 +205,6 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
   type December 19, 2026; moved to the front by the user). Findings, all old (also in 2.12.3), to go through one by one:
   - SEOPress Pro with its breadcrumbs off but still loaded: would the theme show none, as with Rank Math before? *(check
     first, needs SEOPress Pro; the free version has none)*.
-  - Structured data: the last item has an `item` without an address, Google wants an address or none *(check first)*.
   - With accessibility: the separator is text between the list items (read out, invalid HTML), no `aria-current` on the
     last item.
   - Clean-up: the long `switch` in `wpbf_do_breadcrumbs()`, the old `_usort_terms_by_ID` branch, `__toString()` that

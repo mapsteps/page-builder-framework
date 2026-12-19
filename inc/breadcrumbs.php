@@ -352,10 +352,10 @@ class WPBF_Breadcrumbs {
 				// Wrap the item text with appropriate itemprop.
 				$item = ! empty( $matches ) ? sprintf( '%s<span itemprop="name">%s</span>%s', $matches[1], $matches[2], $matches[3] ) : sprintf( '<span itemprop="name">%s</span>', $item );
 
-				// Wrap the item with its itemprop.
-				$item = ! empty( $matches )
-					? preg_replace( '/(<a.*?)([\'"])>/i', '$1$2 itemprop=$2item$2>', $item )
-					: sprintf( '<span itemprop="item">%s</span>', $item );
+				// Add the itemprop to the link. An item without a link (the last one) only has a name.
+				if ( ! empty( $matches ) ) {
+					$item = preg_replace( '/(<a.*?)([\'"])>/i', '$1$2 itemprop=$2item$2>', $item );
+				}
 
 				// Add list item classes.
 				$item_class = 'wpbf-breadcrumb';

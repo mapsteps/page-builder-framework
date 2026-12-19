@@ -96,6 +96,8 @@ How to use it:
 - **Breadcrumbs with Rank Math** (theme, and Premium's `[wpbf-breadcrumbs]`): if Rank Math's own breadcrumbs are switched
   off, the theme's show; before, there were none at all. Sites with the theme's Breadcrumbs setting on and Rank Math's
   off get breadcrumbs after updating: switch the setting off if you don't want them.
+- **Breadcrumbs, markup**: the last item (the page you're on) no longer has the extra `<span itemprop="item">` around its
+  name, as in Google's example. It looks the same.
 - **The theme's search form keeps the searched word** on search results pages (widgets, page content); it was
   empty again before. Elsewhere it stays empty, and the header's search still opens empty.
 - **Archive titles on translated sites** (theme and Premium) are now WordPress's own, in the site's language. With "Hide
