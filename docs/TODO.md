@@ -188,6 +188,9 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
   `breadcrumbs.php` (1,400 lines); page options and quick edit (`options.php`, `quick-edit.php`); `theme-settings.php`.
   Premium: `inc/helpers.php`, `class-custom-sections.php`, `archive-layouts.php`, `post-layouts.php`, `theme-mods.php`,
   `related-posts.php`, `shortcodes.php`, `body-classes.php`, `init.php`.
+- **Breadcrumbs, last of these** (the user's order, December 19, 2026), starting with a crash: page 2 of a day archive
+  is a fatal error with the theme's own breadcrumbs on (`breadcrumbs.php`, `add_day_archive_items()`: a misplaced
+  bracket leaves `sprintf()` one argument short). Old (also in 2.12.3); fix it before the next release.
 - Integrations: all done, one by one (the user's decision, December 18, 2026: keep them, clean up each): Elementor (the
   free plugin, 4.4.3; not tested: its version 4 elements, Adobe Fonts in its picker), Divi (Divi Builder 4.27.9; not
   tested: Divi 5, editing in its visual builder), Header Footer Elementor (2.9.9), Premium's Customizer import/export,
