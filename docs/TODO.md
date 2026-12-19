@@ -203,8 +203,6 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
   location and the fallback differ); the output stays the same.
 - **Breadcrumbs** (`inc/breadcrumbs.php`, adapted from the Breadcrumb Trail script, 2017; read and tested on every page
   type December 19, 2026; moved to the front by the user). Findings, all old (also in 2.12.3), to go through one by one:
-  - Crash: page 2 of a day archive is a fatal error (`add_day_archive_items()`: a misplaced bracket leaves `sprintf()` one
-    argument short). Fix before the next release.
   - Page 2 of a week archive (`?w=48`): the "Week 48" item is empty (`get_archives_link()` markup inside `esc_url()`).
   - The theme doesn't load the file when the Breadcrumb Trail plugin is active (`inc/init.php`), so Premium's
     `[wpbf-breadcrumbs]` shortcode is a fatal error there (class `WPBF_Breadcrumbs` missing) *(from the code)*.
