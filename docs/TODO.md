@@ -203,9 +203,8 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
   location and the fallback differ); the output stays the same.
 - **Breadcrumbs** (`inc/breadcrumbs.php`, adapted from the Breadcrumb Trail script, 2017; read and tested on every page
   type December 19, 2026; moved to the front by the user). Findings, all old (also in 2.12.3), to go through one by one:
-  - Shop pages show two trails with an SEO plugin's breadcrumbs on (tested with Yoast): WooCommerce's and the plugin's;
-    the stop for WooCommerce pages comes after the SEO plugins (the user decides).
-  - Rank Math active with its breadcrumbs off: the theme shows none at all, though its setting is on *(check first)*.
+  - SEOPress Pro with its breadcrumbs off but still loaded: would the theme show none, as with Rank Math before? *(check
+    first, needs SEOPress Pro; the free version has none)*.
   - Structured data: the last item has an `item` without an address, Google wants an address or none *(check first)*.
   - With accessibility: the separator is text between the list items (read out, invalid HTML), no `aria-current` on the
     last item.
@@ -280,6 +279,8 @@ Rules decided for good (Accent Color, Premium switched off) are in `PLAYBOOK.md`
 - The pre-header's "Text" shows the column's menu too, if one is assigned: intentional.
 - No mobile menu assigned: phones show an empty menu, not the main menu (the user's decision, December 19, 2026).
 - Password-protected posts keep showing their featured image (the user's decision, December 19, 2026).
+- Shop pages with an SEO plugin's breadcrumbs show WooCommerce's too: the theme's "Hide Breadcrumbs" (WooCommerce
+  settings) removes those (the user's decision, December 19, 2026).
 - A sidebar without widgets keeps its column (the user's decision, December 19, 2026): "None" in the Customizer gives the
   space to the content, and hooks, Custom Sections or Elementor Pro can fill the sidebar without any widget.
 - Switching off the header or footer on a single page hides only the theme's own, not one made in Elementor Pro (the

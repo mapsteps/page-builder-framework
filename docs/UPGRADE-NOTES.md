@@ -93,6 +93,9 @@ How to use it:
   out when the plugin was active: the Breadcrumbs setting did nothing and Premium's `[wpbf-breadcrumbs]` shortcode
   stopped the page with a fatal error. If the setting is on, the theme's breadcrumbs now show, possibly next to the
   plugin's own: switch one of them off.
+- **Breadcrumbs with Rank Math** (theme, and Premium's `[wpbf-breadcrumbs]`): if Rank Math's own breadcrumbs are switched
+  off, the theme's show; before, there were none at all. Sites with the theme's Breadcrumbs setting on and Rank Math's
+  off get breadcrumbs after updating: switch the setting off if you don't want them.
 - **The theme's search form keeps the searched word** on search results pages (widgets, page content); it was
   empty again before. Elsewhere it stays empty, and the header's search still opens empty.
 - **Archive titles on translated sites** (theme and Premium) are now WordPress's own, in the site's language. With "Hide

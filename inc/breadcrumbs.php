@@ -114,8 +114,8 @@ function wpbf_do_breadcrumbs( $args = array() ) {
 
 	}
 
-	// Use Rank Math SEO Breadcrumbs if enabled.
-	if ( function_exists( 'rank_math_the_breadcrumbs' ) ) {
+	// Use Rank Math SEO Breadcrumbs if enabled (its class returns false when they're switched off).
+	if ( function_exists( 'rank_math_the_breadcrumbs' ) && RankMath\Frontend\Breadcrumbs::get() ) {
 		return wpbf_seo_breadcrumbs( 'rank_math_the_breadcrumbs' );
 	}
 
