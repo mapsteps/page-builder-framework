@@ -1002,10 +1002,12 @@ class WPBF_Breadcrumbs {
 
 		// Add the week item.
 		if ( is_paged() ) {
-			$this->items[] = esc_url( get_archives_link( add_query_arg( array(
+			$week_link = add_query_arg( array(
 				'm' => get_the_time( 'Y' ),
 				'w' => get_the_time( 'W' ),
-			), home_url() ), $week, false ) );
+			), home_url( '/' ) );
+
+			$this->items[] = sprintf( '<a href="%s">%s</a>', esc_url( $week_link ), $week );
 
 		} elseif ( true === $this->args['show_title'] ) {
 			$this->items[] = $week;
