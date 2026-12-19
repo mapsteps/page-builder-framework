@@ -70,6 +70,7 @@ How to use it:
   (was 25px), so text sits 5px closer to it. It now fits the page's 20px side space: the grid no longer sticks out
   5px past the screen edge on screens narrower than about 1210px (the page could be swiped sideways). A gap size class
   now changes it too (`wpbf-grid-divider wpbf-grid-large`: 35px; before, the divider ignored them).
+- **Pages in search results** no longer show author and date; posts still do.
 
 ### Works differently
 

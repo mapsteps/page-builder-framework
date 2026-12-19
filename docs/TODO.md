@@ -184,7 +184,6 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
 - Templates: all read and tested (December 19, 2026). Left: go through the findings one by one with the user.
   - Done and decided: header, footer, pre-header, page, post, archive, search, 404, sidebar, search form.
   - **Findings, blog and post layouts** (all old, nothing changed yet):
-    - Pages in search results show author and date like posts (the user decides).
     - Blog lists load larger pictures than needed at 1400px (1536px wide, shown at 765px), and none of them lazy *(check
       first; phones not measured reliably)*.
     - With the functions: the three blog layouts are nearly the same file, and so are the category and tag parts.
