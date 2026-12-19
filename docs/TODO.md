@@ -97,9 +97,9 @@ old themes stays out of it. Order:
     a PHP warning from EDD Stripe on the EDD checkout (EDD's own).
 - **Phone menu "Default"** ("Menu" button): no search icon and no Woo/EDD cart icon (only the hamburger and off-canvas
   templates run `wpbf_before_mobile_toggle`). Seen with `?pbf=menus+mobile-default+search-icon`.
-- **Premium shortcodes** `[wpbf-breadcrumbs]`, `[wpbf-woo-menu-item]`, `[wpbf-edd-menu-item]` print at the top of
-  the content instead of where they're placed (they echo instead of returning). Seen on "Test pages › Premium
-  shortcodes". *(Check first: how in Premium 2.11.)*
+- **Premium shortcodes** `[wpbf-edd-menu-item]`, and `[wpbf-breadcrumbs]` with an SEO plugin's breadcrumbs on, print at
+  the top of the content instead of where they're placed (they print instead of returning; old). With SEOPress,
+  `[wpbf-breadcrumbs]` also shows both its own and the theme's. `[wpbf-woo-menu-item]` is fixed.
 - **Checkout "Layout: Side by Side"** only reaches the classic checkout; the block checkout ignores it (and the notice
   colors don't reach the block cart/checkout).
 - **WooCommerce endpoint titles** ("Lost password", "Order received") show the parent page's title (`wpbf_title()`
