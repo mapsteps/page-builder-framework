@@ -198,9 +198,6 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
   `related-posts.php`, `shortcodes.php`, `body-classes.php`, `init.php`.
   - **`inc/helpers.php`** (read and tested December 19, 2026; 45 functions, 1,673 lines, about 370 of them icons; nothing
     changed yet). Findings, all old:
-    - `wpbf_inner_content()` and its closing half ask for "the current post" (`get_the_ID()`). Content that leaves another
-      post behind (a loop without `wp_reset_postdata()`) makes them disagree: a missing or extra `</div>`. Use
-      `get_queried_object_id()`.
     - Author archives don't run `wpbf_before_page_title` / `wpbf_after_page_title`, so content hooked there is missing (the
       user decides).
     - The page options (hide header, footer, title, layout) of the page set as blog page do nothing (the user decides).
@@ -287,6 +284,8 @@ Rules decided for good (Accent Color, Premium switched off) are in `PLAYBOOK.md`
 - Password-protected posts keep showing their featured image (the user's decision, December 19, 2026).
 - Shop pages with an SEO plugin's breadcrumbs show WooCommerce's too: the theme's "Hide Breadcrumbs" (WooCommerce
   settings) removes those (the user's decision, December 19, 2026).
+- `wpbf_inner_content()` keeps asking for "the current post" (`get_the_ID()`): content that leaves another post behind can
+  break the wrapper's closing tag, but that's the snippet's mistake (the user's decision, December 19, 2026).
 - A sidebar without widgets keeps its column (the user's decision, December 19, 2026): "None" in the Customizer gives the
   space to the content, and hooks, Custom Sections or Elementor Pro can fill the sidebar without any widget.
 - Switching off the header or footer on a single page hides only the theme's own, not one made in Elementor Pro (the
