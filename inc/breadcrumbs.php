@@ -659,7 +659,7 @@ class WPBF_Breadcrumbs {
 		$post    = get_post( $post_id );
 
 		// If the post has parents, add them to the trail.
-		if ( 0 < $post->post_parent ) {
+		if ( $post->post_parent && get_post( $post->post_parent ) ) {
 			$this->add_post_parents( $post->post_parent );
 		}
 
@@ -688,8 +688,8 @@ class WPBF_Breadcrumbs {
 		$post    = get_queried_object();
 		$post_id = get_queried_object_id();
 
-		// If the post has a parent, follow the parent trail.
-		if ( 0 < $post->post_parent ) {
+		// If the post has a parent (that still exists), follow the parent trail.
+		if ( $post->post_parent && get_post( $post->post_parent ) ) {
 			$this->add_post_parents( $post->post_parent );
 		} else {
 			// If the post doesn't have a parent, get its hierarchy based off the post type.
@@ -1141,8 +1141,8 @@ class WPBF_Breadcrumbs {
 			// Add the formatted post link to the array of parents.
 			$parents[] = sprintf( '<a href="%s">%s</a>', esc_url( get_permalink( $post_id ) ), get_the_title( $post_id ) );
 
-			// If there's no longer a post parent, break out of the loop.
-			if ( 0 >= $post->post_parent ) {
+			// If there's no longer a post parent (or it no longer exists), break out of the loop.
+			if ( ! $post->post_parent || ! get_post( $post->post_parent ) ) {
 				break;
 			}
 
@@ -1234,7 +1234,7 @@ class WPBF_Breadcrumbs {
 
 		foreach ( $post_types as $type ) {
 
-			if ( $slug === $type->has_archive || ( true === $type->has_archive && $slug === $type->rewrite['slug'] ) ) {
+			if ( $slug === $type->has_archive || ( true === $type->has_archive && $type->rewrite && $slug === $type->rewrite['slug'] ) ) {
 				$return[] = $type;
 			}
 		}
