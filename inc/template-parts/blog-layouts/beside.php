@@ -54,18 +54,16 @@ $show_featured = has_post_thumbnail() && is_array( $template_parts_header ) && i
 				<?php
 				if ( ! empty( $template_parts_content ) && is_array( $template_parts_content ) ) {
 					if ( in_array( 'post', $template_parts_content, true ) ) {
-							the_content();
+						the_content();
+
+						wp_link_pages( array(
+							'before' => '<div class="page-links">' . __( 'Pages:', 'page-builder-framework' ),
+							'after'  => '</div>',
+						) );
 					} elseif ( in_array( 'excerpt', $template_parts_content, true ) ) {
-							the_excerpt();
+						the_excerpt();
 					}
 				}
-				?>
-
-				<?php
-				wp_link_pages( array(
-					'before' => '<div class="page-links">' . __( 'Pages:', 'page-builder-framework' ),
-					'after'  => '</div>',
-				) );
 				?>
 
 			</div>

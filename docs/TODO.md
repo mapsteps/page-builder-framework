@@ -184,7 +184,6 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
 - Templates: all read and tested (December 19, 2026). Left: go through the findings one by one with the user.
   - Done and decided: header, footer, pre-header, page, post, archive, search, 404, sidebar, search form.
   - **Findings, blog and post layouts** (all old, nothing changed yet):
-    - A post split into pages shows "Pages: 1 2 3" under its excerpt in blog lists (`wp_link_pages()` runs there too).
     - Password-protected posts show their featured image in lists and on the post itself, before the password.
     - "Read more" and the hidden title after it have no space between them ("Read moreA post…" for screen readers).
     - Pages in search results show author and date like posts (the user decides).

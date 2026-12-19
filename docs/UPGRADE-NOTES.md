@@ -73,6 +73,8 @@ How to use it:
 
 ### Works differently
 
+- **Posts split into pages, in blog lists**: "Pages: 1 2 3" only shows below full posts now, no longer below excerpts
+  (or in lists without text). The post itself keeps it.
 - **The theme's search form keeps the searched word** on search results pages (widgets, page content); it was
   empty again before. Elsewhere it stays empty, and the header's search still opens empty.
 - **Archive titles on translated sites** (theme and Premium) are now WordPress's own, in the site's language. With "Hide
