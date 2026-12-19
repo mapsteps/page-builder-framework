@@ -198,7 +198,6 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
   `related-posts.php`, `shortcodes.php`, `body-classes.php`, `init.php`.
   - **`inc/helpers.php`** (read and tested December 19, 2026; 45 functions, 1,673 lines, about 370 of them icons; nothing
     changed yet). Findings, all old:
-    - The page options (hide header, footer, title, layout) of the page set as blog page do nothing (the user decides).
     - YouTube and Vimeo embeds are always 16:9; vertical videos (Shorts) sit small between black bars (the user decides).
     - Clean-up: Premium has its own copy of `wpbf_svg()` (all 49 icons), `wpbf_svg_enabled()` and
       `wpbf_has_responsive_breakpoints()`, and Premium's copy wins ("document" already differs); check whether Premium
@@ -284,6 +283,8 @@ Rules decided for good (Accent Color, Premium switched off) are in `PLAYBOOK.md`
   settings) removes those (the user's decision, December 19, 2026).
 - `wpbf_inner_content()` keeps asking for "the current post" (`get_the_ID()`): content that leaves another post behind can
   break the wrapper's closing tag, but that's the snippet's mistake (the user's decision, December 19, 2026).
+- "Template Settings" and "Sidebar" do nothing on the blog page and the WooCommerce shop page (both are lists and follow
+  the Customizer). The boxes stay visible there; not worth hiding them (the user's decision, December 19, 2026).
 - A sidebar without widgets keeps its column (the user's decision, December 19, 2026): "None" in the Customizer gives the
   space to the content, and hooks, Custom Sections or Elementor Pro can fill the sidebar without any widget.
 - Switching off the header or footer on a single page hides only the theme's own, not one made in Elementor Pro (the
