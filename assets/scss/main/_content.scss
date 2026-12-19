@@ -103,6 +103,15 @@ body {
 	}
 }
 
+// Vertical videos (e.g. YouTube Shorts)
+.wpbf-responsive-embed-vertical {
+	aspect-ratio: 9 / 16;
+	height: auto;
+	margin-inline: auto;
+	max-width: 360px;
+	padding-bottom: 0;
+}
+
 /* Archives */
 
 // Sticky post

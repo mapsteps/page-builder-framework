@@ -105,6 +105,10 @@ How to use it:
 - **Author pages** have the hooks `wpbf_before_page_title` and `wpbf_after_page_title` now, around the author box, like all
   other archives. Content hooked there (custom code, Custom Sections on all archives or the entire site) now shows on
   author pages too. To keep a Custom Section off them: its "Exclude" setting, "Author Archive".
+- **Vertical videos** (e.g. YouTube Shorts) pasted into the content get a tall box, 360 pixels wide and centered (full width
+  on phones), instead of sitting small between black bars in the wide one. Existing pages with such videos get taller. It
+  follows the size the provider sends: `youtube.com/shorts/…` links are vertical, `youtu.be/…` links of the same video
+  aren't. Other videos stay as they are. To change the width: `.wpbf-responsive-embed-vertical { max-width: … }`.
 - **The theme's search form keeps the searched word** on search results pages (widgets, page content); it was
   empty again before. Elsewhere it stays empty, and the header's search still opens empty.
 - **Archive titles on translated sites** (theme and Premium) are now WordPress's own, in the site's language. With "Hide

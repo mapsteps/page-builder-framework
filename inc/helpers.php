@@ -1573,7 +1573,20 @@ function wpbf_responsive_embed( $html, $url, $attr ) { // phpcs:ignore Generic.C
 	$providers = array( 'vimeo.com', 'youtube.com', 'youtu.be', 'wistia.com', 'wistia.net' );
 
 	if ( wpbf_strposa( $url, $providers ) ) {
-		$html = '<div class="wpbf-responsive-embed">' . $html . '</div>';
+
+		$class = 'wpbf-responsive-embed';
+
+		// Taller than wide, e.g. YouTube Shorts.
+		if (
+			preg_match( '/<iframe[^>]*\swidth="(\d+)"/i', $html, $width )
+			&& preg_match( '/<iframe[^>]*\sheight="(\d+)"/i', $html, $height )
+			&& (int) $height[1] > (int) $width[1]
+		) {
+			$class .= ' wpbf-responsive-embed-vertical';
+		}
+
+		$html = '<div class="' . $class . '">' . $html . '</div>';
+
 	}
 
 	return $html;

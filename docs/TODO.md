@@ -198,7 +198,8 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
   `related-posts.php`, `shortcodes.php`, `body-classes.php`, `init.php`.
   - **`inc/helpers.php`** (read and tested December 19, 2026; 45 functions, 1,673 lines, about 370 of them icons; nothing
     changed yet). Findings, all old:
-    - YouTube and Vimeo embeds are always 16:9; vertical videos (Shorts) sit small between black bars (the user decides).
+    - Premium's video shortcode (`[wpbf-responsive-video]`) always uses the wide box, also for vertical videos (embeds
+      pasted into the content have a tall one since December 19, 2026).
     - Clean-up: Premium has its own copy of `wpbf_svg()` (all 49 icons), `wpbf_svg_enabled()` and
       `wpbf_has_responsive_breakpoints()`, and Premium's copy wins ("document" already differs); check whether Premium
       needs them before the theme loads. Reading the page options is repeated in 6 places: one small function. 49 `if`s
