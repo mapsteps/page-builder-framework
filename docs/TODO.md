@@ -257,6 +257,8 @@ Rules decided for good (Accent Color, Premium switched off) are in `PLAYBOOK.md`
 
 - The LifterLMS integration is removed, theme, Premium and test site (the user's decision, December 18, 2026: hardly any
   styling, and nobody ever reported the squeezed dashboard). Don't rebuild it.
+- A sidebar without widgets keeps its column (the user's decision, December 19, 2026): "None" in the Customizer gives the
+  space to the content, and hooks, Custom Sections or Elementor Pro can fill the sidebar without any widget.
 - Switching off the header or footer on a single page hides only the theme's own, not one made in Elementor Pro (the
   user's decision, December 18, 2026): Elementor Pro has display conditions for that.
 - Right-to-left stays supported (not dropped): removing it would make existing right-to-left sites worse, since
