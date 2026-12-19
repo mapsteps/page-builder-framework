@@ -111,6 +111,8 @@ How to use it:
   aren't. Other videos stay as they are. To change the width: `.wpbf-responsive-embed-vertical { max-width: … }`.
 - **The "document" SVG icon** (`wpbf_svg( 'document' )`) shows a document, like in Premium, instead of a calendar. Only for
   sites without Premium that use it in their own code; the theme itself doesn't use it.
+- **Removed the PHP function `wpbf_array_to_js_object()`**: a leftover from building the Notice block in 2021, not used by the
+  theme or Premium. Only custom code calling it would notice (use `wp_json_encode()`).
 - **The theme's search form keeps the searched word** on search results pages (widgets, page content); it was
   empty again before. Elsewhere it stays empty, and the header's search still opens empty.
 - **Archive titles on translated sites** (theme and Premium) are now WordPress's own, in the site's language. With "Hide

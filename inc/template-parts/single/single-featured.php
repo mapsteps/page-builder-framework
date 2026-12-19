@@ -15,8 +15,7 @@ if ( ! has_post_thumbnail() ) {
 	return;
 }
 
-$options         = get_post_meta( get_the_ID(), 'wpbf_options', true );
-$options         = is_array( $options ) ? $options : array();
+$options         = wpbf_get_page_options();
 $remove_featured = in_array( 'remove-featured', $options, true );
 
 // Stop here if featured image has been disabled.

@@ -196,12 +196,12 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
   `breadcrumbs.php` (1,400 lines); page options and quick edit (`options.php`, `quick-edit.php`); `theme-settings.php`.
   Premium: `inc/helpers.php`, `class-custom-sections.php`, `archive-layouts.php`, `post-layouts.php`, `theme-mods.php`,
   `related-posts.php`, `shortcodes.php`, `body-classes.php`, `init.php`.
-  - **`inc/helpers.php`** (read and tested December 19, 2026; 45 functions, 1,673 lines, about 370 of them icons; nothing
-    changed yet). Findings, all old:
+  - **`inc/helpers.php`**: done (December 19, 2026). Left for the Premium files:
     - Premium's video shortcode (`[wpbf-responsive-video]`) always uses the wide box, also for vertical videos (embeds
-      pasted into the content have a tall one since December 19, 2026).
-    - Clean-up: reading the page options is repeated in 6 places: one small function. 49 `if`s for the icons: one list.
-      `wpbf_array_to_js_object()` isn't used anywhere (since at least 2.12.3).
+      pasted into the content have a tall one).
+    - `class-custom-sections.php` reads the page options without checking they're a list: a broken saved value (text
+      instead of a list) stops the page with an error; the theme copes with that (`wpbf_get_page_options()`).
+    - Premium's `wpbf_svg()`: one list of icons like in the theme, instead of 49 `if`s.
 - With the functions: `inc/template-parts/pre-header.php` has the same `wp_nav_menu()` call four times (only the menu
   location and the fallback differ); the output stays the same.
 - **Breadcrumbs: done** (read, tested on every page type, bugs fixed, December 19, 2026). Left for later:

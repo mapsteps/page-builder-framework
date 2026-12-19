@@ -92,8 +92,7 @@ function wpbf_bt_remove_header() {
 		return;
 	}
 
-	$options       = get_post_meta( get_the_ID(), 'wpbf_options', true );
-	$options       = is_array( $options ) ? $options : array();
+	$options       = wpbf_get_page_options();
 	$remove_header = in_array( 'remove-header', $options, true );
 
 	if ( $remove_header ) {
@@ -113,8 +112,7 @@ function wpbf_bt_remove_footer() {
 		return;
 	}
 
-	$options       = get_post_meta( get_the_ID(), 'wpbf_options', true );
-	$options       = is_array( $options ) ? $options : array();
+	$options       = wpbf_get_page_options();
 	$remove_footer = in_array( 'remove-footer', $options, true );
 
 	if ( $remove_footer ) {
