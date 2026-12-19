@@ -492,9 +492,9 @@ wpbf_customizer_field()
 	->partialRefresh( [
 		'breadcrumbs_separator' => array(
 			'container_inclusive' => true,
-			'selector'            => '.wpbf-breadcrumbs',
+			'selector'            => '.wpbf-breadcrumbs-wrapper',
 			'render_callback'     => function () {
-				return wpbf_do_breadcrumbs();
+				return ( new WPBF_Breadcrumbs( array( 'echo' => false ) ) )->trail();
 			},
 		),
 	] )

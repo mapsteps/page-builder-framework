@@ -206,7 +206,6 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
   - Shop pages show two trails with an SEO plugin's breadcrumbs on (tested with Yoast): WooCommerce's and the plugin's;
     the stop for WooCommerce pages comes after the SEO plugins (the user decides).
   - Rank Math active with its breadcrumbs off: the theme shows none at all, though its setting is on *(check first)*.
-  - Changing the separator in the Customizer puts the new trail inside the old one in the preview *(from the code)*.
   - Structured data: the last item has an `item` without an address, Google wants an address or none *(check first)*.
   - With accessibility: the separator is text between the list items (read out, invalid HTML), no `aria-current` on the
     last item.
