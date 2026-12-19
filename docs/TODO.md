@@ -201,9 +201,24 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
   `related-posts.php`, `shortcodes.php`, `body-classes.php`, `init.php`.
 - With the functions: `inc/template-parts/pre-header.php` has the same `wp_nav_menu()` call four times (only the menu
   location and the fallback differ); the output stays the same.
-- **Breadcrumbs, last of these** (the user's order, December 19, 2026), starting with a crash: page 2 of a day archive
-  is a fatal error with the theme's own breadcrumbs on (`breadcrumbs.php`, `add_day_archive_items()`: a misplaced
-  bracket leaves `sprintf()` one argument short). Old (also in 2.12.3); fix it before the next release.
+- **Breadcrumbs** (`inc/breadcrumbs.php`, adapted from the Breadcrumb Trail script, 2017; read and tested on every page
+  type December 19, 2026; moved to the front by the user). Findings, all old (also in 2.12.3), to go through one by one:
+  - Crash: page 2 of a day archive is a fatal error (`add_day_archive_items()`: a misplaced bracket leaves `sprintf()` one
+    argument short). Fix before the next release.
+  - Page 2 of a week archive (`?w=48`): the "Week 48" item is empty (`get_archives_link()` markup inside `esc_url()`).
+  - The theme doesn't load the file when the Breadcrumb Trail plugin is active (`inc/init.php`), so Premium's
+    `[wpbf-breadcrumbs]` shortcode is a fatal error there (class `WPBF_Breadcrumbs` missing) *(from the code)*.
+  - Shop pages show two trails with an SEO plugin's breadcrumbs on (tested with Yoast): WooCommerce's and the plugin's;
+    the stop for WooCommerce pages comes after the SEO plugins (the user decides).
+  - Rank Math active with its breadcrumbs off: the theme shows none at all, though its setting is on *(check first)*.
+  - PHP warnings: category and tag archives on a site with a post type that has an archive but no permalinks
+    (`get_post_types_by_slug()`); a page whose parent no longer exists (`add_post_parents()`).
+  - Changing the separator in the Customizer puts the new trail inside the old one in the preview *(from the code)*.
+  - Structured data: the last item has an `item` without an address, Google wants an address or none *(check first)*.
+  - With accessibility: the separator is text between the list items (read out, invalid HTML), no `aria-current` on the
+    last item.
+  - Clean-up: the long `switch` in `wpbf_do_breadcrumbs()`, the old `_usort_terms_by_ID` branch, `__toString()` that
+    prints instead of returning. The rest of the script stays as it is.
 - Integrations: all done, one by one (the user's decision, December 18, 2026: keep them, clean up each): Elementor (the
   free plugin, 4.4.3; not tested: its version 4 elements, Adobe Fonts in its picker), Divi (Divi Builder 4.27.9; not
   tested: Divi 5, editing in its visual builder), Header Footer Elementor (2.9.9), Premium's Customizer import/export,
