@@ -196,6 +196,19 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
   `breadcrumbs.php` (1,400 lines); page options and quick edit (`options.php`, `quick-edit.php`); `theme-settings.php`.
   Premium: `inc/helpers.php`, `class-custom-sections.php`, `archive-layouts.php`, `post-layouts.php`, `theme-mods.php`,
   `related-posts.php`, `shortcodes.php`, `body-classes.php`, `init.php`.
+  - **`inc/helpers.php`** (read and tested December 19, 2026; 45 functions, 1,673 lines, about 370 of them icons; nothing
+    changed yet). Findings, all old:
+    - `wpbf_inner_content()` and its closing half ask for "the current post" (`get_the_ID()`). Content that leaves another
+      post behind (a loop without `wp_reset_postdata()`) makes them disagree: a missing or extra `</div>`. Use
+      `get_queried_object_id()`.
+    - Author archives don't run `wpbf_before_page_title` / `wpbf_after_page_title`, so content hooked there is missing (the
+      user decides).
+    - The page options (hide header, footer, title, layout) of the page set as blog page do nothing (the user decides).
+    - YouTube and Vimeo embeds are always 16:9; vertical videos (Shorts) sit small between black bars (the user decides).
+    - Clean-up: Premium has its own copy of `wpbf_svg()` (all 49 icons), `wpbf_svg_enabled()` and
+      `wpbf_has_responsive_breakpoints()`, and Premium's copy wins ("document" already differs); check whether Premium
+      needs them before the theme loads. Reading the page options is repeated in 6 places: one small function. 49 `if`s
+      for the icons: one list. `wpbf_array_to_js_object()` isn't used anywhere (since at least 2.12.3).
 - With the functions: `inc/template-parts/pre-header.php` has the same `wp_nav_menu()` call four times (only the menu
   location and the fallback differ); the output stays the same.
 - **Breadcrumbs: done** (read, tested on every page type, bugs fixed, December 19, 2026). Left for later:
