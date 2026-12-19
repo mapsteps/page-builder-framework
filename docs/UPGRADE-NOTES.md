@@ -98,8 +98,8 @@ How to use it:
   off get breadcrumbs after updating: switch the setting off if you don't want them.
 - **Breadcrumbs, markup**: the last item (the page you're on) no longer has the extra `<span itemprop="item">` around its
   name, as in Google's example. It looks the same.
-- **Premium, `[wpbf-woo-menu-item]`** (the cart icon) shows where it's placed in the content; before, it was always at the
-  top of it.
+- **Premium, `[wpbf-woo-menu-item]` and `[wpbf-edd-menu-item]`** (the cart icons) show where they're placed in the content;
+  before, they were always at the top of it.
 - **The theme's search form keeps the searched word** on search results pages (widgets, page content); it was
   empty again before. Elsewhere it stays empty, and the header's search still opens empty.
 - **Archive titles on translated sites** (theme and Premium) are now WordPress's own, in the site's language. With "Hide
