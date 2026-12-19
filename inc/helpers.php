@@ -907,64 +907,33 @@ function wpbf_archive_header() {
 /**
  * Archive headline.
  *
- * @param string $title The archive headline.
+ * Author archives have their own header, see wpbf_archive_header().
  *
- * @return string The updated archive headline.
+ * @param string $title The archive headline.
+ * @param string $original_title The archive headline without prefix.
+ *
+ * @return string|false The updated archive headline.
  */
-function wpbf_archive_title( $title ) {
+function wpbf_archive_title( $title, $original_title = '' ) {
+
+	if ( ! is_archive() || is_author() ) {
+		return $title;
+	}
 
 	$archive_headline = get_theme_mod( 'archive_headline' );
 
-	if ( is_category() ) {
+	if ( 'hide' === $archive_headline ) {
+		return false;
+	}
 
-		if ( 'hide_prefix' === $archive_headline ) {
-			$title = single_cat_title( '', false );
-		} elseif ( 'hide' === $archive_headline ) {
-			$title = false;
-		}
-	} elseif ( is_tag() ) {
-
-		if ( 'hide_prefix' === $archive_headline ) {
-			$title = single_tag_title( '', false );
-		} elseif ( 'hide' === $archive_headline ) {
-			$title = false;
-		}
-	} elseif ( is_date() ) {
-
-		$date = get_the_date( 'F Y' );
-		if ( is_year() ) {
-			$date = get_the_date( 'Y' );
-		}
-
-		if ( is_day() ) {
-			$date = get_the_date( 'F j, Y' );
-		}
-
-		if ( 'hide_prefix' === $archive_headline ) {
-			$title = $date;
-		} elseif ( 'hide' === $archive_headline ) {
-			$title = false;
-		}
-	} elseif ( is_post_type_archive() ) {
-
-		if ( 'hide_prefix' === $archive_headline ) {
-			$title = post_type_archive_title( '', false );
-		} elseif ( 'hide' === $archive_headline ) {
-			$title = false;
-		}
-	} elseif ( is_tax() ) {
-
-		if ( 'hide_prefix' === $archive_headline ) {
-			$title = single_term_title( '', false );
-		} elseif ( 'hide' === $archive_headline ) {
-			$title = false;
-		}
+	if ( 'hide_prefix' === $archive_headline && $original_title ) {
+		return $original_title;
 	}
 
 	return $title;
 
 }
-add_filter( 'get_the_archive_title', 'wpbf_archive_title', 10 );
+add_filter( 'get_the_archive_title', 'wpbf_archive_title', 10, 2 );
 
 /**
  * Post links.

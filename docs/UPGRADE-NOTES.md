@@ -66,6 +66,11 @@ How to use it:
 
 ### Works differently
 
+- **Archive titles on translated sites** (theme and Premium) are now WordPress's own, in the site's language. With "Hide
+  Prefix", day archives had the English order ("November 29, 2026", now "29. November 2026" in German). With a Premium
+  layout for the archive type, the prefix was English too ("Category:", "Day:", now "Kategorie:", "Tag:"), and the title
+  after it sits in a `<span>`, as without Premium's layout. English sites read the same, except post format archives
+  with "Hide Prefix": "Asides" instead of "Aside", as WordPress names them.
 - **Pages without the theme's content wrapper** no longer print one `</div>` too many, which put the footer outside the
   page's container. Two cases: "Custom Width" chosen without a width while Premium sets the post type to full width, and
   a wrapper removed with the `wpbf_inner_content` filter (Beaver Builder's template preview, child themes). Custom code
