@@ -194,8 +194,6 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
     - Comment dates are fixed to "December 05, 2026" (`F d, Y`, with the zero, also in German); posts use the site's date
       format (the user decides).
   - **Findings, logo and menus** (old):
-    - A mobile logo that isn't in the media library (a CDN, an outside address) prints an empty width and height and two
-      PHP warnings; the same code serves the desktop logo through the `wpbf_logo` filter.
     - Premium's mega menu: a menu item without saved classes (made by an import or code) would be a fatal error
       (`in_array()` on an empty text in `mega_menu_styles()`); it also prints an empty `<style>` for every menu without
       a custom width *(check first, from the code)*.

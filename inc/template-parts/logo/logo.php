@@ -32,9 +32,8 @@ if ( has_custom_logo() ) {
 
 	}
 
-	$custom_logo_width  = $custom_logo_data[1];
-	$custom_logo_height = $custom_logo_data[2];
-	$dimensions         = 'svg' === $custom_logo_type['ext'] ? '' : ' width="' . esc_attr( $custom_logo_width ) . '" height="' . esc_attr( $custom_logo_height ) . '"';
+	// No size for SVGs and for logos that aren't in the media library.
+	$dimensions = $custom_logo_data && 'svg' !== $custom_logo_type['ext'] ? ' width="' . esc_attr( $custom_logo_data[1] ) . '" height="' . esc_attr( $custom_logo_data[2] ) . '"' : '';
 
 	echo '<div class="wpbf-logo"' . wpbf_logo_attributes() . ' itemscope="itemscope" itemtype="https://schema.org/Organization">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attribute string from the wpbf_logo_attributes filter, printed as is.
 	do_action( 'wpbf_before_logo' );
