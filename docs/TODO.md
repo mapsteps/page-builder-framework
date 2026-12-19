@@ -188,6 +188,8 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
   `breadcrumbs.php` (1,400 lines); page options and quick edit (`options.php`, `quick-edit.php`); `theme-settings.php`.
   Premium: `inc/helpers.php`, `class-custom-sections.php`, `archive-layouts.php`, `post-layouts.php`, `theme-mods.php`,
   `related-posts.php`, `shortcodes.php`, `body-classes.php`, `init.php`.
+- With the functions: `inc/template-parts/pre-header.php` has the same `wp_nav_menu()` call four times (only the menu
+  location and the fallback differ); the output stays the same.
 - **Breadcrumbs, last of these** (the user's order, December 19, 2026), starting with a crash: page 2 of a day archive
   is a fatal error with the theme's own breadcrumbs on (`breadcrumbs.php`, `add_day_archive_items()`: a misplaced
   bracket leaves `sprintf()` one argument short). Old (also in 2.12.3); fix it before the next release.
@@ -257,6 +259,7 @@ Rules decided for good (Accent Color, Premium switched off) are in `PLAYBOOK.md`
 
 - The LifterLMS integration is removed, theme, Premium and test site (the user's decision, December 18, 2026: hardly any
   styling, and nobody ever reported the squeezed dashboard). Don't rebuild it.
+- The pre-header's "Text" shows the column's menu too, if one is assigned: intentional.
 - A sidebar without widgets keeps its column (the user's decision, December 19, 2026): "None" in the Customizer gives the
   space to the content, and hooks, Custom Sections or Elementor Pro can fill the sidebar without any widget.
 - Switching off the header or footer on a single page hides only the theme's own, not one made in Elementor Pro (the
