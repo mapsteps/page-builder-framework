@@ -200,10 +200,8 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
     changed yet). Findings, all old:
     - Premium's video shortcode (`[wpbf-responsive-video]`) always uses the wide box, also for vertical videos (embeds
       pasted into the content have a tall one since December 19, 2026).
-    - Clean-up: Premium has its own copy of `wpbf_svg()` (all 49 icons), `wpbf_svg_enabled()` and
-      `wpbf_has_responsive_breakpoints()`, and Premium's copy wins ("document" already differs); check whether Premium
-      needs them before the theme loads. Reading the page options is repeated in 6 places: one small function. 49 `if`s
-      for the icons: one list. `wpbf_array_to_js_object()` isn't used anywhere (since at least 2.12.3).
+    - Clean-up: reading the page options is repeated in 6 places: one small function. 49 `if`s for the icons: one list.
+      `wpbf_array_to_js_object()` isn't used anywhere (since at least 2.12.3).
 - With the functions: `inc/template-parts/pre-header.php` has the same `wp_nav_menu()` call four times (only the menu
   location and the fallback differ); the output stays the same.
 - **Breadcrumbs: done** (read, tested on every page type, bugs fixed, December 19, 2026). Left for later:
@@ -286,6 +284,8 @@ Rules decided for good (Accent Color, Premium switched off) are in `PLAYBOOK.md`
   break the wrapper's closing tag, but that's the snippet's mistake (the user's decision, December 19, 2026).
 - "Template Settings" and "Sidebar" do nothing on the blog page and the WooCommerce shop page (both are lists and follow
   the Customizer). The boxes stay visible there; not worth hiding them (the user's decision, December 19, 2026).
+- Premium keeps its own copy of `wpbf_svg()`, `wpbf_svg_enabled()` and `wpbf_has_responsive_breakpoints()`: it needs them on
+  every page, also with another theme active. An icon change goes into both (the user's decision, December 19, 2026).
 - A sidebar without widgets keeps its column (the user's decision, December 19, 2026): "None" in the Customizer gives the
   space to the content, and hooks, Custom Sections or Elementor Pro can fill the sidebar without any widget.
 - Switching off the header or footer on a single page hides only the theme's own, not one made in Elementor Pro (the

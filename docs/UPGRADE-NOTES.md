@@ -109,6 +109,8 @@ How to use it:
   on phones), instead of sitting small between black bars in the wide one. Existing pages with such videos get taller. It
   follows the size the provider sends: `youtube.com/shorts/…` links are vertical, `youtu.be/…` links of the same video
   aren't. Other videos stay as they are. To change the width: `.wpbf-responsive-embed-vertical { max-width: … }`.
+- **The "document" SVG icon** (`wpbf_svg( 'document' )`) shows a document, like in Premium, instead of a calendar. Only for
+  sites without Premium that use it in their own code; the theme itself doesn't use it.
 - **The theme's search form keeps the searched word** on search results pages (widgets, page content); it was
   empty again before. Elsewhere it stays empty, and the header's search still opens empty.
 - **Archive titles on translated sites** (theme and Premium) are now WordPress's own, in the site's language. With "Hide
