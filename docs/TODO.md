@@ -184,7 +184,6 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
 - Templates: all read and tested (December 19, 2026). Left: go through the findings one by one with the user.
   - Done and decided: header, footer, pre-header, page, post, archive, search, 404, sidebar, search form.
   - **Findings, blog and post layouts** (all old, nothing changed yet):
-    - Password-protected posts show their featured image in lists and on the post itself, before the password.
     - Pages in search results show author and date like posts (the user decides).
     - Blog lists load larger pictures than needed at 1400px (1536px wide, shown at 765px), and none of them lazy *(check
       first; phones not measured reliably)*.
@@ -278,6 +277,7 @@ Rules decided for good (Accent Color, Premium switched off) are in `PLAYBOOK.md`
   styling, and nobody ever reported the squeezed dashboard). Don't rebuild it.
 - The pre-header's "Text" shows the column's menu too, if one is assigned: intentional.
 - No mobile menu assigned: phones show an empty menu, not the main menu (the user's decision, December 19, 2026).
+- Password-protected posts keep showing their featured image (the user's decision, December 19, 2026).
 - A sidebar without widgets keeps its column (the user's decision, December 19, 2026): "None" in the Customizer gives the
   space to the content, and hooks, Custom Sections or Elementor Pro can fill the sidebar without any widget.
 - Switching off the header or footer on a single page hides only the theme's own, not one made in Elementor Pro (the
