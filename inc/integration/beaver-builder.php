@@ -25,7 +25,6 @@ function wpbf_bb_inner_content_wrapper( $wrapper ) {
 
 }
 add_filter( 'wpbf_inner_content', 'wpbf_bb_inner_content_wrapper' );
-add_filter( 'wpbf_inner_content_close', 'wpbf_bb_inner_content_wrapper' );
 
 /**
  * Remove title from fl-builder-template CPT.

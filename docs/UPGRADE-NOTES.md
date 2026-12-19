@@ -66,6 +66,10 @@ How to use it:
 
 ### Works differently
 
+- **Pages without the theme's content wrapper** no longer print one `</div>` too many, which put the footer outside the
+  page's container. Two cases: "Custom Width" chosen without a width while Premium sets the post type to full width, and
+  a wrapper removed with the `wpbf_inner_content` filter (Beaver Builder's template preview, child themes). Custom code
+  that added an opening tag to make up for it should remove it.
 - **404 page, Search Form on "Hide"** (Customizer, 404 Page): hides only the form in the page's content. Before, every
   theme search form on that page was gone, so the header's search icon opened an empty box. Child themes with their own
   copy of `inc/template-parts/404.php`: the form there shows again, since the template now checks the setting itself;

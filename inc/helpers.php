@@ -629,35 +629,10 @@ function wpbf_inner_content( $echo = true ) { // phpcs:ignore Universal.NamingCo
  */
 function wpbf_inner_content_close() {
 
-	if ( is_singular() ) {
-
-		$options = get_post_meta( get_the_ID(), 'wpbf_options', true );
-		$options = is_array( $options ) ? $options : array();
-
-		$fullwidth = in_array( 'full-width', $options, true );
-
-		$contained = in_array( 'contained', $options, true );
-
-		$custom_width = in_array( 'custom-width', $options, true );
-
-		$inner_content_close = $fullwidth ? '' : '</div>';
-
-		if ( wpbf_is_premium() && ! $contained && ! $custom_width ) {
-
-			$wpbf_settings = get_option( 'wpbf_settings' );
-
-			$fullwidth_global = isset( $wpbf_settings['wpbf_fullwidth_global'] ) ? $wpbf_settings['wpbf_fullwidth_global'] : array();
-
-			$inner_content_close = $fullwidth_global && in_array( get_post_type( get_the_ID() ), $fullwidth_global, true ) ? '' : $inner_content_close;
-
-		}
-	} else {
-
-		$inner_content_close = '</div>';
-
+	// Only close the wrapper if wpbf_inner_content() opened one.
+	if ( wpbf_inner_content( false ) ) {
+		echo '</div>';
 	}
-
-	echo $inner_content_close; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Wrapper markup, filterable through wpbf_inner_content_close.
 
 }
 
