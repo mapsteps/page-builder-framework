@@ -181,7 +181,18 @@ The sizes are CSS variables now (step 4 of the CSS foundation). Open:
 
 Area by area, like the Customizer rebuild: what's there, what's wrong, fix in small steps.
 
-- Templates: header, footer, blog, posts, pages, archives, search, 404 (and the hooks child themes rely on).
+- Templates, batch by batch (read, test, short list, decide one by one):
+  - Done: header, footer, pre-header, page, post, archive, search, 404, sidebar, search form.
+  - **Next: go through the findings for blog and post layouts** (read and tested December 19, 2026; all old, nothing
+    changed yet):
+    - A post split into pages shows "Pages: 1 2 3" under its excerpt in blog lists (`wp_link_pages()` runs there too).
+    - Password-protected posts show their featured image in lists and on the post itself, before the password.
+    - "Read more" and the hidden title after it have no space between them ("Read moreA post…" for screen readers).
+    - Pages in search results show author and date like posts (the user decides).
+    - Blog lists load larger pictures than needed at 1400px (1536px wide, shown at 765px), and none of them lazy *(check
+      first; phones not measured reliably)*.
+    - With the functions: the three blog layouts are nearly the same file, and so are the category and tag parts.
+  - Then: menus and logo; comments.
 - The functions behind them, after the templates (added December 19, 2026), function by function: duplicated rules (the
   closing half of `wpbf_inner_content()` had its own copy that drifted apart), filters that never run, dead code.
   Theme: `inc/helpers.php`, `theme-mods.php`, `misc.php`, `body-classes.php`, `gravatar.php`, `class-vars.php`, `init.php`;
