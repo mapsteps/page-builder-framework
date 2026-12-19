@@ -100,6 +100,8 @@ How to use it:
   name, as in Google's example. It looks the same.
 - **Premium, `[wpbf-woo-menu-item]` and `[wpbf-edd-menu-item]`** (the cart icons) show where they're placed in the content;
   before, they were always at the top of it.
+- **Premium, `[wpbf-breadcrumbs]` with Yoast's, Rank Math's or SEOPress's breadcrumbs**: they show where the shortcode is
+  placed; before, at the top of the content. With SEOPress, the theme's no longer show as well.
 - **The theme's search form keeps the searched word** on search results pages (widgets, page content); it was
   empty again before. Elsewhere it stays empty, and the header's search still opens empty.
 - **Archive titles on translated sites** (theme and Premium) are now WordPress's own, in the site's language. With "Hide

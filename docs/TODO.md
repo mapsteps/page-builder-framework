@@ -97,8 +97,6 @@ old themes stays out of it. Order:
     a PHP warning from EDD Stripe on the EDD checkout (EDD's own).
 - **Phone menu "Default"** ("Menu" button): no search icon and no Woo/EDD cart icon (only the hamburger and off-canvas
   templates run `wpbf_before_mobile_toggle`). Seen with `?pbf=menus+mobile-default+search-icon`.
-- **Premium's `[wpbf-breadcrumbs]`** with an SEO plugin's breadcrumbs on prints at the top of the content instead of where
-  it's placed (it prints instead of returning; old). With SEOPress it also shows both its own and the theme's.
 - **Checkout "Layout: Side by Side"** only reaches the classic checkout; the block checkout ignores it (and the notice
   colors don't reach the block cart/checkout).
 - **WooCommerce endpoint titles** ("Lost password", "Order received") show the parent page's title (`wpbf_title()`
@@ -200,8 +198,7 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
   `related-posts.php`, `shortcodes.php`, `body-classes.php`, `init.php`.
 - With the functions: `inc/template-parts/pre-header.php` has the same `wp_nav_menu()` call four times (only the menu
   location and the fallback differ); the output stays the same.
-- **Breadcrumbs** (`inc/breadcrumbs.php`, adapted from the Breadcrumb Trail script, 2017; read and tested on every page
-  type December 19, 2026; moved to the front by the user). Findings, all old (also in 2.12.3), to go through one by one:
+- **Breadcrumbs: done** (read, tested on every page type, bugs fixed, December 19, 2026). Left for later:
   - SEOPress Pro with its breadcrumbs off but still loaded: would the theme show none, as with Rank Math before? *(check
     first, needs SEOPress Pro; the free version has none)*.
   - With accessibility: the separator is text between the list items (read out, invalid HTML), no `aria-current` on the
