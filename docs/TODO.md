@@ -198,8 +198,6 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
   `related-posts.php`, `shortcodes.php`, `body-classes.php`, `init.php`.
   - **`inc/helpers.php`** (read and tested December 19, 2026; 45 functions, 1,673 lines, about 370 of them icons; nothing
     changed yet). Findings, all old:
-    - Author archives don't run `wpbf_before_page_title` / `wpbf_after_page_title`, so content hooked there is missing (the
-      user decides).
     - The page options (hide header, footer, title, layout) of the page set as blog page do nothing (the user decides).
     - YouTube and Vimeo embeds are always 16:9; vertical videos (Shorts) sit small between black bars (the user decides).
     - Clean-up: Premium has its own copy of `wpbf_svg()` (all 49 icons), `wpbf_svg_enabled()` and

@@ -847,6 +847,8 @@ function wpbf_archive_header() {
 		$author_id = have_posts() ? false : get_queried_object_id();
 		$author    = $author_id ? get_the_author_meta( 'display_name', $author_id ) : get_the_author();
 
+		do_action( 'wpbf_before_page_title' );
+
 		?>
 		<section class="wpbf-author-box">
 			<h1 class="page-title"><span class="vcard"><?php echo wp_kses_post( $author ); ?></span></h1>
@@ -854,6 +856,8 @@ function wpbf_archive_header() {
 			<?php echo get_avatar( get_the_author_meta( 'email', $author_id ), 120 ); ?>
 		</section>
 		<?php
+
+		do_action( 'wpbf_after_page_title' );
 
 	} elseif ( is_home() ) {
 
