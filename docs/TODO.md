@@ -121,7 +121,7 @@ old themes stays out of it. Order:
 - **Header**: off-canvas/full-screen × not reachable by keyboard (Escape, focus and `aria-expanded`: section 3); empty mobile menu for visitors when no
   mobile menu is assigned (fall back to the main menu?); centered layout counts cart items, logo off-center; mega menu
   with more items than columns stairs; mobile sub-menu items look like top items; search field covers the last 3 items.
-- **Blog/pages**: "Nothing found" page reads like an error and has no search field; full-width page with a sidebar:
+- **Blog/pages**: full-width page with a sidebar:
   text touches the edge; blog page has no h1 (titles h3); post navigation prints an empty landmark; social icon links:
   title only, new tab unannounced, tiny tap size; author meta starts with " | " without author; post date underlined
   but not a link; empty `<p>` on author archive without bio; scroll-to-top covers the footer text; footer and

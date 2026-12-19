@@ -842,11 +842,15 @@ function wpbf_archive_header() {
 
 	if ( is_author() ) {
 
+		// Without posts WordPress doesn't know the current author yet.
+		$author_id = have_posts() ? false : get_queried_object_id();
+		$author    = $author_id ? get_the_author_meta( 'display_name', $author_id ) : get_the_author();
+
 		?>
 		<section class="wpbf-author-box">
-			<h1 class="page-title"><span class="vcard"><?php echo get_the_author(); ?></span></h1>
-			<p><?php echo wp_kses_post( get_the_author_meta( 'description' ) ); ?></p>
-			<?php echo get_avatar( get_the_author_meta( 'email' ), 120 ); ?>
+			<h1 class="page-title"><span class="vcard"><?php echo wp_kses_post( $author ); ?></span></h1>
+			<p><?php echo wp_kses_post( get_the_author_meta( 'description', $author_id ) ); ?></p>
+			<?php echo get_avatar( get_the_author_meta( 'email', $author_id ), 120 ); ?>
 		</section>
 		<?php
 

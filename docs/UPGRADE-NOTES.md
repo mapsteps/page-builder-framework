@@ -13,6 +13,13 @@ How to use it:
 
 ### Looks different
 
+- **Pages without posts** (a search without results, an empty category, tag, author or blog page) no longer read like an
+  error ("Oops, this article couldn't be found! Something went wrong."). They keep their normal headline ("Search Results
+  for: …", "Category: …", following the headline settings) with "No results found." or
+  "There are no posts here yet.". The new sentences are English until translated. Own texts through the
+  `wpbf_no_post_headline` and `wpbf_no_post_content` filters still show (the headline filter now gets an empty text
+  instead of the old one). Content placed before or after the page title (hooks, Custom
+  Sections) now shows on these pages as well.
 - **Icons no longer turn into odd letters** ("ï„…" instead of the menu arrow, cart or social icons), as seen on some
   sites: when a browser read `css/min/iconfont-min.css` in another encoding than UTF-8, each icon became three
   letters. The file now writes the icon codes as plain text (`\f102`). Sites where the icons were fine see no change.
