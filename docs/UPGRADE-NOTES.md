@@ -89,6 +89,10 @@ How to use it:
   the format through a translation of the theme gets the one from its settings.
 - **Breadcrumbs on page 2 and further of a day archive** no longer stop the page with a fatal error (the theme's own
   breadcrumbs; old bug).
+- **Sites with the "Breadcrumb Trail" plugin**: the theme's breadcrumbs work next to it now. Before, the theme left its own
+  out when the plugin was active: the Breadcrumbs setting did nothing and Premium's `[wpbf-breadcrumbs]` shortcode
+  stopped the page with a fatal error. If the setting is on, the theme's breadcrumbs now show, possibly next to the
+  plugin's own: switch one of them off.
 - **The theme's search form keeps the searched word** on search results pages (widgets, page content); it was
   empty again before. Elsewhere it stays empty, and the header's search still opens empty.
 - **Archive titles on translated sites** (theme and Premium) are now WordPress's own, in the site's language. With "Hide

@@ -203,8 +203,6 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
   location and the fallback differ); the output stays the same.
 - **Breadcrumbs** (`inc/breadcrumbs.php`, adapted from the Breadcrumb Trail script, 2017; read and tested on every page
   type December 19, 2026; moved to the front by the user). Findings, all old (also in 2.12.3), to go through one by one:
-  - The theme doesn't load the file when the Breadcrumb Trail plugin is active (`inc/init.php`), so Premium's
-    `[wpbf-breadcrumbs]` shortcode is a fatal error there (class `WPBF_Breadcrumbs` missing) *(from the code)*.
   - Shop pages show two trails with an SEO plugin's breadcrumbs on (tested with Yoast): WooCommerce's and the plugin's;
     the stop for WooCommerce pages comes after the SEO plugins (the user decides).
   - Rank Math active with its breadcrumbs off: the theme shows none at all, though its setting is on *(check first)*.
