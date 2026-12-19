@@ -191,8 +191,6 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
       first; phones not measured reliably)*.
     - With the functions: the three blog layouts are nearly the same file, and so are the category and tag parts.
   - **Findings, comments** (old):
-    - A comment by a deleted user has no name (and logs a PHP warning): `wpbf_comments()` should use the name saved with
-      the comment.
     - Comment dates are fixed to "December 05, 2026" (`F d, Y`, with the zero, also in German); posts use the site's date
       format (the user decides).
   - **Findings, logo and menus** (old):

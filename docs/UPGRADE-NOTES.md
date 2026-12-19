@@ -75,6 +75,8 @@ How to use it:
 
 - **Posts split into pages, in blog lists**: "Pages: 1 2 3" only shows below full posts now, no longer below excerpts
   (or in lists without text). The post itself keeps it.
+- **Comments by a deleted user** show the name saved with the comment (linked to their website if they left one),
+  like visitors' comments. Before, the name was empty and a PHP warning was logged.
 - **The theme's search form keeps the searched word** on search results pages (widgets, page content); it was
   empty again before. Elsewhere it stays empty, and the header's search still opens empty.
 - **Archive titles on translated sites** (theme and Premium) are now WordPress's own, in the site's language. With "Hide

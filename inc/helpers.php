@@ -145,8 +145,9 @@ function wpbf_comments( $comment, $args, $depth ) {
 
 						<?php
 
-						if ( $comment->user_id ) {
-							$user = get_userdata( $comment->user_id );
+						$user = $comment->user_id ? get_userdata( $comment->user_id ) : false; // False for a deleted user.
+
+						if ( $user ) {
 							printf( '<cite itemprop="name" class="fn">%s</cite>', esc_html( $user->display_name ) );
 						} else {
 							printf( '<cite itemprop="name" class="fn">%s</cite>', get_comment_author_link() );
