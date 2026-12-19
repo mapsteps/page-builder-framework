@@ -73,6 +73,8 @@ How to use it:
 
 ### Works differently
 
+- **The theme's search form keeps the searched word** on search results pages (widgets, page content); it was
+  empty again before. Elsewhere it stays empty, and the header's search still opens empty.
 - **Archive titles on translated sites** (theme and Premium) are now WordPress's own, in the site's language. With "Hide
   Prefix", day archives had the English order ("November 29, 2026", now "29. November 2026" in German). With a Premium
   layout for the archive type, the prefix was English too ("Category:", "Day:", now "Kategorie:", "Tag:"), and the title

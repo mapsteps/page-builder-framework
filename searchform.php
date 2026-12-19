@@ -22,7 +22,7 @@ $prefix = 'searchform-';
 	<label>
 
 		<span class="screen-reader-text"><?php esc_html_e( 'Search for:', 'page-builder-framework' ); ?></span>
-		<input type="search" id="<?php echo esc_attr( $prefix . (int) $wpbf_search_form_id++ ); ?>" name="s" value="" placeholder="<?php echo esc_attr( apply_filters( 'wpbf_search_placeholder', __( 'Search &hellip;', 'page-builder-framework' ) ) ); ?>" title="<?php echo esc_attr( apply_filters( 'wpbf_search_title', __( 'Press enter to search', 'page-builder-framework' ) ) ); ?>" />
+		<input type="search" id="<?php echo esc_attr( $prefix . (int) $wpbf_search_form_id++ ); ?>" name="s" value="<?php the_search_query(); ?>" placeholder="<?php echo esc_attr( apply_filters( 'wpbf_search_placeholder', __( 'Search &hellip;', 'page-builder-framework' ) ) ); ?>" title="<?php echo esc_attr( apply_filters( 'wpbf_search_title', __( 'Press enter to search', 'page-builder-framework' ) ) ); ?>" />
 
 		<?php if ( wpbf_svg_enabled() ) { ?>
 
