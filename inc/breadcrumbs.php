@@ -40,63 +40,23 @@ function wpbf_do_breadcrumbs( $args = array() ) {
 		return;
 	}
 
-	$breadcrumbs          = array( 'archive', 'single', 'search', '404', 'page', 'front_page' );
-	$included_breadcrumbs = (array) wpbf_mod( 'breadcrumbs' );
-	$excluded_breadcrumbs = array_diff( $breadcrumbs, $included_breadcrumbs );
-
 	if ( is_front_page() ) {
-
 		// The front page follows "Front Page" only (a static front page is a page too, "Pages" mustn't decide).
-		if ( ! in_array( 'front_page', $included_breadcrumbs, true ) ) {
-			return;
-		}
-	} elseif ( is_home() ) {
+		$page_types = array( 'front_page' );
+	} else {
+		// The posts page lists posts like an archive: it follows "Archives" (no choice covers it).
+		$page_types = array_keys( array_filter( array(
+			'archive' => is_archive() || is_home(),
+			'single'  => is_single(),
+			'search'  => is_search(),
+			'404'     => is_404(),
+			'page'    => is_page(),
+		) ) );
+	}
 
-		// The posts page lists posts like an archive: it follows "Archives" (no choice covered it).
-		if ( ! in_array( 'archive', $included_breadcrumbs, true ) ) {
-			return;
-		}
-	} elseif ( ! empty( $excluded_breadcrumbs ) ) {
-
-		foreach ( $excluded_breadcrumbs as $excluded_breadcrumb ) {
-
-			switch ( $excluded_breadcrumb ) {
-				case 'archive':
-					if ( is_archive() ) {
-						return;
-					}
-					break;
-				case 'single':
-					if ( is_single() ) {
-						return;
-					}
-					break;
-				case 'search':
-					if ( is_search() ) {
-						return;
-					}
-					break;
-				case '404':
-					if ( is_404() ) {
-						return;
-					}
-					break;
-				case 'page':
-					if ( is_page() ) {
-						return;
-					}
-					break;
-				case 'front_page':
-					if ( is_front_page() ) {
-						return;
-					}
-					break;
-				default:
-					break;
-			}
-
-		}
-
+	// Stop if breadcrumbs aren't chosen for this page type (a search in a post type's archive is two of them).
+	if ( array_diff( $page_types, (array) wpbf_mod( 'breadcrumbs' ) ) ) {
+		return;
 	}
 
 	// Use Yoast Breadcrumbs if enabled.
@@ -257,6 +217,8 @@ class WPBF_Breadcrumbs {
 	 * @return string
 	 */
 	public function __toString() {
+		$this->args['echo'] = false;
+
 		return $this->trail();
 	}
 
@@ -1263,14 +1225,8 @@ class WPBF_Breadcrumbs {
 		if ( $terms && ! is_wp_error( $terms ) ) {
 
 			// Sort the terms by ID and get the first category.
-			if ( function_exists( 'wp_list_sort' ) ) {
-				$terms = wp_list_sort( $terms, 'term_id' );
-
-			} else {
-				usort( $terms, '_usort_terms_by_ID' );
-			}
-
-			$term = get_term( $terms[0], $taxonomy );
+			$terms = wp_list_sort( $terms, 'term_id' );
+			$term  = get_term( $terms[0], $taxonomy );
 
 			// If the category has a parent, add the hierarchy to the trail.
 			if ( 0 < $term->parent ) {

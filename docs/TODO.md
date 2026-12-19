@@ -203,8 +203,6 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
     first, needs SEOPress Pro; the free version has none)*.
   - With accessibility: the separator is text between the list items (read out, invalid HTML), no `aria-current` on the
     last item.
-  - Clean-up: the long `switch` in `wpbf_do_breadcrumbs()`, the old `_usort_terms_by_ID` branch, `__toString()` that
-    prints instead of returning. The rest of the script stays as it is.
 - Integrations: all done, one by one (the user's decision, December 18, 2026: keep them, clean up each): Elementor (the
   free plugin, 4.4.3; not tested: its version 4 elements, Adobe Fonts in its picker), Divi (Divi Builder 4.27.9; not
   tested: Divi 5, editing in its visual builder), Header Footer Elementor (2.9.9), Premium's Customizer import/export,
