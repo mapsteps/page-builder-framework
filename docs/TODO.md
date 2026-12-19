@@ -182,6 +182,12 @@ The sizes are CSS variables now (step 4 of the CSS foundation). Open:
 Area by area, like the Customizer rebuild: what's there, what's wrong, fix in small steps.
 
 - Templates: header, footer, blog, posts, pages, archives, search, 404 (and the hooks child themes rely on).
+- The functions behind them, after the templates (added December 19, 2026), function by function: duplicated rules (the
+  closing half of `wpbf_inner_content()` had its own copy that drifted apart), filters that never run, dead code.
+  Theme: `inc/helpers.php`, `theme-mods.php`, `misc.php`, `body-classes.php`, `gravatar.php`, `class-vars.php`, `init.php`;
+  `breadcrumbs.php` (1,400 lines); page options and quick edit (`options.php`, `quick-edit.php`); `theme-settings.php`.
+  Premium: `inc/helpers.php`, `class-custom-sections.php`, `archive-layouts.php`, `post-layouts.php`, `theme-mods.php`,
+  `related-posts.php`, `shortcodes.php`, `body-classes.php`, `init.php`.
 - Integrations: all done, one by one (the user's decision, December 18, 2026: keep them, clean up each): Elementor (the
   free plugin, 4.4.3; not tested: its version 4 elements, Adobe Fonts in its picker), Divi (Divi Builder 4.27.9; not
   tested: Divi 5, editing in its visual builder), Header Footer Elementor (2.9.9), Premium's Customizer import/export,
