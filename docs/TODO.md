@@ -199,8 +199,6 @@ Area by area, like the Customizer rebuild: what's there, what's wrong, fix in sm
   - **Findings, logo and menus** (old):
     - A mobile logo that isn't in the media library (a CDN, an outside address) prints an empty width and height and two
       PHP warnings; the same code serves the desktop logo through the `wpbf_logo` filter.
-    - Only a main menu assigned, none for phones: visitors on phones open an empty menu (admins see "Add Menu"). Could
-      fall back to the main menu (the user decides).
     - Premium's mega menu: a menu item without saved classes (made by an import or code) would be a fatal error
       (`in_array()` on an empty text in `mega_menu_styles()`); it also prints an empty `<style>` for every menu without
       a custom width *(check first, from the code)*.
@@ -290,6 +288,7 @@ Rules decided for good (Accent Color, Premium switched off) are in `PLAYBOOK.md`
 - The LifterLMS integration is removed, theme, Premium and test site (the user's decision, December 18, 2026: hardly any
   styling, and nobody ever reported the squeezed dashboard). Don't rebuild it.
 - The pre-header's "Text" shows the column's menu too, if one is assigned: intentional.
+- No mobile menu assigned: phones show an empty menu, not the main menu (the user's decision, December 19, 2026).
 - A sidebar without widgets keeps its column (the user's decision, December 19, 2026): "None" in the Customizer gives the
   space to the content, and hooks, Custom Sections or Elementor Pro can fill the sidebar without any widget.
 - Switching off the header or footer on a single page hides only the theme's own, not one made in Elementor Pro (the
