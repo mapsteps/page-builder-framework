@@ -30,3 +30,8 @@ build
 
 # Snapshot tool output
 /bin/snapshot/output/
+
+# Internal notes are not kept in this repository
+/CLAUDE.md
+/docs/
+/PREMIUM-DEPENDENCIES.md

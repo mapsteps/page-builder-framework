@@ -1,6 +1,6 @@
 # Test site tools (pbfredo.local)
 
-Dev only, never shipped (`bin/` is in `.distignore`). How to use them for a check: `docs/TESTING.md`.
+Dev only, never shipped (`bin/` is in `.distignore`).
 
 | File | What it does |
 | --- | --- |

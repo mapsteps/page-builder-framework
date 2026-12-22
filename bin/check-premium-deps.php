@@ -4,7 +4,7 @@
  *
  * Usage: php bin/check-premium-deps.php
  *
- * The list lives in bin/premium-deps.json, the explanation in PREMIUM-DEPENDENCIES.md.
+ * The list lives in bin/premium-deps.json.
  * Dev only, never shipped.
  *
  * @package Page Builder Framework

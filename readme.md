@@ -12,9 +12,6 @@ https://wp-pagebuilderframework.com/child-theme-generator/
 
 ## Development
 
-**Start with `docs/PLAYBOOK.md`**: how we work on the theme and the Premium Add-On (all rules in one place). Open
-work: `docs/TODO.md`. Checking changes: `docs/TESTING.md`. Releasing: `docs/RELEASE.md`.
-
 Setup (once): `composer install` (code check) and `pnpm install` (build tools; pnpm 10, e.g. `corepack pnpm@10.12.1 install`). Work on the Local site with the theme and the Premium Add-On (`wp-content/plugins/wpbf-premium`) as git clones.
 
 | Task | Command |
@@ -35,9 +32,7 @@ Where things are:
 - `Customizer/`: the Customizer (settings schema in `Customizer/Schema/`, controls in `Customizer/Controls/`); its CSS output in `inc/customizer/styles/`.
 - `inc/integration/`: WooCommerce, EDD, page builders, block editor.
 - `assets/`: sources (SCSS, JS); built into `css/min/` and `js/min/` by `pnpm build:assets` (`build-scripts/build-assets.mjs` lists them).
-- `bin/`: dev checks (never shipped). `docs/`: playbook, to-do list, testing and release how-tos, upgrade notes, and
-  records of past work (plans, audits).
-- `PREMIUM-DEPENDENCIES.md`: what the Premium Add-On relies on in the theme.
+- `bin/`: dev checks (never shipped).
 
 ## CSS variables
 
